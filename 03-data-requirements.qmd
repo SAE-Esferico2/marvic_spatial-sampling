@@ -1,0 +1,41 @@
+---
+title: "Data requirements"
+format: html
+editor: visual
+---
+
+Designing an effective soil sampling strategy in diverse agricultural landscapes requires a data-driven approach that accounts for heterogeneous soil properties, variable topography, and historical land management practices. These guidelines recommend the systematic integration of ancillary data—such as remote-sensing imagery, satellite-derived vegetation indices, digital elevation models (DEM), historical land management records, and existing soil maps—to support the design of MRV-compliant, statistically robust, spatially explicit SOC sampling frameworks.
+
+Ancillary data play a critical role in both stratified and model-assisted sampling designs, where the landscape is divided into relatively homogeneous strata based on biophysical and management-related variables. Incorporating covariates known to influence SOC distribution enhances the spatial representativeness of the sampling design, reduces uncertainty, and optimises resource use. Stratification informed by ancillary data increases the likelihood of capturing the full range of SOC stock variability across a project area, particularly in regions with strong environmental gradients or heterogeneous land use and is therefore strongly recommended by several methodologies (e.g., [FAO guidelines](references.qmd) and [Verra VM0042](references.qmd)).
+
+The integration of such datasets not only strengthens the scientific rigor of sampling designs but also ensures alignment with the requirements of the CRCF Regulation, thereby improving the credibility and comparability of CR claims. At the project level, moderate- to high-resolution spatial data and refined sampling approaches are required to reflect local SOC stock variability. Key influencing site-specific factors include differences in land use and management practices, soil texture, climate, and soil biodiversity ([Wiesmeier et al., 2019](references.qmd); [Poeplau et al., 2023](references.qmd)). Given the growing availability of open-access geospatial datasets, smart soil sampling strategies can increasingly rely on publicly available sources of ancillary data to inform decision-making at both planning and operational stages.
+
+## Satellite data and remote sensing products
+
+Satellite observations, such as surface reflectance imagery from platforms like Sentinel-2, Landsat, and other Earth Observation missions, provide critical information on land cover, vegetation characteristics, and bare soil exposure. These data are instrumental for supporting the design and optimization of soil sampling strategies by offering spatially continuous, temporally rich covariates relevant to SOC stock distribution.
+
+In arable lands, where bare soil is periodically exposed, spectral bands in the visible, near-infrared, and short-wave-infrared ranges can be directly or indirectly related to soil properties that influence SOC stocks ([Stevens et al., 2010](references.qmd); [Mulder et al., 2011](references.qmd)). These include indicators of soil texture, organic matter content, and soil moisture conditions. In contrast, in systems with persistent vegetation cover—such as permanent grasslands, agroforestry systems, including orchards—direct observation of soil through surface reflectance is often limited due to soil cover. In such cases, remote sensing–derived vegetation indices (e.g., NDVI, EVI, LAI), particularly those computed from long-term time series, serve as indirect proxies for SOC-related dynamics. These indices capture information on vegetation vigor, phenological cycles, and productivity, which are closely linked to below ground carbon inputs, litter dynamics, and root development ([Forkel et al., 2015](references.qmd); [Serrano et al., 2018](references.qmd)).
+
+Accordingly, the selection of satellite-based covariates must be tailored to land use type:
+
+-   **Arable land**: emphasize the use of surface reflectance data captured during periods of bare soil exposure, enabling direct assessment of soil attributes relevant to SOC stock variation.
+
+-   **Grasslands and agroforestry systems**: prioritize vegetation indices that characterize temporal vegetation dynamics and biomass productivity, which correlate with SOC stock differences.
+
+::: {.callout-note icon="false"}
+While the focus of these guidelines is on SOC stock in mineral soils, SOC stock is not the primary indicator for **managed peatlands**. Instead, water table depth (WTD) and related hydrological variables are more relevant, as the activity involves peatland restoration through rewetting. Consequently, spatial datasets serve a different purpose: rather than delineating homogeneous sampling zones, they are primarily used as covariates in modeling approaches to generate spatially explicit maps of WTD. Both the sampling locations for piezometer sites and the associated mapping approaches are briefly presented in [Annex 1](Annex 1.qmd).
+:::
+
+Within the Smart Soil Sampling Tool framework, these remote sensing–based covariates are used to enhance sampling efficiency through supporting stratification, optimizing sample allocation, and improving coverage of the geographical and feature space relevant to SOC stock assessment.
+
+## Soil data
+
+Soil data, including texture and proximal sensor measurements, can similarly inform the selection of sampling positions by providing critical information on spatial variability in soil properties that influence SOC dynamics. Soil texture affects water holding capacity, aeration, and organic matter stabilization, all of which are key to understanding SOC distribution. Additionally, data from proximal sensors (e.g., electromagnetic induction, spectral reflectance, or soil electrical conductivity) can offer high-resolution, spatially continuous insights into surface and subsurface variability. When combined with topographic variables, these soil data layers enhance stratification and support more efficient and representative sampling design.
+
+## Digital Elevation Model and derivatives
+
+DEM-derived topographic variables, including slope, aspect, curvature, and the Topographic Wetness Index (TWI), offer essential insights into terrain-driven controls on SOC stock distribution ([Jendoubi et al., 2019](references.qmd); [Pan et al., 2023](references.qmd)). These topographic metrics influence water retention, erosion, microclimate, and organic matter accumulation, and are thus crucial for stratifying landscapes and guiding the spatial placement of sampling locations in heterogeneous terrain. Publicly available high-resolution DEM datasets, such as those provided by [Copernicus](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), can be leveraged to derive these topographic covariates for sampling design.
+
+::: callout-tip
+The [MARVIC metadata catalogue](https://marvic-catalogue.wur.nl/) supports the identification of publicly available and project-relevant datasets that can be used to inform sampling design, covariate selection, and spatial modeling within MRV systems.
+:::

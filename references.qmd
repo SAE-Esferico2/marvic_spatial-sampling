@@ -1,0 +1,47 @@
+---
+title: "References"
+format: html
+editor: visual
+---
+
+Adhikari, K., Hartemink, A. E., Minasny, B., Kheir, R. B., Greve, M. B., Greve, M. H. (2014). [Digital mapping of soil organic carbon contents and stocks in Denmark](https://doi.org/10.1371/journal.pone.0105519). PLoS One, 9, e105519.
+
+Bettigole, C., Silver, W. L., & Riley, W. J. (2023).[Optimizing sampling strategies for near-surface soil carbon inventory: One size doesn’t fit all](https://doi.org/10.3390/soilsystems7010027). *Soil Systems*, 7(1), 27.
+
+Boivin, P., Lemaître, T., Clark, J., Guittonneau, M., & Deluz, C. (2025). [The single-layer equivalent soil mass method for the evaluation of soil organic carbon stocks: Sources of errors, simplification, and associated detectable change](https://doi.org/10.1016/j.geoderma.2025.117279). *Geoderma*, 456, 117279.
+
+Bradford, M. A., Wieder, W. R., Crowther, T. W., & Georgiou, K. (2023). [Managing uncertainty in soil carbon feedbacks to climate change](https://doi.org/10.1038/s41586-023-05774-2). *Nature*, 615(7950), 296–305.
+
+Brus, D. J. (2022). [Spatial sampling with R](https://github.com/DickBrus/SpatialSamplingwithR) (1st ed.). CRC Press.
+
+Chen, S., Chen, Z., Zhang, X., Luo, Z., Schillaci, C., Arrouays, D., Richer-de-Forges, A. C., & Shi, Z. (2024). [A soil organic carbon stock database (0–20 cm) using machine-learning-based pedotransfer functions](https://doi.org/10.5194/essd-16-2367-2024). *Earth System Science Data*, 16, 2367–2383.
+
+Cinelli, M., Spada, M., Kim, W., et al. (2021). [MCDA Index Tool: An interactive software to develop indices and rankings](https://doi.org/10.1007/s10669-020-09784-x). *Environmental Systems and Decisions*, 41, 82–109.
+
+de Gruijter, J. J., Brus, D. J., Bierkens, M. F. P., & Knotters, M. (2006). [Sampling for natural resource monitoring](https://doi.org/10.1007/3-540-33161-1). Springer.
+
+FAO. (2019). [Measuring and modelling soil carbon stocks and stock changes in livestock production systems: Guidelines for assessment (Version 1)](https://www.fao.org/3/ca2934en/CA2934EN.pdf). Livestock Environmental Assessment and Performance (LEAP) Partnership. Rome, FAO. 170 pp.
+
+Heuvelink, G.B.M., Angelini, M.E., Poggio, L., Bai, Z., Batjes, N.H., van den Bosch, R., Bossio, D., Estella, S., Lehmann, J., Olmedo, G.F., Sanderman, J. (2020). [Machine learning in space and time for modelling soil organic carbon change](https://doi.org/10.1111/ejss.12998). Eur J Soil Sci. 2020;1–17.
+
+Jendoubi, D., Liniger, H., Ifejika Speranza, C. (2019). [Impacts of land use and topography on soil organic carbon in a Mediterranean landscape (north-western Tunisia)](https://doi.org/10.5194/soil-5-239-2019). SOIL, 5, 239–251.
+
+Pan, S., Shi, J., Peng, Y., Wang, Z., Wang., X. (2023). [Soil organic carbon pool distribution and stability with grazing and topography in a Mongolian grassland](https://doi.org/10.1016/j.agee.2023.108431). Agriculture, Ecosystems & Environment, 348, 108431.
+
+Parvizi, Y., Fatehi, S. (2025). [Geospatial digital mapping of soil organic carbon using machine learning and geostatistical methods in different land uses](https://doi.org/10.1038/s41598-025-88062-9). Sci Rep 15, 4449.
+
+Poeplau, C., Don, A. (2023). [A simple soil organic carbon level metric beyond the organic carbon-to-clay ratio](https://doi.org/10.1111/sum.12921). *Soil Use and Management*, 39(3), 1057-1067.
+
+Rousseeuw, P. J. (1987). [Silhouettes: A graphical aid to the interpretation and validation of cluster analysis](https://doi.org/10.1016/0377-0427(87)90125-7). *Journal of Computational and Graphical Statistics*, 1(2), 53–65.
+
+Saurette, D. D., Wadoux, A. M. C., & McBratney, A. B. (2023). [Divergence metrics for determining optimal training sample size in digital soil mapping](https://doi.org/10.1016/j.geoderma.2023.116553). *Geoderma*, 436, 116553.
+
+Verra. (2025). [VM0042: Improved agricultural land management, version 2.2](https://verra.org/methodologies/vm0042-improved-agricultural-land-management-v2-2/). Verified Carbon Standard Program.
+
+Von Haden, A. C., Norris, C. E., & Grandy, A. S. (2020). [The importance of soil bulk density and methods of equivalent soil mass carbon accounting in long-term studies](https://doi.org/10.1002/saj2.20086). *Soil Science Society of America Journal*, 84(4), 1277–1288.
+
+Wadoux, A. M. C., Brus, D. J., Heuvelink, G. B. M. (2019). [Sampling design optimization for soil mapping with random forest](https://doi.org/10.1016/j.geoderma.2019.113913). *Geoderma*, 355, 113913.
+
+Wendt, J. W., Hauser, S. (2013). [An equivalent soil mass procedure for monitoring soil organic carbon in multiple soil layers.](https://doi.org/10.1111/ejss.12002) *European Journal of Soil Science*, 64(1), 58–65.
+
+Wiesmeier, M., Urbanski, L., Hobley, E., Lang, B., von Lützow, M., Marin-Spiotta, E., van Wesemael, B., Rabot, E., Ließ, M., Garcia-Franco, N., Wollschläger, U., Vogel, H., Kögel-Knabner, I. (2019). [Soil organic carbon storage as a key function of soils - A review of drivers and indicators at various scales](https://doi.org/10.1016/j.geoderma.2018.07.026). *Geoderma*, 333, 149-162.

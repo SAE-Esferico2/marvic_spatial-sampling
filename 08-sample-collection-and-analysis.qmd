@@ -1,0 +1,67 @@
+---
+title: "Sample collection and analysis"
+format: html
+editor: visual
+---
+
+According to [CRCF (2025)](references.qmd), soil samples should be collected to a minimum depth of 30 cm; in shallower soils, sampling should extend to the bedrock. The coordinates shall be recorded for each sampling location to allow resampling at the same locations. Soil sampling shall be carried out within the same season, at least six weeks after the last organic fertilisation event and, where possible, under the same soil and tillage conditions at both measurement and remeasurement.
+
+## Measurement of SOC content
+
+SOC content must be measured using ISO-approved methods such as dry combustion with elemental analysis ([ISO 10694:1995](https://www.iso.org/standard/18782.html)), near-infrared spectrometry ([ISO 17184:2014](https://www.iso.org/standard/59262.html)) or validated alternative methods. It is essential that inorganic carbon is excluded, and that consistent analytical methods are applied throughout monitoring to ensure accuracy and comparability ([CRCF, 2025](references.qmd)).
+
+## Measurement of bulk density
+
+Bulk density in fine earth (BD~fe~) is required to convert SOC concentrations into stocks and shall be determined following ([ISO 11272:2017](https://www.iso.org/standard/68255.html)), such as:
+
+-   **Direct sampling methods (core sampling or hydraulic cylinder/tapping method)**: this involves mechanically tapping a cylindrical core sampler or hydraulic cylinder into the soil. Since the volume of the cylinder is known, the dry soil mass can be determined after oven drying the sample and correcting for coarse fragments by sieving with a 2 mm mesh. The bulk density is then calculated as the dry mass of fine soil fraction (\< 2 mm) divided by the corresponding soil volume excluding coarse fragments.
+
+-   **Excavation method**: this involves removing a known volume of soil by digging and carefully collecting the sample. The dry soil mass is then determined after oven drying. This method accounts for bulk density by direct measurement of soil mass and volume, including the fine earth fraction and accounting for coarse fragments. *This method is suitable for stony soils where the core method is not feasible*.
+
+::: {.callout-tip appearance="minimal"}
+**Validated pedo-transfer functions (PTFs)** are also recognized by [CRCF, 2025](references.qmd) to predict BD. These are empirical models that estimate bulk density based on easily measured soil properties, such as SOC content or texture (e.g., [Robinson et al., 2022](references.qmd); [Chen et al., 2024](references.qmd)). Such PTFs shall be representative of the pedo-climatic conditions, based on data from at least 200 direct measurements and shall have an R^2^ of at least 0.6. For stony soils, a correction for gravel content must be applied to avoid overestimating BD and thus SOC stocks.
+:::
+
+Bulk density determination using a hydraulic cylinder can introduce significant errors depending on the size of the sampling rings and the coarse fragment content. However, it generally results in smaller errors and higher accuracy compared to indirect measurements, such as estimation via PTFs ([Walter et al., 2016](references.qmd)). Instead of direct measurements, PTFs can introduce greater variability and uncertainty in SOC stock estimates if their associated errors are not properly accounted for ([FAO, 2019](references.qmd)).
+
+BD used to calculate SOC stocks should be derived from the same sample or within a few meters where SOC concentration is measured, avoiding edge effects and disturbed areas ([FAO, 2019](references.qmd); [Verra VM0042, 2025](references.qmd)).
+
+## Calculation of SOC stock
+
+SOC stock shall be calculated as follows:
+
+$$
+\text{SOC}_{\text{stock}} = \text{OC}_{\%} \times \text{BD}_{\text{fe}} \times \text{depth} \times (1 - G_v)
+$$
+
+where,
+
+*OC%* = organic carbon content in the fine earth fraction (%, \< 2 mm)
+
+*BD~fe~* = bulk density of the fine earth fraction (g cm^-3^)
+
+*depth* = depth of the respective soil layer (cm) from field sampling
+
+*G~v~* = volumetric coarse fragment (\> 2 mm) content (a default density value of 2.6 g cm^-3^ may be used to convert mass into volume)
+
+To evaluate temporal changes in SOC stocks, comparisons should be based on the **Equivalent Soil Mass (ESM) approach** rather than fixed depth layer ([Boivin et al., 2025](references.qmd)), as recognized in the [FAO guidelines (2019)](references.qmd), [Verra VM0042 (2025)](references.qmd) and [CRCF (2025)](references.qmd). **The CRCF methodology allows using previously measured BD~fe~ and G~v~ values for re-certification audits, although several studies recommend re-measuring BD~fe~ to improve accuracy.** The EMS approach addresses spatial and temporal changes in BD due to soil management or compaction, thus enhancing the consistency of SOC stock assessments over time. Several studies have demonstrated that the ESM method provides more accurate and comparable estimates of SOC stocks than fixed-depth approaches. [Wendt and Hauser (2013)](references.qmd) were among the first to show that fixed soil depths can introduce bias, especially when BD varies due to land use or management changes. [Von Haden et al. (2020)](references.qmd) expanded on this by showing how ESM improves consistency in long-term monitoring, and [Bradford et al. (2023)](references.qmd) further reinforced the importance of ESM for accurate SOC stock detection in dynamic lands. More recently, [Boivin et al. (2025)](references.qmd) provided experimental evidence that ESM-based monitoring significantly reduces errors and the MDD in SOC stock estimation in mineral arable soils, confirming the approach’s robustness and practical advantages for large-scale soil carbon assessments. Errors associated with ESM methods shall be accounted for with error propagation. **ESM is not required where soils are sampled to a depth of at least 60 cm or to bedrock.**
+
+To apply the ESM approach, samples from at least three discrete, contiguous, and successive soil layers should be collected to characterize the vertical distribution of both BD and SOC concentration. This allows estimation of the mass and volume relationships required for EMS estimation. The standard formula for estimating ESM is ([FAO, 2019](references.qmd)):
+
+$$
+EMS = \frac{1}{n} \times \frac{\sum M_{bi}}{\sum V_{bi}} \times t_i \times 100
+$$
+
+where,
+
+*EMS (Mg soil ha^-1^)* is the equivalent soil mass
+
+*n* is the number of samples being aggregated
+
+$\mathit{\sum M_{bi}}$ (Mg) is the sum of the masses of all samples being aggregated
+
+$\mathit{\sum V_{bi}}$ (m^3^) is the sum of the volumes of all samples being aggregated
+
+*t~i~ (cm)* is the layer thickness
+
+[Poeplau et al. (2017)](references.qmd) propose an alternative method where the bulk density of the fine earth fraction (\<2 mm) is expressed relative to the total volume of the soil sample, including the volume occupied by coarse fragments. This approach has the advantage of better representing actual SOC content per unit area, especially in stony or heterogeneous soils, where a large proportion of the volume may be made up of inert material that does not store carbon. It improves comparability over time, particularly when the stone content or bulk density changes, which could otherwise bias temporal trend estimates. In this approach, bulk density is calculated as the dry mass of the fine earth fraction divided by the total sample volume, rather than just the volume of the fine earth. As a result, the coarse fragment correction factor commonly used in the IPCC approach *(1 – vG)* becomes unnecessary, since the influence of coarse fragments is already embedded in the denominator.

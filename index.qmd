@@ -1,0 +1,9 @@
+---
+title: "Preface"
+format: html
+editor: visual
+---
+
+This document was developed within the scope of the [MARVIC project](https://www.project-marvic.eu/), which supports the implementation of the [EU Carbon Removals and Carbon Farming Certification (CRCF) Regulation](https://climate.ec.europa.eu/eu-action/carbon-removals-and-carbon-farming_en). MARVIC project aims to *develop and test a framework for the design of harmonized, context-specific Monitoring, Reporting and Verification (MRV) systems for soil carbon and greenhouse gas balances resulting from agricultural activities*. In this context, these guidelines focus on supporting the design and implementation of robust, project-level sampling approaches for the initial assessment and monitoring of soil organic carbon stocks, building on the scientific and methodological foundations established within MARVIC and aligned with the CRCF framework.
+
+![](images/EU-GA.png){width="150%"}

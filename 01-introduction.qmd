@@ -1,0 +1,58 @@
+---
+title: "Introduction"
+format: html
+editor: visual
+number-sections: true
+start-number: 1
+---
+
+These guidelines provide a comprehensive framework for designing and implementing soil sampling strategies for both the initial assessment of Soil Organic Carbon (SOC) stock and the monitoring changes over time according to the selected quantification approach at a project-specific level. They aim to support project developers, land managers, and other stakeholders in meeting the requirements established under the [**EU Carbon Removal and Carbon Farming (CRCF) Regulation**](https://climate.ec.europa.eu/eu-action/carbon-removals-and-carbon-farming_en) (2025). The CRCF establishes a harmonized, science-based approach for certifying carbon removals (CR) in the European Union (EU), including those achieved through carbon farming (CF) practices that enhance soil carbon sequestration. The methodological principles and procedures described herein are aligned with the CRCF methodology for agriculture activities while also integrating insights from [IPCC (2006; 2019)](references.qmd), [FAO guidelines (2019)](references.qmd), [Verra VM0042 (2025)](references.qmd) and related technical documents.
+
+These guidelines are intended for use at the project scale and do not cover the establishment of national monitoring networks for Land Use, Land-Use Change, and Forestry (LULUCF) reporting or the creation of policies for national-scale carbon monitoring initiatives. Instead, these guidelines seek to bridge the gap between scientific research and practical implementation by offering a [decision tree-based approach](02-how-to-use-the-decision%20tree.qmd) that guides users in selecting appropriate sampling strategies for CF projects. This includes the estimation of mean (discrete value) or mapping (continuous values) of SOC stocks per field/farm/stratum in accordance with quantification approaches set by CRCF requirements.
+
+By providing recommended criteria for selecting sampling strategies, guidance on optimising sample size estimation, and approaches for balancing cost–accuracy trade-offs, these guidelines aim to: (i) support statistically robust and traceable SOC stock estimates; (ii) reduce the risks associated with biased sampling and incorrect decisions; (iii) facilitate reliable Monitoring, Verification, and Reporting (MRV) of carbon removals in soils; and (iv) promote the use of standardized yet adaptable strategies across different Land Uses and Soil Types (LUSTs), including arable land, grassland, agroforestry and managed peatlands.
+
+## Quantification approaches for Carbon Removals in soils under CRCF {.unnumbered}
+
+The CRCF regulation recognizes two principal approaches for quantifying CR from soils (Table 1), similar to those defined in [Verra VM0042 (2025)](references.qmd). The same quantification approach shall be used consistently for both calculating the baseline and the total CR. These approaches are briefly explained below:
+
+### Approach 1: Model-based estimation (Tier 3) {.unnumbered}
+
+This approach involves the use of calibrated and validated process-based models (e.g., RothC, DayCent, CANDY) to simulate SOC dynamics based on project-specific input data, consistent with [IPCC (2006; 2019)](references.qmd) Tier 3 approach, [FAO guidelines (2019)](references.qmd) and [Verra VM0042 (2025)](references.qmd). The model shall be calibrated and validated based on field-based measurements from published datasets representative of the pedo-climatic region and relevant management practices where the activity takes place.
+
+The initial assessment of SOC stock to initialise the model shall be determined by taking soil samples (ground truth data) at the start of the activity, following guidance on quantification Approach 2 [(CRCF, 2025)](references.qmd). *At least once every 5 years, a randomly selected subset of 10–20% of the original sampling locations used for model initialization shall be re-sampled to ensure model results, following the same sampling and laboratory analysis approach*. These results shall be taken into account in the uncertainty quantification for the following re-certification period.
+
+::: callout-note
+The MARVIC consortium wonders if resampling for model verification would not lead to high costs and proposes a regional on-farm monitoring networks (including Living Labs) and existing flux tower network datasets, such as CROP-21. That would mean that resampling for model verification would not be needed in all projects.
+:::
+
+### Approach 2: Measure-remeasure {.unnumbered}
+
+This approach is based on field measurements of SOC stocks at each audit to determine changes in SOC stocks [(CRCF, 2025)](references.qmd). Selected sampling points must be resampled at each audit using the same sampling design and laboratory protocols to ensure consistency and comparability over time. Two soil sampling strategies are recognised under the CRCF methodologies:
+
+1)  **Conventional or representative composite sampling**: a single composite sample is created by combining at least 15 sub-samples, typically collected along a W-shaped pattern, per field or per 5 ha, whichever is smaller. For small fields, samples may be combined if spatial heterogeneity is low and the total area is below 5 ha.
+
+2)  **Stratified or covariate-informed sampling**: integrates ancillary spatial data to stratify the area by expected spatial variability. This enables a reduction in sample size and costs while improving accuracy ([Heauvelink et al., 2025](references.qmd)). Sampling designs may employ stratified random sampling or model-based (geostatistical) approaches, provided they meet the following statistical criteria:
+
+    -   Define the Minimum Detectable Difference (MDD) in SOC stock change over the certification period.
+
+    -   Estimate population variance of SOC stock for the activity area based on prior information.
+
+    -   Ensure the sample size is large enough to detect the specified change with at least a <ins> 70% confidence level</ins> at the lower bound of a two-tailed interval.
+
+Uncertainty of the sampling error may also be addressed, which arises from observing a small part of the activity area that may not fully represent the whole area [(CRCF, 2025)](references.qmd). In soil sampling, this uncertainty should be expressed as the standard error of the mean. Depending on the sampling approach, the estimation of this error may be based on repeated measurements of some of the fields or local information on SOC stock variability, or the statistical criteria used in the sampling design and the number of sample locations, as previously described.
+
+According to [CRCF (2025)](references.qmd), the confidence interval to be used shall be 70% for a two-tailed interval (equivalent to 0.524 for one-tailed interval) for large sample sizes. However, a more statistically rigorous framework should integrate power analysis within hypothesis testing approach (See [Chapter 7: estimating sampling size](06-estimating-sample-size.qmd)) to determine appropriate sample size and risk levels with statistical robustness by accounting for the probability of correctly detecting a meaningful change in SOC stocksxd. Power analysis quantifies the Type I errors (incorrectly concluding that an effect exists when it does not), Type II errors (failing to detect a real effect due to insufficient statistical power) and the expected effect size (i.e., the magnitude of the SOC change the project aims to detect). This approach supports the design of sampling strategies that are capable of detecting meaningful SOC stock changes with an acceptable statistical power, rather than merely estimating SOC levels within a fixed confidence interval.
+
+::: callout-important
+Confidence intervals express the uncertainty in estimated SOC stock, but they do not directly assess the likelihood of detecting meaningful changes with an acceptable probability of Type I and Type II errors ([Brus, 2022](references.qmd)). Nonetheless, verifying effectiveness or reporting changes with 100% certainty is not possible. The decision on what constitutes an acceptable level of statistical error related to the sampling design is not for these guidelines to determine, but support can be provided to the parties involved to make informed choices.
+:::
+
+**Table 1.** Approaches for quantifying carbon removals in soils under CRCF
+
+| Approach | Primary objective | Sampling frequency |
+|----|----|----|
+| **Approach 1:** Model-based estimation (Tier 3) | Quantify changes in SOC stocks using a calibrated and validated Tier-3 process-based model | Model verification through field re-sampling at least once every 5 years |
+| **Approach 2:** Measure-remeasure | Detect changes in SOC stocks directly using field data from field/farm/stratum measurement | Field re-measurement at defined monitoring intervals (n years), consistent with the project’s cycle |
+
+**For both approaches, recommended sampling methods include design-based (stratified random sampling) and model-based (geo-statistical) approaches.**
