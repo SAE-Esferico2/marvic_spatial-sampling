@@ -1,0 +1,19 @@
+---
+title: "How to use the decision tree?"
+format: html
+editor: visual
+---
+
+The decision tree serves as a practical tool to guide users in selecting the most appropriate soil sampling strategy. The selection is based on a structured reasoning process that helps users navigate key choices, including the estimation target (e.g., spatial mean vs. spatial mapping) and the chosen quantification approach (i.e., model-based or measure–remeasure), together with its associated verification requirements. For both quantification approaches (**Approach 1** and **Approach 2**), the initial assessment of SOC stock at the start of the activity period shall be conducted using design-based, model-based, or hybrid sampling approaches, as these provide the ground-truth data required for either model initialisation or direct change detection.
+
+To ensure effective use of the decision tree, this document follows a logical progression consistent with its main branches. [**Chapter 4**](03-data-requirements.qmd) outlines the data requirements needed to design an informed and statistically sound sampling strategy, including key input variables and relevant covariates. [**Chapter 5**](04-spatial-sampling-approaches.qmd) provides an overview of major soil sampling approaches, summarizing their principles, strengths, and limitations. This section also reflects the two main decision pathways in the tree: the estimation of **spatial means of SOC stocks** for each field (right branch of the decision tree) and **SOC stock mapping** (left branch). [**Chapter 6**](05-types-of-space-time-sampling-designs.qmd) introduces space–time sampling designs, which apply specifically to the measure–remeasure approach under the CRCF framework. [**Chapter 7**](06-estimating-sample-size.qmd) provides guidance on estimating the appropriate sample size to achieve the desired statistical power and confidence level, including the minimum confidence requirement defined by CRCF. [**Chapter 8**](07-spatial-support.qmd) discusses the selection of the spatial support and its recommendation for different LUSTs. [**Chapter 9**](08-sample-collection-and-analysis.qmd) describes field and laboratory procedures for soil collection and analysis, including SOC content and bulk density determination as well as the calculation of SOC stocks. Finally, [**Chapter 10**](09-estimation-of-spatial-means-and-mapping.qmd) briefly presents statistical estimators and techniques for design-based inference and mapping, aligned with the two main decision pathways in the tree.
+
+------------------------------------------------------------------------
+
+```{=html}
+<iframe src="decision_tree.html" 
+        width="100%" 
+        height="820px" 
+        style="border:none; border-radius:10px; overflow:hidden;">
+</iframe>
+```

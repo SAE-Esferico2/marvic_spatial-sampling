@@ -1,0 +1,15 @@
+---
+title: "Annex 2"
+format: html
+editor: visual
+---
+
+## Managment peatland {.unnumbered}
+
+Managed peatlands generate carbon credits primarily through activity-based methods, particularly by reducing the water table depth (i.e., bringing it closer to the soil surface). **Soil sampling is generally not required.** However, ***water table depth (WTD)*** is a key variable in models used to estimate soil emission reductions in managed peatlands, and its monitoring can be highly valuable.  
+
+To support this, a brief [literature review](https://ilvo.sharepoint.com/:w:/r/sites/MARVIC/_layouts/15/Doc.aspx?sourcedoc=%7B4E94B079-E39E-4B18-9936-357118BDE242%7D&file=Literature%20review.docx&action=default&mobileredirect=true&DefaultItemOpen=1) was conducted to identify the main methods for monitoring WTD using remote sensing products and the key co-variates involved. The review showed that most studies rely on machine learning techniques. Consequently, the existing decision tree branch that leads to machine learning applications can also be applied for WTD monitoring, and no new decision tree will be developed at this stage. However, a key remaining question concerns the spatial sampling strategy—specifically, **where and how many sampling points** (piezometer installations) are needed to produce a reliable WTD map. 
+
+After reviewing the available datasets from various peatland test cases ([Peatand_benchmark_sites.xlsx](https://ilvo.sharepoint.com/:x:/r/sites/MARVIC/Gedeelde%20documenten/WP3-Modelling/LUST-OPCs/Peatland/Peatand_benchmark_sites.xlsx?d=w3352285c246b4bc5a5c9392781394e3e&csf=1&web=1&e=VNv7oF&xsdata=MDV8MDJ8bWFydGEuYmVydG9sYUB1bmljYXR0Lml0fDVlMDhhMTE1MmE4YTQ5YzgxZTQwMDhkZTA0YzU1NDIwfGI5NGY3ZDc0ODFmZjQ0YTliNTg4NjY4MmFjYzg1Nzc5fDB8MHw2Mzg5NTM0NDI4ODY0MTkxODN8VW5rbm93bnxUV0ZwYkdac2IzZDhleUpGYlhCMGVVMWhjR2tpT25SeWRXVXNJbFlpT2lJd0xqQXVNREF3TUNJc0lsQWlPaUpYYVc0ek1pSXNJa0ZPSWpvaVRXRnBiQ0lzSWxkVUlqb3lmUT09fDB8fHw%3d&sdata=b0JaTnFVeUlLNlRYelpsZjl4UjhjVkEyTkZJNkdxZWcxMnBxL01TYjE0RT0%3d)), we identified the Danish case as the most comprehensive, with a national map already available.
+
+**Open question:** Would it be feasible to conduct a practical test in a peatland case study (e.g., in Denmark) to address the points mentioned above? Who could lead this practical testing?

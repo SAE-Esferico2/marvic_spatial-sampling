@@ -6,7 +6,7 @@ editor: visual
 
 ## Concept and relevance
 
-Sample support defines the **size** and **geometry** of the elementary sampling unit—the smallest portion of the population from which a sample is collected. It can be discrete or areal (e.g., plots, polygons, grid cells) or continuous (e.g., points in space) ([de Gruijter et al., 2006](references.qmd); [Brus, 2022](references.qmd)). Spatial support describes how sampling within that unit is performed—whether the measurement is taken at points, circles, squares, transects, or other geometries; whether they are disjoint or overlapping; and whether they are of fixed or variable size. In practical terms, the support represents the spatial extent (area or volume of soil) over which a measurement or prediction is made, i.e., the area that each SOC stock observation represents.
+Sample support defines the physical extent—**size**, **shape**, and **geometry**—of the unit from which a soil measurement is taken. It can be *discrete* or *areal* (e.g., plots, grid cells) or *continuous* (e.g., individual points, which can be a single soil sample or a physical composite sample) ([de Gruijter et al., 2006](references.qmd); [Brus, 2022](references.qmd)). Spatial support describes how sampling within that unit is performed—whether the measurement is taken at points, circles, squares, transects, or other geometries; whether they are disjoint or overlapping; and whether they are of fixed or variable size. In practical terms, the support represents the spatial extent (area or volume of soil) over which a measurement or prediction is made, i.e., the area that each SOC stock observation represents.
 
 The choice of spatial support links field observations with the scale at which results are modelled, aggregated, or reported (e.g., field, stratum, or pixel). Changing the support—from a single core (centimetre scale) to a composite plot (metre scale) or to a 10 m × 10 m pixel— changes both the expected mean and variance (known as the *change-of-support effect*), meaning that larger supports tend to smooth variability but reduce spatial detail ([Webster and Oliver, 2007](reference.qmd)). Ensuring that the same spatial support is maintained between sampling campaigns is essential for valid temporal comparisons and unbiased estimates of SOC stock change.
 
@@ -55,7 +55,7 @@ Few empirical studies have systematically tested the influence of **pixel size**
 -   **Limitations**: not suitable for broad-scale averaging unless weighting by zone area is applied (to avoid area bias).
 
 ::: callout-note
-A W-shaped transect, as recognised by the [CRCF (2025)](references.qmd), represents a practical and adaptable design that ensures broad spatial coverage at field level. The W-pattern combines efficiency and representativity by covering multiple microenvironments within a single traverse. However, when used within a design-based approach, sampling positions may be selected using probability sampling to ensure unbiases estimates. **The optimal number of sampling points per transect depends on the width of influence zones and expected gradient length.**
+**The optimal number of sampling points per transect depends on the width of influence zones and expected gradient length.**
 :::
 
 **(d) Point supports**
@@ -64,7 +64,7 @@ A W-shaped transect, as recognised by the [CRCF (2025)](references.qmd), represe
 
 -   **Geometry**: individual sampling locations representing minimal spatial extent (e.g., single core or auger point), usually treated as point observations.
 
--   **Purpose**: used to capture fine-scale variability or to serve as reference data for calibration or model validation. This support is fundamental when establishing spatial models or when spatial interpolation (e.g., kriging) is applied, as each observation represents a specific coordinate in space.
+-   **Purpose**: used to capture fine-scale variability or to serve as reference data for calibration or model validation. Point supports are fundamental for geostatistical frameworks, where each observation is treated as a spatially referenced value used to model the variogram and perform spatial interpolation
 
 -   **Advantages**: provides the highest spatial precision and allows for straightforward integration with geostatistical and modelling frameworks. Ideal for assessing microscale heterogeneity, validating proximal or remote sensing data, and establishing empirical variograms.
 
@@ -73,6 +73,8 @@ A W-shaped transect, as recognised by the [CRCF (2025)](references.qmd), represe
 ::: callout-note
 When used within a design-based sampling framework, point supports should be selected using probability-based methods (e.g., simple random or systematic designs) to ensure unbiased estimation of population parameters. For mapping or model calibration, point supports may be purposively located to maximise spatial or covariate coverage, provided that assumptions of spatial independence or representativeness are appropriately addressed.
 :::
+
+![**Figure 11.** Types of spatial support for SOC stock sampling](images/spatial_support_types.svg){fig-align="center" width="100%"}
 
 ## Practical considerations
 
@@ -84,8 +86,8 @@ When used within a design-based sampling framework, point supports should be sel
 
     -   For composite plots: 15–20 sub-cores per plot are recommended for reliable estimation of field-level mean SOC stocks.
 
-    -   For pixel supports: 5-8 sub-cores may be adequate, depending on the pixel size, though this should be confirmed empirically.
+    -   For pixel supports: for 10 m × 10 m pixels, 5–8 sub-cores per pixel have been used, though systematic empirical evidence remains limited.
 
-    -   For transects: A minimum of *n* points per transect is advised to capture SOC stock gradients, but replication across transects is required for statistical confidence.
+    -   For transects: a minimum number of points sufficient to capture the main SOC gradient across the transect, typically determined by the number of distinct management zones crossed.
 
 -   **Documentation and traceability:** all information defining the spatial support—geometry, area, number of bulked samples—should be recorded to ensure reproducibility and verification consistency.

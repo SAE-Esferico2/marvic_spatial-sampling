@@ -4,7 +4,7 @@ format: html
 editor: visual
 ---
 
-According to [CRCF (2025)](references.qmd), soil samples should be collected to a minimum depth of 30 cm; in shallower soils, sampling should extend to the bedrock. The coordinates shall be recorded for each sampling location to allow resampling at the same locations. Soil sampling shall be carried out within the same season, at least six weeks after the last organic fertilisation event and, where possible, under the same soil and tillage conditions at both measurement and remeasurement.
+According to [CRCF Delegated Act (2025, draft)](references.qmd), soil samples should be collected to a minimum depth of 30 cm; in shallower soils, sampling should extend to the bedrock. The coordinates shall be recorded for each sampling location to allow resampling at the same locations. Soil sampling shall be carried out within the same season, at least six weeks after the last organic fertilisation event and, where possible, under the same soil and tillage conditions at both measurement and remeasurement.
 
 ## Measurement of SOC content
 

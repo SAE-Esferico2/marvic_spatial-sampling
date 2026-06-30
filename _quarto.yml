@@ -2,20 +2,20 @@ project:
   type: book
 
 book:
-  title: "Guidelines for the smart soil sampling tool for carbon farming at project-specific level"
+  title: "Smart soil sampling tool for carbon farming at project-specific level"
   
   author: 
     - "Karina MARQUES (EMS)"
-    - "Andrea FERRARINI (UCSC)"
-    - "Marta BERTOLA (UCSC)"
     - "Fenny van EGMOND (WR)"
+    - "Marta BERTOLA (UCSC)"
+    - "Andrea FERRARINI (UCSC)"
     - "Martin KNOTTERS (WR)"
     - "Greet RUYSSCHAERT (ILVO)"
   
   chapters:
     - index.qmd
     - 01-introduction.qmd
-    - 02-how-to-use-the-decision tree.qmd
+    - 02-how-to-use-the-decision-tree.qmd
     - 03-data-requirements.qmd
     - 04-spatial-sampling-approaches.qmd
     - 05-types-of-space-time-sampling-designs.qmd
@@ -24,7 +24,8 @@ book:
     - 08-sample-collection-and-analysis.qmd
     - 09-estimation-of-spatial-means-and-mapping.qmd
     - references.qmd
-    - Annex 1.qmd
+    - annex-1.qmd
+    - annex-2.qmd
     
 format:
   html:

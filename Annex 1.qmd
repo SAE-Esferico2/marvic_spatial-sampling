@@ -1,7 +1,0 @@
----
-title: "Annex 1"
-format: html
-editor: visual
----
-
-## Managment peatland {.unnumbered}
