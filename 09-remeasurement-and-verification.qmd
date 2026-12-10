@@ -1,0 +1,65 @@
+# Remeasurement and verification {#sec-remeasurement}
+
+This chapter covers Step 9 of the reference workflow. How it unfolds depends on the quantification approach (@fig-role-of-sampling-9): under Approach 2, remeasurement is the quantification itself; under Approach 1, measurements verify the model.
+
+![Role of soil sampling over time under Approach 1 (models) and Approach 2 (measurements).](images/role-of-sampling.png){#fig-role-of-sampling-9 fig-align="center" width="100%"}
+
+## Remeasurement under Approach 2 {#sec-remeasure-a2}
+
+All sampling locations established at the start of the activity period shall be revisited and resampled at the end of each certification period, since the SOC stock at the end of each period is needed to quantify the change in each stratum ([Chapter 9](08-estimation-change-and-uncertainty.qmd)). In addition:
+
+-   the sampling design and strata shall remain the same between measurement and remeasurement;
+-   the same type of equipment, sampling protocol, spatial support and laboratory methods shall be used ([Chapter 8](07-sample-collection-and-analysis.qmd));
+-   remeasurement shall take place in the same season as the initial campaign and at least six weeks after the last organic fertilisation event.
+
+In practice, locations are relocated with GNSS from the recorded coordinates and resampled within a small tolerance (e.g., a few metres), avoiding the holes left by previous sampling. Where composite samples are used, the same pattern and number of subsamples are repeated around the recorded location.
+
+### Lost locations {#sec-lost-locations}
+
+Locations may be lost over time, for example due to land-use change, infrastructure or access restrictions. The monitoring plan shall describe the procedures for dealing with exclusions and replacements. This is why the sample size should include a margin (e.g., 10–20%) for lost locations ([Chapter 5](04-sample-size-and-allocation.qmd)). Replacement locations should be selected with the same random procedure within the same stratum and parcel (or a parcel of the same stratum), and the reasons for each replacement documented.
+
+### Operators joining a group over time {#sec-cohorts}
+
+Where operators join a group gradually, each entry cohort requires its own initial campaign within the sampling window of its own activity period, using the same strata definitions, design, support and methods. Defining strata as classification rules rather than fixed polygons ([Chapter 4](03-data-and-stratification.qmd#sec-stratification)) allows new parcels to be assigned to existing strata. Data from earlier cohorts can inform the variance used to size the sample for later ones.
+
+## Model verification under Approach 1 {#sec-verification}
+
+Measured soil data for model verification are mandatory under Approach 1, regardless of how the model was initialised.
+
+-   **Timing and locations.** Unless data from monitoring networks are used, verification samples shall be taken within 18 months before or after the start of the activity period and at least every five years afterwards, resampling the initial locations with the same sampling and laboratory approach.
+-   **Link with initialisation.** Where the model was initialised with soil samples, these locations may also serve as initial verification points. Where it was initialised with a validated SOC stock map, no sampling is needed for initialisation, but verification samples taken at the start of the activity period are still required; they establish the locations to be resampled.
+-   **Number of samples.** The number of verification samples shall be chosen to achieve the targeted uncertainty level or, where process-based models are used, may be set at 20% of the sample size calculated for measurements ([Chapter 5](04-sample-size-and-allocation.qmd#sec-n-verification)).
+-   **Level.** Verification is conducted at the level of the group of operators using the same model within similar pedo-climatic conditions, so verification samples can be pooled across operators.
+
+### Verification criterion {#sec-verification-criterion}
+
+The model is considered verified when the **median of the simulated SOC stock changes falls within the 90% confidence interval of the measured SOC stock changes**. How this interval is constructed is not specified. These Guidelines interpret it as the two-sided 90% confidence interval of the mean measured SOC stock change, estimated with the sampling design used for verification (e.g., @eq-strat for a stratified design); this interpretation should be documented in the monitoring plan.
+
+Since the width of this interval decreases as the number of verification samples increases, a small verification sample makes the criterion easier to meet without providing stronger evidence of model performance. The number of verification samples should therefore be chosen to achieve a target uncertainty level rather than set at the minimum allowed, for example by defining in the monitoring plan a maximum acceptable width of the 90% confidence interval, from which the sample size is derived with @eq-n.
+
+### Monitoring networks {#sec-networks}
+
+As an alternative to own sampling, soil data from regional or national monitoring networks may be used for verification, provided that these networks:
+
+-   include data on crop and soil management;
+-   are based on samples taken with at least the same sampling density and temporal resolution;
+-   cover similar land management practices;
+-   are located within the region of the activity area.
+
+### Using verification results {#sec-verification-results}
+
+The results of the model verification shall be taken into account to quantify model uncertainty for future certification periods. This can be done by updating the model prediction error that enters the UNC ([Chapter 9](08-estimation-change-and-uncertainty.qmd#sec-unc)), or by recalibrating or improving the model, whose prediction error is then re-estimated for the following periods. Changes between model versions shall be well documented and traceable. In all cases, UNC is calculated for each certification period and shall be at least 8%.
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+-   On arable farms in Italy and Belgium, 15–20 locations per farm selected with a covariate-guided design represented the SOC distribution well for model initialisation. Because these locations are later resampled for verification, a well-designed initial campaign also sets the basis for verification.
+-   The verification sample can be pooled across the farms of a group: a few verification locations per farm become a sizeable dataset at group level. Whether it is sufficient should be checked against the target width of the confidence interval, not against the minimum allowed.
+:::
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Grassland:** resample at the same locations with the same support, depth increments and vegetation removal protocol as in the initial campaign, at a comparable phase of the grazing or mowing cycle. Record ploughing for renewal or reseeding as a potential reversal.
+-   **Agroforestry:** transects and positions are fixed at the start of the activity period and resampled at the same locations. Positions can be added later to follow the growing extent of tree influence, but the original ones must be kept to preserve comparability. Measure the area shares of the distance zones again if the tree component has changed.
+:::

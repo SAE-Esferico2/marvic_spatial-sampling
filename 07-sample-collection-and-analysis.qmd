@@ -1,0 +1,93 @@
+# Sample collection, laboratory analysis and SOC stock {#sec-collection}
+
+This chapter covers Steps 5 and 6 of the reference workflow: collecting samples, determining organic carbon content and bulk density, and calculating SOC stocks.
+
+## Timing of sampling {#sec-timing}
+
+The timing of the initial campaign depends on the quantification approach:
+
+-   **Approach 2 (measurements):** samples shall be taken within one year before or after the start of the activity period.
+-   **Approach 1 (models), initialisation:** samples shall, as a general rule, be taken within 18 months before or after the start of the activity period and cover the main strata of the activity area. Alternatively, SOC stock information from samples taken in the five years before the start may be used. Where the model is initialised with a validated SOC stock map, no initialisation sampling is required ([Chapter 4](03-data-and-stratification.qmd)).
+-   **Approach 1, verification:** see [Chapter 10](09-remeasurement-and-verification.qmd).
+
+To ensure comparability between measurement and remeasurement, sampling shall be carried out in the same season, at least six weeks after the last organic fertilisation event, using the same type of equipment and, where possible, under the same soil and tillage conditions.
+
+## Sampling depth and collection {#sec-depth}
+
+Soil samples shall be representative of the 0–30 cm layer or, in shallower soils, of the layer from the surface to the bedrock. The actual sampled depths shall be recorded and used in SOC stock calculations. Individual or composite samples may be collected, consistent with the sample size, design and spatial support ([Chapters 5](04-sample-size-and-allocation.qmd)–[7](06-spatial-support.qmd)). The coordinates of each sampling location shall be recorded to allow resampling at the same position. Alternatively, the soil sampling methodology of the EU LUCAS soil survey (Annex V to Commission Implementing Regulation (EU) 2022/996) may be applied.
+
+Sampling in depth increments (e.g., 0–10, 10–20 and 20–30 cm) is not required for the 0–30 cm layer, but it supports the Equivalent Soil Mass (ESM) approach (@sec-esm) and helps to detect changes in the vertical distribution of SOC, which are frequent after changes in tillage or land use.
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+In the Belgian test case, the number of locations required was similar for the 0–10, 10–30 and 0–30 cm layers, indicating that sampling in depth increments does not increase the number of locations needed.
+:::
+
+## Organic carbon content {#sec-oc}
+
+Organic carbon content (OC) may be determined using:
+
+-   dry combustion with elemental analysis (EN ISO 15936);
+-   temperature-dependent differentiation of total carbon (EN 17505:2023);
+-   near-infrared spectrometry (EN ISO 17184:2014);
+-   alternative methods for which an ISO standard or a formal accreditation in a Member State is available.
+
+Inorganic carbon shall be excluded, and the selected analytical methods shall be applied throughout monitoring. Laboratories shall comply with ISO/IEC 17025:2017 and make quality control data available (e.g., interlaboratory trials, reference materials, calibration methods) for the determination of analytical uncertainty and for audit purposes. Analytical errors shall be reported for all methods, and laboratory methods shall remain the same and demonstrate consistency between measurement and remeasurement.
+
+## Bulk density {#sec-bd}
+
+Bulk density of the fine earth fraction (BD~fe~) is required to convert OC concentrations into stocks. It shall be determined following ISO 11272:2017, with documented steps to determine BD~fe~ from the fine earth fraction, using alternative methods for which an ISO standard or a formal accreditation in a Member State is available, or using a validated pedotransfer function. Direct methods include:
+
+-   **Core sampling (cylinder or hydraulic tapping method):** a cylinder of known volume is driven into the soil; the sample is sieved at 2 mm to remove coarse fragments and roots and oven-dried at 105 °C. BD~fe~ is the dry mass of the fine earth (\< 2 mm) divided by the soil volume excluding coarse fragments.
+-   **Excavation method:** soil is removed by digging and the volume of the hole is measured (e.g., with sand, water or a balloon). Because mass and volume are measured directly and the fine earth and coarse fractions can be separated, this method is suitable for stony soils where cores cannot be taken.
+
+For stony soils, a correction for coarse fragments must be applied to avoid overestimating BD and thus SOC stocks. Core methods can introduce errors depending on ring size and coarse fragment content, but they are generally more accurate than indirect estimates ([Walter et al., 2016](references.qmd)). BD should be derived from the same sample, or within a few metres of the location where OC is measured, avoiding edge effects and disturbed areas.
+
+::: callout-note
+## Pedotransfer functions
+
+Validated pedotransfer functions (PTFs) estimate BD from easily measured properties such as OC and texture (e.g., [Robinson et al., 2022](references.qmd); [Chen et al., 2024](references.qmd)). They shall be representative of the pedo-climatic conditions, based on at least 300 direct measurements, have an R² of at least 0.6 and no bias (less than 5%). Models and parameters shall be clearly described and justified. PTFs can add variability and uncertainty to SOC stock estimates if their errors are not accounted for ([FAO, 2019](references.qmd)).
+:::
+
+## Calculation of SOC stock {#sec-stock}
+
+SOC stock of each layer (t C ha⁻¹) shall be calculated as:
+
+$$
+\text{SOC}_{\text{stock}} = \text{OC} \times \text{BD}_{\text{fe}} \times \text{depth} \times (1 - G_v)
+$$ {#eq-stock}
+
+where OC is the organic carbon content of the fine earth fraction (%, \< 2 mm), BD~fe~ is the bulk density of the fine earth fraction (g cm⁻³), depth is the thickness of the layer (cm) and G~v~ is the volumetric coarse fragment (\> 2 mm) content (a default particle density of 2.6 g cm⁻³ may be used to convert mass into volume).
+
+[Poeplau et al. (2017)](references.qmd) propose expressing the fine earth mass relative to the total sample volume, including coarse fragments. The correction (1 − G~v~) then becomes unnecessary, since BD~fe~ × (1 − G~v~) equals the fine earth mass divided by the total sample volume. This formulation is mathematically equivalent to @eq-stock and is particularly convenient in stony or heterogeneous soils.
+
+## Equivalent soil mass {#sec-esm}
+
+Comparisons at fixed depth can confound changes in SOC with changes in soil mass, for example after compaction, cessation of tillage or land-use change ([Wendt and Hauser, 2013](references.qmd); [von Haden et al., 2020](references.qmd)). The ESM approach compares SOC stocks in the same mass of soil rather than the same depth, which reduces errors and the minimum detectable difference ([Bradford et al., 2023](references.qmd); [Boivin et al., 2025](references.qmd)).
+
+ESM is mandatory only where BD~fe~ is remeasured, using the method described in [FAO (2019)](references.qmd) or another ESM method where justified. It is not required where soils are sampled to at least 60 cm or to bedrock. Previously measured BD~fe~ and G~v~ values may be used in re-certification audits, although remeasuring BD~fe~ improves accuracy. Errors associated with ESM methods shall be accounted for with error propagation, and ESM methods and calculations shall be documented.
+
+To apply ESM, samples from at least three discrete, contiguous and successive layers should be collected to characterise the vertical distribution of both BD and OC ([FAO, 2019](references.qmd)). The soil mass of the initial campaign is used as the reference, and only the lowermost layer is corrected. The equivalent soil mass of a layer is:
+
+$$
+\text{ESM} = \frac{1}{n} \times \frac{\sum M_{b,i}}{\sum V_{b,i}} \times t_i \times 100
+$$
+
+where ESM is the equivalent soil mass (t soil ha⁻¹), n is the number of samples aggregated, ΣM~b,i~ is the sum of the dry masses of the samples (t), ΣV~b,i~ is the sum of their volumes (m³) and t~i~ is the layer thickness (cm). Since ESM requires depth increments and BD for each layer, it increases field and laboratory costs, which should be considered when planning the campaign.
+
+::: callout-important
+## MARVIC recommendations
+
+**Grassland**
+
+-   SOC is concentrated near the surface. Sample in depth increments covering 0–30 cm (e.g., 0–10, 10–20 and 20–30 cm; at least three layers for ESM). The uppermost layer responds most strongly to weather and recent management, so net changes are sometimes detected more clearly below 20 cm; assess changes over the full 0–30 cm layer, not from the surface increment alone.
+-   Since BD can change through trampling under grazing and, after conversion from cropland, through the cessation of tillage, remeasuring BD and applying ESM is recommended. For conversion, operators who intend to apply ESM should already sample in depth increments and measure BD in the initial campaign, even though the plough layer is still homogeneous; the initial stock is reported for 0–30 cm as the sum of the increments. Sampling to at least 60 cm removes the ESM requirement and captures the redistribution of SOC in depth that may follow conversion and deeper root-derived accrual ([Malhotra et al., 2025](references.qmd)), but increases costs.
+-   Use a consistent protocol to remove living vegetation and surface litter before sampling and roots during sample preparation, since fine root material passing the 2 mm sieve can inflate OC ([FAO, 2019](references.qmd)).
+-   Interpret "same soil and tillage conditions" (no tillage in permanent grassland; tillage conditions not reproducible after conversion) as the same season and a comparable phase of the grazing or mowing cycle, at least six weeks after the last application of organic fertilisers (including slurry and manure), avoiding waterlogged or very dry periods.
+
+**Agroforestry**
+
+-   Tree strips are not tilled and carry permanent vegetation, so BD can differ substantially from the alley; determine BD per distance zone.
+-   Where feasible, extend sampling to at least 60 cm, which captures deeper tree inputs and removes the need for ESM.
+:::

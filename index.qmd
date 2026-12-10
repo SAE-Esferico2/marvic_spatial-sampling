@@ -4,10 +4,12 @@ format: html
 editor: visual
 ---
 
-These guidelines were developed within the scope of the [MARVIC project](https://www.project-marvic.eu/), which received funding from the European Union’s Horizon Europe research programme under grant agreement n°101112942. MARVIC project aims to *develop and test a framework for the design of harmonized, context-specific Monitoring, Reporting and Verification (MRV) systems for soil carbon and greenhouse gas balances resulting from agricultural activities*. The project also supports the implementation of the [EU Carbon Removals and Carbon Farming (CRCF) Regulation](https://climate.ec.europa.eu/eu-action/carbon-removals-and-carbon-farming_en). In this context, these guidelines focus on supporting the design and implementation of robust, project-level soil sampling approaches for the initial assessment and monitoring of soil organic carbon stocks, building on the scientific and methodological foundations established within the project and aligned with the CRCF framework.
+The smart soil sampling decision tool was developed within the scope of the [MARVIC project](https://www.project-marvic.eu/), which received funding from the European Union’s Horizon Europe research programme under grant agreement n°101112942. MARVIC project aims to *develop and test a framework for the design of harmonized, context-specific Monitoring, Reporting and Verification (MRV) systems for soil carbon and greenhouse gas balances resulting from agricultural activities*. The project also supports the implementation of the [EU Carbon Removals and Carbon Farming (CRCF) Regulation (2026)](https://eur-lex.europa.eu/eli/reg_del/2026/285/oj/eng).
 
-**Published:** 2026-09-30
+In this context, the tool supports the design of robust, project-level sampling and monitoring strategies for carbon farming activities on both mineral and organic soils. For **mineral soils** (arable land, grassland and agroforestry), it guides soil sampling for the initial assessment and monitoring of soil organic carbon (SOC) stocks. For **organic soils** (rewetting and restoration of peatlands), where the benefit is quantified mainly through proxies rather than repeated SOC measurements, it guides the mapping and monitoring of water table depth. The tool builds on the scientific and methodological foundations established within the project and is aligned with the CRCF framework.
 
-**Citation:** Marques, K.P.P., van Egmond, F., Bertola, M., Ferrarini, A., Knotters, M., Ruysschaert, G. (2026). Smart soil sampling tool for carbon farming at project-specific level. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
+**Published:** 2026-12-10
+
+**Citation:** Marques, K.P.P., van Egmond, F., Ferrarini, A., Croci, M. (2026). Smart soil sampling tool for carbon farming at project level. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
 
 ![](images/EU-GA.png){width="150%"}

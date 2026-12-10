@@ -1,0 +1,96 @@
+# Sampling designs within parcels {#sec-designs}
+
+This chapter covers the first part of Step 4 of the reference workflow ([Chapter 3](02-how-to-use-the-decision-tree.qmd#sec-workflow)): selecting the sampling locations within each selected parcel. The choice of design determines how the mean SOC stock and its uncertainty can be estimated ([Chapter 9](08-estimation-change-and-uncertainty.qmd)). The second part of Step 4, the spatial support of each observation and the land-use-specific designs, is covered in [Chapter 7](06-spatial-support.qmd).
+
+Two families of designs are distinguished ([de Gruijter et al., 2006](references.qmd); [Brus, 2022](references.qmd)):
+
+-   **Probability (design-based) designs** select locations at random, so that every location has a known, non-zero probability of selection. The mean and its sampling variance can then be estimated without assumptions about the spatial variation of SOC.
+-   **Purposive designs** select locations to optimise coverage of geographic or covariate (feature) space. They are efficient for mapping, but because inclusion probabilities are unknown, estimates of the mean and its variance rely on a model of the spatial variation (model-based inference).
+
+Because changes in SOC stock shall be quantified for each stratum and summed over the activity area, with an uncertainty that enters the uncertainty deduction factor (UNC), probability designs are the recommended default for quantifying stocks and stock changes. Purposive designs are an option for model initialisation under Approach 1, or for mapping, provided their limitations are documented.
+
+The approaches below are commonly used but not exhaustive. For a comprehensive treatment, see [de Gruijter et al. (2006)](references.qmd) and [Brus (2022)](references.qmd).
+
+@fig-designs illustrates the main designs on the same parcel.
+
+![Illustrative examples of sampling designs within a parcel (12 locations each). (a) Simple random sampling. (b) Systematic grid with a random origin. (c) Stratified random sampling with compact geographical strata, two locations per stratum. (d) Spatially balanced sampling with the local pivotal method. (e) Feature space coverage sampling on a covariate map (purposive). (f) Stratified two-stage design: parcels grouped into strata, at least two parcels selected at random per stratum, then locations within each selected parcel. The dashed line is an inward buffer (e.g., 5 m) to avoid edge effects. Parcel and covariate are illustrative.](images/sampling-designs-within-parcels.png){#fig-designs fig-align="center" width="100%"}
+
+## Probability designs {#sec-probability-designs}
+
+### Simple random sampling
+
+In **simple random sampling (SRS)**, locations are selected purely at random within the parcel (or stratum), each with equal probability. SRS is straightforward, requires no prior information or spatial layers, and provides unbiased estimates of the mean and of its sampling variance. Its main drawback is that, by chance, locations may cluster and leave parts of the parcel unsampled, especially with small samples.
+
+### Systematic (grid) sampling
+
+In **systematic random sampling**, locations follow a regular grid whose origin is chosen at random. The grid ensures even spatial coverage and is often more precise than SRS for the same sample size, because SOC is spatially autocorrelated. The mean is estimated without bias, but there is **no unbiased estimator of the sampling variance**; approximations (e.g., treating the sample as SRS, which is usually conservative) must be documented. Grids should not be aligned with periodic features in the parcel (e.g., tramlines or tree rows).
+
+### Stratified random sampling with compact geographical strata
+
+The parcel (or stratum) is subdivided into **compact geographical strata** of equal area (e.g., by k-means clustering of the coordinates of a fine grid), and locations are selected at random within each of them. This combines the even spatial spread of a grid with an **unbiased variance estimator**, provided that at least two locations are selected per geographical stratum. It is the recommended option where covariates are not informative enough to guide a purposive design.
+
+### Spatially balanced designs
+
+**Spatially balanced designs**, such as the local pivotal method (LPM) and generalised random tessellation stratified sampling (GRTS), spread the locations evenly in geographic space or, for LPM, also in covariate space, while keeping known inclusion probabilities. The mean is estimated without bias with the π estimator, but the variance can only be approximated ([Brus, 2022](references.qmd)).
+
+### Cluster and two-stage designs
+
+In **cluster sampling**, groups of locations (e.g., along a transect) are selected together, which reduces travel time. In **two-stage sampling**, primary units (e.g., parcels) are selected first and secondary units (locations) are then selected within them. The stratified two-stage design, with parcels as primary units selected within strata ([Chapter 5](04-sample-size-and-allocation.qmd#sec-parcels)), is the reference design of these Guidelines. Since locations within the same cluster or parcel are correlated, the estimator must account for the two stages ([Chapter 9](08-estimation-change-and-uncertainty.qmd)).
+
+## Purposive designs {#sec-purposive-designs}
+
+### Spatial coverage and infill sampling
+
+**Spatial coverage sampling** spreads locations as uniformly as possible in geographic space, by placing them at the centroids of compact geographical clusters (k-means on the coordinates of a fine grid). Existing locations can be kept as fixed centroids so that new ones fill the gaps (**spatial infill sampling**), provided that the spatial support and measurement method are the same.
+
+### Feature space coverage sampling
+
+**Feature space coverage sampling (FSCS)** clusters the raster cells in the space spanned by standardised covariates (k-means), and places locations at the cells closest to the cluster centres. k-medoids (partitioning around medoids, PAM) is a variant that selects actual cells as cluster centres. Existing data can be used as fixed cluster centres for covariate-space infill.
+
+### Conditioned Latin hypercube sampling
+
+**Conditioned Latin hypercube sampling (cLHS)** divides each covariate into as many marginal strata as the sample size and selects locations so that each marginal stratum is represented once, reproducing the marginal distributions of the covariates and approximating their joint distribution ([Minasny and McBratney, 2006](references.qmd)). Marginal strata already covered by existing samples can be avoided.
+
+### Model-based (geostatistical) designs
+
+**Model-based designs** select locations by minimising the expected prediction error variance under an assumed model of spatial variation, such as a variogram, possibly with covariates (e.g., kriging with external drift). They require prior knowledge of that model, often from a reconnaissance survey that includes some locations at short distances. They are mainly used for mapping and are rarely needed for quantifying stocks and stock changes under the CRCF.
+
+| Design | Driven by | Optimised for | Uses covariates | Inference |
+|--------------|--------------|--------------|--------------|--------------|
+| Simple random sampling | Random selection | Unbiased mean and variance | No | Design-based |
+| Systematic (grid) | Regular spacing | Even coverage | No | Design-based (variance approximated) |
+| Compact geographical strata | Geographic space + randomisation | Even coverage with unbiased variance | No | Design-based |
+| LPM / GRTS | Geographic (and covariate) space + randomisation | Spatial balance | Optional (LPM) | Design-based (variance approximated) |
+| Spatial coverage | Geographic space | Uniform coverage | No | Model-based |
+| FSCS / PAM | Covariate space | Feature representativeness | Yes | Model-based |
+| cLHS | Covariates (marginal distributions) | Joint covariate distribution | Yes | Model-based |
+| Geostatistical | Spatial model | Prediction error | Optional | Model-based |
+
+: Overview of sampling designs within parcels. {#tbl-designs}
+
+## Choosing a design {#sec-choosing-design}
+
+The choice depends on the quantification approach, the purpose of the sampling and the availability of informative covariates:
+
+-   **Approach 2 (measurements), and model verification under Approach 1:** use a probability design. Compact geographical strata are recommended where covariates are weak; LPM on covariates can improve efficiency where they are informative.
+-   **Model initialisation under Approach 1:** where informative covariates are available, covariate-guided purposive designs (cLHS, FSCS/PAM) represented the SOC distribution with fewer samples than random sampling in the MARVIC test cases. Since their mean and variance can only be estimated with a model, the choice should be justified in the monitoring plan. Where covariates are weak, use probability designs.
+-   **Mapping** (e.g., to produce a SOC stock map later used for initialisation): purposive designs are appropriate, but the map shall be validated with independent probability samples ([Chapter 9](08-estimation-change-and-uncertainty.qmd#sec-mapping)).
+
+Before using covariates to guide a design, check that they are informative for SOC in the activity area ([Chapter 4](03-data-and-stratification.qmd)).
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+-   On eight arable farms in the Po Plain (Italy), covariate-guided coverage designs (cLHS, FSCS/PAM) on multi-year Sentinel-2 bare-soil reflectance represented the SOC distribution better than simple random sampling at the same sample size (about 22% lower distributional error on average across eight soil properties). Matching a coverage design with 30 samples required about 48 random samples for SOC and 69 for clay.
+-   A single **default design (cLHS on bare-soil reflectance)** transferred well between farms, increasing the error by only about 7% compared with the best design for each farm identified in hindsight, whereas tuning the design on neighbouring farms increased it by about 13%. Choosing the right family of designs mattered more than fine-tuning the algorithm.
+-   The **Kennard–Stone** algorithm, which maximises diversity by selecting extremes in covariate space, performed worse than random sampling and inflated the standard deviation by about 19%. Maximum-diversity designs should not be used for SOC monitoring.
+-   On two Belgian farms, where bare-soil observations were scarce, the advantage of coverage designs over random sampling disappeared (ratios of 0.82 to 1.16). Where covariates are weak, use other ancillary data (DEM, proximal sensing, yield maps, soil maps) or, if none are reliable, spatially balanced probability designs (e.g., LPM on coordinates) or compact geographical strata.
+-   These results were assessed with distributional metrics relevant to model initialisation (Approach 1); they do not replace design-based sizing for Approach 2.
+:::
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Permanent grassland:** covariates under permanent cover rarely have enough explanatory power to guide a purposive design within parcels. Select locations by simple random sampling, compact geographical strata or spatially balanced designs.
+-   **Agroforestry:** locations within parcels are organised along transects whose origins are selected at random or in a spatially balanced way (e.g., one origin at random within each segment of the tree row), and positions along each transect are randomised within distance zones ([Chapter 7](06-spatial-support.qmd#sec-agroforestry)).
+:::

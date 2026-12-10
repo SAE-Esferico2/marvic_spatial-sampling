@@ -1,44 +1,83 @@
----
-title: "Introduction"
-format: html
-editor: visual
-number-sections: true
-start-number: 1
----
+# Introduction {#sec-introduction}
 
-These guidelines provide a comprehensive framework for designing and implementing soil sampling strategies for both the initial assessment of Soil Organic Carbon (SOC) stock and the monitoring changes over time according to the selected quantification approach at a project-specific level. They aim to support project developers, land managers, and other stakeholders in meeting the requirements established under the [**EU Carbon Removal and Carbon Farming (CRCF) Regulation**](https://climate.ec.europa.eu/eu-action/carbon-removals-and-carbon-farming_en) (2025). The CRCF establishes a harmonized, science-based approach for certifying carbon removals (CR) in the European Union (EU), including those achieved through carbon farming (CF) practices that enhance soil carbon sequestration or reduce soil greenhouse gas emissions. The methodological principles and procedures described herein are aligned with the CRCF methodology for carbon farming activities on mineral soils while also integrating insights from [IPCC (2006; 2019)](references.qmd), [FAO guidelines (2019)](references.qmd), [Verra VM0042 (2025)](references.qmd) and related technical documents.
+This tool provides a framework for designing and implementing sampling strategies for carbon farming activities at project level, in line with the requirements of the [EU Carbon Removals and Carbon Farming (CRCF) Regulation](https://eur-lex.europa.eu/eli/reg/2024/3012/oj/eng) and its delegated regulation on carbon farming methodologies (2026). It is intended for project developers, operators and groups of operators, certification bodies and other stakeholders who need to plan soil sampling or water table monitoring that is statistically robust, traceable and cost-efficient.
 
-These guidelines are intended for use at the **project scale** and do not cover the establishment of national monitoring networks for Land Use, Land-Use Change, and Forestry (LULUCF) reporting or the creation of policies for national-scale carbon monitoring initiatives. Instead, these guidelines seek to bridge the gap between scientific research and practical implementation by offering an [interactive decision tree-based approach](02-how-to-use-the-decision-tree.qmd) that guides users in selecting appropriate sampling strategies for CF projects. This includes the estimation of mean (discrete value) or mapping (continuous values) of SOC stocks per field/farm/stratum in accordance with quantification and monitoring approaches set by CRCF requirements.
+The tool combines an [interactive decision tree](02-how-to-use-the-decision-tree.qmd) with these Guidelines, which explain the reasoning behind each decision. It addresses two situations that require different sampling logics:
 
-By providing recommended criteria for selecting sampling strategies, guidance on optimising sample size estimation, and approaches for balancing cost–accuracy trade-offs, these guidelines aim to: (i) support statistically robust and traceable SOC stock estimates; (ii) reduce the risks associated with biased sampling and incorrect decisions; (iii) facilitate reliable Monitoring, Verification, and Reporting (MRV) of carbon removals in mineral soils; and (iv) promote the use of standardized yet adaptable strategies across different Land Uses and Soil Types (LUSTs), including arable land, grassland and agroforestry. While the primary focus of these guidelines is on mineral soils, selected guidance on managed peatlands is also provided where methodological approaches overlap, particularly regarding sampling design for piezometer placement and spatial mapping strategies ([see Annex 2](annex-2.qmd)).
+-   **Mineral soils** (arable land, grassland and agroforestry), where the target is the SOC stock and its change over time, estimated as a mean per stratum ([Part I](03-data-and-stratification.qmd));
+-   **Organic soils** (rewetting and restoration of peatlands), where the target is spatially explicit information on water table depth (WTD), combined with proxy-specific emission factors or used as model input ([Part II](10-managed-peatlands.qmd)).
 
-## Quantification approaches for Carbon Removals in soils under CRCF {.unnumbered}
+The tool is designed for the **project scale**. It does not address the design of national monitoring networks or Land Use, Land-Use Change and Forestry (LULUCF) reporting, although data from such networks and national maps can support project-level designs. Carbon removals in living biomass (e.g., trees in agroforestry systems or hedgerows) are outside its scope.
 
-The [CRCF Delegated Act (2025)](references.qmd) recognizes two principal approaches for quantifying CR from soils (Table 1), similar to those defined in [Verra VM0042 (2025)](references.qmd). The same quantification approach shall be used consistently for both calculating the baseline and the total CR. These approaches are briefly explained below:
+## Quantification approaches {#sec-approaches}
 
-### Approach 1: Model-based estimation {.unnumbered}
+The CRCF distinguishes four approaches to quantify and monitor carbon removals and soil emission reductions. Two of them apply to SOC in mineral soils and two to organic soils (@tbl-approaches). The same approach shall be used consistently for the baseline and the activity scenario. Since the approach determines the purpose of sampling, the timing of the campaigns, the baseline, verification and the uncertainty deduction factor (UNC), it is the first decision to be made after identifying the soil type.
 
-This approach involves the use of calibrated and validated either process-based (e.g., RothC, DayCent, CANDY) or data-driven models to estimate changes in SOC stocks based on project-specific input data, consistent with [IPCC (2006; 2019)](references.qmd) Tier 3 approach, [FAO guidelines (2019)](references.qmd) and [Verra VM0042 (2025)](references.qmd). The model shall be calibrated and validated based on field-based measurements from published datasets representative of the pedo-climatic region and relevant management practices where the activity takes place.
+| Approach | Applies to | Role of field data |
+|------------------------|------------------------|------------------------|
+| **Approach 1: models** | SOC in mineral and organic soils | Soil samples (or a validated SOC stock map) to initialise the model; soil samples or monitoring network data to verify it; WTD as model input in organic soils |
+| **Approach 2: measurements** | SOC in mineral soils | Soil samples taken at the start of the activity period and resampled at the same locations at the end of each certification period |
+| **Approach 3: proxies** | Organic soils | Vegetation, WTD or land use combined with proxy-specific emission factors |
 
-The initial assessment of SOC stock to initialise the model shall be determined through soil sampling following the rules established for Approach 2 [(CRCF, 2025)](references.qmd). At least every 5 years, the original sampling locations used for model initialisation shall be resampled at the same locations for verification of the model results, following the same sampling and laboratory analysis approach. These results shall be taken into account in the uncertainty quantification for the following re-certification periods.
+: Quantification approaches relevant to soil carbon in this tool. Approach 4 (default emission factors) applies to N₂O emissions and liming and is not addressed. {#tbl-approaches}
 
-::: callout-tip
-Available data from regional or national monitoring networks with similar density of sampling points may be used for model verification.
+### Approach 1: models {.unnumbered}
+
+A process-based or data-driven model, considered compliant with the criteria of transparency, scientific credibility, suitability and accuracy, estimates SOC stock changes from activity-specific input data. Soil sampling serves two purposes:
+
+-   **Initialisation.** The initial SOC stock shall be determined from soil samples, taken as a general rule within 18 months before or after the start of the activity period, covering the main strata and following the same sampling rules as Approach 2; SOC stock information from samples taken in the five years before the start may also be used. Alternatively, a validated regional or national SOC stock map may be used.
+-   **Verification.** Soil samples shall be taken within 18 months before or after the start of the activity period and at least every five years afterwards, resampling the same locations with the same sampling and laboratory approach. Their number shall achieve the targeted uncertainty level or, for process-based models, may be set at 20% of the sample size calculated with the sample size formula ([Chapter 5](04-sample-size-and-allocation.qmd)). Data from qualifying regional or national monitoring networks may be used instead ([Chapter 10](09-remeasurement-and-verification.qmd)).
+
+Initialising the model with a map removes the initialisation sampling, but not the verification: the samples taken at the start then establish the locations to be resampled.
+
+### Approach 2: measurements {.unnumbered}
+
+SOC stock changes are measured directly, by soil sampling or by compliant proximal sensing techniques. Samples shall be taken within one year before or after the start of the activity period, and all locations shall be resampled at the end of each certification period, with the same design, strata, equipment, protocol and laboratory methods. The sampling design may be based on stratified random sampling, using a design-based or model-based approach, and the sample size shall be calculated ex ante with confidence interval or hypothesis testing methods ([Chapter 5](04-sample-size-and-allocation.qmd)).
+
+### Approaches for organic soils {.unnumbered}
+
+For the rewetting and restoration of peatlands and other organic soils, SOC is quantified with models (Approach 1) or proxies (Approach 3), not by repeated measurement of SOC stocks. Under Approach 3, vegetation types are the preferred proxy, WTD may be used as proxy, and land use may be the main proxy only in the absence of vegetation cover. WTD is the key field variable in both approaches ([Chapter 11](10-managed-peatlands.qmd)).
+
+## Role of soil sampling over time {#sec-role-of-sampling}
+
+Soil sampling has a different role at each stage of the activity, depending on the approach (@fig-role-of-sampling). The campaign at the start of the activity period is referred to in these Guidelines as the **initial campaign** or **initial assessment**. It should not be confused with the **baseline**, which in the CRCF refers to the counterfactual scenario of continued management practices (see the terminology below).
+
+![Role of soil sampling over time under Approach 1 (models) and Approach 2 (measurements) for mineral soils.](images/role-of-sampling.png){#fig-role-of-sampling width="100%"}
+
+## Terminology {#sec-terminology}
+
+::: callout-note
+## Key terms used in this tool
+
+-   **Activity area:** the spatially delimited area or areas where the carbon farming activity takes place.
+-   **Parcel:** the agricultural management unit (field) used as the primary sampling unit.
+-   **Stratum:** an area with comparable biophysical conditions (e.g., climate, soil type) and management history. Strata are defined before sampling and remain the same between measurement and remeasurement.
+-   **Sampling location:** the position within a parcel where a sample is taken; its coordinates are recorded for resampling.
+-   **Spatial support:** the size, shape and orientation of the unit from which a measurement is obtained (point, plot or pixel, transect).
+-   **Initial campaign (initial assessment):** the first sampling campaign at the start of the activity period.
+-   **Baseline:** the counterfactual scenario against which the activity is compared. Under Approach 2, it is measured in control plots or set equal to zero; under Approach 1, it is modelled. Where the baseline is set equal to zero, only increases in SOC stocks can be claimed as carbon removals; emission reductions require control plots.
+-   **Certification period:** the period between two (re-)certification audits; SOC stock changes are quantified over each certification period.
+-   **Uncertainty deduction factor (UNC):** the share of the estimated benefit deducted to account for uncertainty; at least 8% for SOC stock changes under Approaches 1 and 2, and a default of 10% when proxies are used for organic soils.
 :::
 
-### Approach 2: Measure-remeasure {.unnumbered}
+## How guidance is presented {#sec-guidance-types}
 
-This approach is based on either direct measurements of SOC using soil sampling techniques or indirect measurements using on-site proximal sensing techniques, provided that such techniques are considered compliant with certain criteria established by the Commission [(CRCF Delegated Act, 2025)](references.qmd).
+The Guidelines distinguish three types of guidance:
 
-Sampling design for mineral soils may be design-based, model-based (grid, geostatistical), or hybrid. Among these, **stratified or covariate-informed sampling is particularly recommended**, as it integrates ancillary spatial data to stratify the area by expected spatial variability, enabling reductions in sample size and costs while improving accuracy ([Heauvelink et al., 2025](references.qmd)). Different stratification approaches are discussed in detail in subsequent chapters. Regardless of the approach chosen, sampling design and strata shall remain the same between measurement and remeasurement.
+-   **Requirements** of the CRCF are stated with "shall".
+-   **Recommendations** of these Guidelines, based on statistical sampling theory and the scientific literature, are stated with "should" or "can".
+-   **Evidence and recommendations from MARVIC** are presented in dedicated boxes:
 
-Uncertainty of the sampling error may also be addressed, which arises from observing a small part of the activity area that may not fully represent the whole area [(CRCF Delegated Act, 2025)](references.qmd). In soil sampling, this uncertainty should be expressed as the standard error of the mean. Depending on the sampling approach, the estimation of this error may be based on repeated measurements of some of the fields or local information on SOC stock variability, or the statistical criteria used in the sampling design and the number of sample locations, as previously described.
+::: callout-tip
+## Evidence from MARVIC test cases
 
-According to [CRCF Delegated Act (2025)](references.qmd), **sample size** shall be calculated ex ante using confidence interval or hypothesis testing methods and be large enough to quantify changes at the lower bound of the one-tailed confidence interval with minimum confidence level of 70 %. A more statistically rigorous framework should integrate power analysis within hypothesis testing approach, see [Chapter 7: estimating sampling size](06-estimating-sample-size.qmd) for further detail.
+Findings from the practical testing of the sampling framework with high-density SOC datasets on arable land (Italy and Belgium).
+:::
 
-**Table 1.** Approaches for quantifying carbon removals in soils under CRCF
+::: callout-important
+## MARVIC recommendations
 
-| Quantification approach | Primary objective | Sampling frequency |
-|-------------------|----------------------------|-------------------------|
-| **Approach 1:** Model-based estimation | Quantify changes in SOC stocks using a calibrated and validated process-based or data-driven model | Model verification through field re-sampling at least once every 5 years |
-| **Approach 2:** Measure-remeasure | Detect changes in SOC stocks directly using field data from field/farm/stratum measurement | Field re-measurement at each re-certification audit (up to every 5 years) |
+Recommendations derived from literature reviews and discussions with the MARVIC land use and soil type (LUST) groups, for land uses where no test datasets were available (grassland, agroforestry and managed peatlands). They should be validated with project-level data.
+:::
+
+The methodological principles described here also draw on the IPCC Guidelines ([IPCC, 2006, 2019](references.qmd)), the FAO guidelines for measuring and monitoring SOC stocks ([FAO, 2019](references.qmd)) and the spatial sampling theory of  [de Gruijter et al. (2006)](references.qmd) and [Brus (2022)](references.qmd).

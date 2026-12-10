@@ -1,9 +1,0 @@
----
-title: "Annex 1"
-format: html
-editor: visual
----
-
-## Decision tree {.unnumbered}
-
-![](images/decision_tree.png){width="100%" fig-align="center"}**Figure 1**. Decision tree diagram for soil sampling design for carbon farming at a project-specific level.

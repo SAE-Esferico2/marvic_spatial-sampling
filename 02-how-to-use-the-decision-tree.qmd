@@ -1,19 +1,48 @@
----
-title: "How to use the decision tree?"
-format: html
-editor: visual
----
+# How to use the decision tree? {#sec-how-to-use}
 
-The decision tree serves as a practical tool to guide users in selecting the most appropriate soil sampling strategy. The selection is based on a structured reasoning process that helps users navigate key choices, including the estimation target (e.g., spatial mean vs. spatial mapping) and the chosen quantification approach (i.e., model-based or measure–remeasure), together with its associated verification requirements. For both quantification approaches (**Approach 1** and **Approach 2**), the initial assessment of SOC stock at the start of the activity period shall be conducted using design-based, model-based, or hybrid sampling approaches, as these provide the ground-truth data required for either model initialisation or direct change detection.
+The decision tree guides users through the choices needed to design a sampling strategy that meets the CRCF requirements. Each question is accompanied by short explanatory notes and a reference to the chapter of these Guidelines where the topic is discussed in detail. **Recommended options are marked with a star (★)**.
 
-To ensure effective use of the decision tree, this document follows a logical progression consistent with its main branches. [**Chapter 4**](03-data-requirements.qmd) outlines the data requirements needed to design an informed and statistically sound sampling strategy, including key input variables and relevant covariates. [**Chapter 5**](04-spatial-sampling-approaches.qmd) provides an overview of major soil sampling approaches, summarizing their principles, strengths, and limitations. This section also reflects the two main decision pathways in the tree: the estimation of **spatial means of SOC stocks** for each field (right branch of the decision tree) and **SOC stock mapping** (left branch). [**Chapter 6**](05-types-of-space-time-sampling-designs.qmd) introduces space–time sampling designs, which apply specifically to the measure–remeasure approach under the CRCF framework. [**Chapter 7**](06-estimating-sample-size.qmd) provides guidance on estimating the appropriate sample size to achieve the desired statistical power and confidence level, including the minimum confidence requirement defined by CRCF. [**Chapter 8**](07-spatial-support.qmd) discusses the selection of the spatial support and its recommendation for different LUSTs. [**Chapter 9**](08-sample-collection-and-analysis.qmd) describes field and laboratory procedures for soil collection and analysis, including SOC content and bulk density determination as well as the calculation of SOC stocks. Finally, [**Chapter 10**](09-estimation-of-spatial-means-and-mapping.qmd) briefly presents statistical estimators and techniques for design-based inference and mapping, aligned with the two main decision pathways in the tree.
+## Structure of the decision tree {#sec-tree-structure}
+
+The tree starts with two choices that determine the rest of the path:
+
+1.  **Soil type of the activity area.** Mineral soils (arable land, grassland and agroforestry) follow the reference sampling workflow for SOC stocks ([Part I](03-data-and-stratification.qmd)). Organic soils (rewetting and restoration of peatlands) follow a branch focused on mapping and monitoring water table depth ([Part II](10-managed-peatlands.qmd)).
+2.  **Quantification approach.** For mineral soils, Approach 1 (models) or Approach 2 (measurements); for organic soils, Approach 1 (models) or Approach 3 (proxies). The approach determines the purpose of sampling, the timing of the campaigns, the baseline, verification and uncertainty ([Section 1.1](01-introduction.qmd#sec-approaches)).
+
+For mineral soils, the tree also asks for the land use (and, for grassland and agroforestry, the practice or the spatial configuration of the trees). These choices are remembered, so that later steps show notes specific to the land use and approach selected, for instance on covariates, spatial support, sampling depth or baseline.
+
+The questions are organised in seven phases, shown at the top of the tree (@tbl-tree-phases).
+
+| Phase | Mineral soils | Organic soils | Chapter |
+|-------------------|-------------------|-------------------|-------------------|
+| ① Scope and approach | Land use, practice, quantification approach, model initialisation and verification data | Eligibility, approach, proxy and proxy model | [1](01-introduction.qmd), [10](10-managed-peatlands.qmd) |
+| ② Stratification | Covariates and delineation of strata | Delineation of organic soils, peat depth survey, strata | [3](03-data-and-stratification.qmd), [10](10-managed-peatlands.qmd) |
+| ③ Sample size and design | Sample size, allocation among strata and parcel selection | Mapping approach (design-based or model-based) | [4](04-sample-size-and-allocation.qmd), [10](10-managed-peatlands.qmd) |
+| ④ Locations and support | Sampling designs within parcels and spatial support | Monitoring network and spatial support | [5](05-sampling-designs-within-parcels.qmd), [6](06-spatial-support.qmd), [10](10-managed-peatlands.qmd) |
+| ⑤ Field and laboratory | Timing, depth, bulk density, laboratory analysis, SOC stock | WTD characteristic and methane peak | [7](07-sample-collection-and-analysis.qmd), [10](10-managed-peatlands.qmd) |
+| ⑥ Estimation and uncertainty | Estimation, SOC stock change, baseline and UNC | Emissions per stratum and UNC | [8](08-estimation-change-and-uncertainty.qmd), [10](10-managed-peatlands.qmd) |
+| ⑦ Monitoring and verification | Remeasurement (Approach 2) or verification (Approach 1) | Monitoring plan | [9](09-remeasurement-and-verification.qmd), [10](10-managed-peatlands.qmd) |
+
+: Phases of the decision tree and corresponding chapters of the Guidelines. {#tbl-tree-phases}
+
+## Reference workflow for mineral soils {#sec-workflow}
+
+For mineral soils, the decision tree follows a reference workflow of nine steps (@fig-workflow). Steps 1–3 (sample size, stratification, allocation and parcel selection) are common to arable land, grassland and agroforestry; the land use mainly changes the covariates available for stratification and the design within parcels (Step 4). Sample size estimation and stratification are iterative: a preliminary sample size indicates how many strata can be sampled, and the sample size is recalculated once strata are defined. The decision tree therefore presents stratification first.
+
+![Reference sampling workflow for mineral soils, from the initial assessment of SOC stocks (Steps 1–4) to field and laboratory procedures (Steps 5–6), estimation (Step 7), and certification and monitoring (Steps 8–9). Steps 5–8 are repeated at the same locations in each subsequent campaign.](images/workflow-9-steps.png){#fig-workflow width="100%"}
+
+## Navigating the tree {#sec-navigation}
+
+-   Click an option to move to the next question; intermediate results are shown in green boxes, and the final outcome summarises the monitoring or verification requirements.
+-   The breadcrumb above the question shows the choices made; click any of them to return to that point. The **Back** button undoes the last choice, and **Restart** returns to the first question.
+-   Notes highlighted in green are specific to the land use, practice or approach selected earlier.
 
 ------------------------------------------------------------------------
 
 ```{=html}
-<iframe src="decision_tree.html" 
-        width="100%" 
-        height="820px" 
+<iframe src="decision_tree.html"
+        width="100%"
+        height="900px"
         style="border:none; border-radius:10px; overflow:hidden;">
 </iframe>
 ```

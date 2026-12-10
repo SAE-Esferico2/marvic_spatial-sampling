@@ -1,0 +1,148 @@
+# Managed peatlands {#sec-peatlands}
+
+## Why peatlands require a different sampling logic {#sec-peat-specifics}
+
+Managed peatlands differ fundamentally from the mineral soils addressed in the previous chapters. The rewetting and restoration of peatlands and other organic soils aims to raise the water table, and the resulting net soil emission reduction is quantified through models (Approach 1) or proxies (Approach 3), rather than through repeated measurement of SOC stocks. Eligible proxy models correlate vegetation types, water table depth (WTD) or land use with GHG fluxes; vegetation is the preferred proxy, and land use may be used as the main proxy only in the absence of vegetation cover.
+
+This chapter focuses on WTD, the key variable to be monitored in the field: it is a proxy in its own right, it controls vegetation development, it supports the plausibility of the absence of a methane peak, and it is a key input for models under Approach 1. Where rewetting leads to a shallow WTD, the target may also include the re-establishment of peat-forming vegetation, which requires detailed vegetation mapping and is not addressed here. The objective at project level is to produce spatially explicit information on WTD across the activity area, i.e., maps, that can be combined with proxy-specific emission factors. This has several consequences for sampling design:
+
+-   WTD is a dynamic variable, so its characterisation requires time series rather than one-off measurements.
+-   Most of the spatial variation of WTD occurs at short distances, driven by microtopography, distance to ditches and water management structures, and peat properties ([Knotters et al., 2022](references.qmd); [Koch et al., 2023](references.qmd)), both in small, internally variable peatlands and in large, continuous ones.
+-   Hydraulic conductivity varies strongly between and within peatland types and is a major source of uncertainty in WTD predictions; dry peat can also become hydrophobic, which affects its hydrological behaviour and the interpretation of remote sensing signals.
+-   In some regions, the peat layer is covered by, or mixed with, mineral soil of variable thickness, which complicates the use of generalised proxies. Such soils can emit as much CO₂ as true peat soils ([Tiemeyer et al., 2016](references.qmd)), but whether they qualify as organic soils depends on the definition applied ([Pierce et al., 2026](references.qmd)).
+-   The relationship between WTD and GHG emissions is non-linear, so applying an emission factor to the mean WTD of a mapping unit generally differs from averaging the emissions over the distribution of WTD within that unit ([Koch et al., 2023](references.qmd)). The spatial distribution of WTD is therefore more informative than its mean alone.
+
+The design questions addressed in this chapter are: which mapping approach is appropriate, given the intended use of the map and the available data; where monitoring locations should be placed and how many are needed; how point measurements relate to the support of the map and of remote sensing data; and how map accuracy should be assessed.
+
+## Requirements relevant to sampling and mapping {#sec-peat-requirements}
+
+**Peatland delineation.** Organic soils are defined according to the 2006 IPCC Guidelines or national definitions accepted under GHG inventory reporting ([IPCC, 2006](references.qmd)). Mineral soils may be included in the activity area only if the changes in emissions on those soils as a result of the activity are accounted for.
+
+**Peat depth and activity period.** The activity area shall be stratified on the basis of comparable peat depths and peat depletion times before the beginning of the activity period, since the maximum duration of the activity period depends on the peat depletion time. The peat depletion time is the period over which the peat layer would disappear in the absence of the activity, calculated from the peat depth and a depletion rate of 1.0 cm per year for bogs and 1.5 cm per year for fens, unless a different rate is justified. The activity period is at least 10 years and at most the shorter of 30 years and the peat depletion time. Peat depth measurements shall be taken in a systematic or randomly stratified raster or along transects, with appropriate cover and spacing; where relevant surface height differences occur, such as on former peat extraction sites, the measurement points shall be guided by a high-resolution DEM. Peat depth shall be cored up to a maximum depth of 50 cm, following standard scientific protocols justified in the activity plan. Since the maximum activity period is 30 years, peat layers deeper than about 45 cm do not shorten it at the default depletion rates, which explains why deeper coring is not required. Peat depth also matters for WTD mapping, since it sets the lower boundary of the effective WTD where the water table falls below the peat layer ([Koch et al., 2023](references.qmd)).
+
+**Collection of proxy information.** The collection of proxy information shall be stratified to represent the relevant differences in relief, vegetation composition and structure, WTD and peat depth in the activity area. It may use a grid, a geostatistical approach, wall-to-wall mapping or a combination of these, and the coordinates of field sampling locations shall be recorded to support resampling.
+
+**Frequency.** Where vegetation is used as a proxy, the activity area shall be mapped at a scale of at least 1:10,000 every five years. Where WTD is used as a proxy, it shall be measured or modelled at least twice per month, where feasible. The possibility of modelling WTD opens the way to combining a limited number of continuously monitored locations with spatial models.
+
+**Emission factors.** Where vegetation types, WTD classes or land-use types are used as proxies, the emission factor is the mean of the respective measured annual emission values. Where WTD is used as a continuous variable, the emission factor is derived from the regression line between WTD and GHG fluxes. The WTD map must therefore deliver either the areal share of each WTD class or continuous WTD values, in the form required by the selected proxy model.
+
+**Proxy models.** The proxy model linking WTD or vegetation to GHG fluxes shall be recognised as compliant. It shall be based on a meta-analysis of published data including at least CO₂ and CH₄ emissions, and on year-round GHG measurements on at least 100 sites representing at least 10 combinations of WTD and vegetation, where feasible in the region of the activity area. Where a model from another region is used, year-round measurements on at least 10 local sites representing at least 5 combinations are required. This requirement concerns the emission model, not the WTD map, but both must use the same WTD characteristic.
+
+**Methane peak.** During the first five years of the activity, the absence of a methane emission peak shall be plausible based on monitored vegetation and WTD; otherwise, 10 t CO₂-eq ha⁻¹ yr⁻¹ is deducted. WTD monitoring therefore also serves to demonstrate this plausibility.
+
+**Uncertainty.** When proxies are used to quantify CO₂ and CH₄ emissions from organic soils, a default uncertainty deduction factor of 10% applies.
+
+::: callout-important
+## MARVIC recommendations on proxy models
+
+-   Proxy models meeting the requirement of 100 sites can in practice only be derived from large regional or national datasets, not at project level (e.g., the German inventory methodology for organic soils, based on more than 250 annual GHG balances; [Tiemeyer et al., 2020](references.qmd)), and few regions currently have datasets of this size. For a project, check that a model recognised as compliant exists for the region of the activity area and, where a model from another region is used, that year-round GHG measurements on at least 10 local sites are available or planned.
+-   Response functions can be similar across regions (e.g., Danish and German CO₂ functions differed by about 1% on average; [Koch et al., 2023](references.qmd)), which supports using a model from another region with local measurements. However, the CO₂ response to WTD can also be strongly site-specific and depends on WTD dynamics, not only on the annual mean ([Tiemeyer et al., 2016](references.qmd)).
+-   The choice of proxy model can strongly influence the results, since many models link GHG fluxes to the annual mean WTD across land uses and peat types. Stratification by peat type or land use improves WTD estimates even if it cannot be carried into the proxy model, and applying the proxy model per stratum before aggregating by area accounts for the non-linearity of the WTD–emission relationship.
+:::
+
+## Approaches to mapping water table depth {#sec-wtd-mapping}
+
+Two broad approaches can be distinguished. They differ in the type of map they produce and in the role of models, and therefore in how monitoring locations should be selected. Model-based raster mapping uses the purposive and model-based logic of mapping ([Chapter 5](05-sampling-designs-within-parcels.qmd#sec-purposive-designs)), whereas design-based mapping applies probability sampling ([Chapter 5](05-sampling-designs-within-parcels.qmd#sec-probability-designs)) within each mapping unit.
+
+### Model-based raster mapping with remote sensing and ancillary data {#sec-wtd-model}
+
+Model-based approaches predict WTD at unsampled locations from covariates, producing high-resolution raster maps. Studies estimating WTD with remote sensing (@tbl-wtd-studies) calibrated their models against in-situ WTD measurements from wells or automatic loggers, with networks ranging from fewer than ten to more than 250 locations and measurement frequencies from hourly to daily. Most relied on C-band SAR (Sentinel-1), sometimes combined with optical data (Sentinel-2, Landsat); others used L-band SAR or hyperspectral imagery. Earlier studies used correlation analysis or linear regression, more recent ones machine learning such as random forest and gradient boosting. Ancillary variables included surface topography, peat depth, meteorological data, distance to bunds and peat dams ([Reddin et al., 2025](references.qmd)), and distance to ditches and water bodies and cropping history as an indicator of field wetness ([Koch et al., 2023](references.qmd)).
+
+| Study | Site(s) | In-situ WTD data | Remote sensing and other covariates | Method | WTD map |
+|------------|------------|------------|--------------|------------|------------|
+| [Kalacska et al. (2018)](references.qmd) | Bog, Canada | Continuous logger at one location | Airborne SWIR hyperspectral (NDWI~1240~) | Linear regression | Yes (1 m) |
+| [Bechtold et al. (2018)](references.qmd) | 17 peatland complexes, Germany | 179 wells | ENVISAT ASAR C-band | Correlation | No |
+| [Asmuß et al. (2019)](references.qmd) | Grasslands on organic soils, Germany | 60 wells | Sentinel-1 C-band | Correlation | No |
+| [Burdun et al. (2020)](references.qmd) | Two bogs, Estonia | 8 wells | Landsat (surface temperature, vegetation indices), MODIS | Trapezoid models | No |
+| [Lees et al. (2021)](references.qmd) | Restored peatlands and blanket bogs, UK | 13 time series (dipwell clusters and single dipwells) | Sentinel-1 C-band | Correlation | No |
+| [Räsänen et al. (2022)](references.qmd) | 50 restored and undrained peatlands, Finland | Continuous multi-year series | Sentinel-1, Sentinel-2, Landsat | Random forest | No |
+| [Toca et al. (2023)](references.qmd) | Near-natural and restored sites, UK | 11 stations | Sentinel-1 C-band | Linear regression, random forest | No |
+| [Isoaho et al. (2024)](references.qmd) | Six peatlands, Finland | 268 measurements | Sentinel-1, Sentinel-2, Landsat | Random forest | Yes |
+| [Sterratt et al. (2024)](references.qmd) | Raised bog, UK | 26 loggers | ALOS-2 PALSAR-2 L-band | Random forest, relaxed lasso | No |
+| [Reddin et al. (2025)](references.qmd) | Rewetted peatlands, Ireland | \> 45 piezometers (hourly) | Sentinel-1, Sentinel-2, meteorology, distance to bunds and peat dams, peat depth | Random forest, gradient boosting | Yes |
+
+: Studies estimating WTD in peatlands with remote sensing. {#tbl-wtd-studies tbl-colwidths="[17,17,16,24,15,11]"}
+
+These studies highlight several limitations relevant to sampling design:
+
+-   Temporal correlations between radar backscatter and WTD were typically moderate, around 0.4–0.5 ([Asmuß et al., 2019](references.qmd)).
+-   Relationships were highly site-specific and season-dependent. Both very shallow and deep water tables were difficult to detect, and pre-restoration WTD in well-drained sites may not be estimable from remote sensing ([Isoaho et al., 2024](references.qmd)).
+-   Rainfall, flooding and frozen soil introduced noise that had to be filtered.
+-   Several studies found that remote sensing reproduced temporal WTD dynamics reasonably well but could not reliably detect spatial differences ([Lees et al., 2021](references.qmd); [Sterratt et al., 2024](references.qmd)).
+-   Only three studies explicitly produced spatial WTD maps, and combining SAR and optical data gave the best performance ([Isoaho et al., 2024](references.qmd); [Reddin et al., 2025](references.qmd)).
+-   In narrow fields, such as those between ditches in Dutch polders, few pure pixels remain at the resolution of Sentinel-1 and Sentinel-2, which limits the use of remote sensing covariates.
+
+At national scale, [Koch et al. (2023)](references.qmd) mapped WTD for Danish peatlands at 10 m resolution with gradient boosting, using about 24,500 WTD observations and covariates on topography, distance to water bodies and ditches, land use and field wetness.
+
+For sampling design, these findings imply two things. First, monitoring locations should cover the range of conditions (covariate or feature space) over which the model will be applied, including the full range of microtopography, vegetation, peat depth and distance to water management structures; purposive or feature space coverage designs are appropriate for this purpose. Second, map accuracy cannot be inferred from model fit alone. Leave-location-out cross-validation is the minimum needed to avoid the inflation of accuracy by spatial autocorrelation ([Sterratt et al., 2024](references.qmd)); validation with an independent probability sample, which allows design-based estimation of map quality indices ([Chapter 8](08-estimation-change-and-uncertainty.qmd#sec-mapping)), is preferable.
+
+### Design-based mapping by probability sampling {#sec-wtd-design}
+
+[Knotters et al. (2022)](references.qmd) proposed an alternative for areas where most WTD variation occurs at short distances within fields between ditches, which cannot be mapped with geostatistical or physical models at reasonable cost or with acceptable accuracy. Instead of predicting WTD for each raster cell, the method estimates the spatial cumulative distribution function of WTD characteristics within predefined mapping units. The result is a choropleth map showing, for each unit, summary statistics such as the median, the interquartile range, the probability of exceeding a critical depth, or the areal share of each WTD class. Although the authors focused on seasonal characteristics (mean highest and mean lowest WTD), the method applies equally to the annual mean WTD used by most proxy models.
+
+In their application to 1,945 km² of polders and wetlands in Friesland (the Netherlands), the design combined three levels of stratification:
+
+-   **primary strata:** 26 units of homogeneous drainage conditions, from a soil map clustered by drainage properties combined with water level management units;
+-   **secondary strata:** compact geographical strata within each primary stratum (k-means), to improve spatial coverage;
+-   **tertiary strata:** areas closer than 25 m to ditches and areas at 25 m or more.
+
+Two locations were selected at random in each tertiary stratum, giving 296 boreholes. WTD characteristics at the boreholes were derived from measurements at "well-timed moments", taken simultaneously with 41 observation wells with long time series, through a regression between the WTD characteristic in the wells and the WTD observed at those moments ([te Riele and Brus, 1991](references.qmd)). Censored observations, where the water table was below the borehole, were handled with non-parametric regression and Kaplan–Meier estimation, and uncertainty from both the regression and the sampling was quantified with 10,000 bootstrap realisations.
+
+Several features make this approach relevant:
+
+-   Uncertainty is quantified without relying on unverifiable model assumptions, so the maps can serve as benchmarks for validating model-based maps.
+-   The output (distribution functions or areal shares of WTD classes per mapping unit) can be combined directly with class-based emission factors and accounts for the non-linearity of the WTD–emission relationship.
+-   Map resolution is set by mapping units relevant to water management rather than by an arbitrary raster resolution, which prevents high resolution from being mistaken for high accuracy. Resolution should always be balanced against accuracy, and uncertainty integrated in the map itself, for instance as probabilities of exceedance.
+-   For poorly accessible areas, a two-stage variant selects fields at random within primary strata and then locations at random within the selected fields, the same structure as the stratified two-stage design for mineral soils ([Chapter 4](04-sample-size-and-allocation.qmd#sec-parcels)).
+
+The approach also has limitations. The well-timed method assumes that the water table reaches its seasonal extremes at the same moment across the area, which is reasonable for fast-reacting, shallow groundwater systems such as polders and wetlands. The reference time series must not be affected by changes in water management: after rewetting, the hydrological regime changes, so series recorded before the activity cannot characterise WTD during the activity, and new reference series must be established. Finally, the method was developed for regional mapping units; at project scale, mapping units must be defined within the activity area, for instance by combining peat depth classes, peatland type, water management units and distance to ditches or structures.
+
+## Designing WTD monitoring networks {#sec-wtd-networks}
+
+### Stratification {#sec-peat-strata}
+
+Both mapping approaches benefit from stratifying the activity area on variables that explain WTD variation, such as:
+
+-   peat depth, which is also required to set the activity period;
+-   peatland type (e.g., bogs versus fens, which also determines the default depletion rate);
+-   water level management units;
+-   LiDAR-derived microtopography;
+-   distance to ditches, drains, bunds and peat dams;
+-   vegetation;
+-   land use and cropping history.
+
+At project level, these layers can usually be derived from LiDAR data, ditch network maps, water board information and LPIS records. Distance to ditches was an effective tertiary stratification variable in [Knotters et al. (2022)](references.qmd), and distance to water bodies and ditches were the most important covariates for WTD in Danish lowland soils ([Koch et al., 2023](references.qmd)).
+
+### Monitoring locations, support and timing {#sec-peat-locations}
+
+**Permanent and temporary locations.** Continuous monitoring with automatic loggers satisfies the frequency requirement but is costly to install and maintain. Combining a limited number of permanent loggers, which cover the main strata and capture the seasonal dynamics, with a larger number of temporary locations, which provide the spatial detail, is the most efficient strategy. Temporary locations can be boreholes measured at well-timed moments (@sec-wtd-design) or calibration points for remote sensing models (@sec-wtd-model).
+
+**Spatial support.** Piezometers measure WTD at a point, whereas maps and remote sensing pixels represent areas. Buffers of 25–50 m around monitoring sites have been used to link in-situ measurements to remote sensing data ([Lees et al., 2021](references.qmd); [Räsänen et al., 2022](references.qmd); [Toca et al., 2023](references.qmd); [Sterratt et al., 2024](references.qmd)). Where WTD varies within such a footprint, averaging several dip wells within a short distance improves representativeness ([Lees et al., 2021](references.qmd)). The support of the in-situ observations should be consistent with the resolution of the covariates and of the map, and kept identical over time.
+
+**Temporal design.** WTD shall be measured or modelled at least twice per month where feasible. Sensitivity analyses of the emission model can help determine the temporal resolution it requires. Remote sensing scenes affected by heavy rainfall, flooding or frozen soil should be excluded.
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Delineate the peatland first.** Start from national soil or peatland maps, refine with land-use information and LiDAR-derived microtopography, and verify in the field through the peat depth measurements required to stratify the activity area.
+-   **Peat depth and microtopography are essential.** Obtain peat depth before deploying instruments.
+-   **Designs without remote sensing are possible.** Since most stratification layers do not depend on satellite imagery, a design can be built where narrow fields leave too few suitable pixels: define strata from water level management units, microtopography, peat maps and land use, and select locations at random within distance zones from ditches, following the same logic as distance zones from tree rows in agroforestry ([Chapter 6](06-spatial-support.qmd#sec-agroforestry)).
+-   **Density of locations.** A density of two piezometers per hectare was discussed, but given the spatial variability of peatlands the appropriate density is expected to be higher. It should be derived from the precision required per mapping unit rather than fixed per area.
+-   **Annual characteristics.** Annual WTD characteristics, such as the annual mean WTD used by most proxy models, can be derived from a few permanent sites capturing seasonal fluctuations combined with spatial information from temporary locations. A single mean WTD per parcel, even from several observations, does not capture within-parcel variation and is not sufficient where the objective is a map or where emissions are derived from class-based emission factors.
+-   **Aggregation.** Apply continuous proxy models per stratum or mapping unit before aggregation, rather than to the mean WTD of the activity area, and make sure the WTD characteristic mapped is the one used by the proxy model.
+:::
+
+### Monitoring plan {#sec-peat-monitoring-plan}
+
+The coordinates of all monitoring locations shall be recorded, and the monitoring plan shall describe:
+
+-   the stratification, sampling and mapping design, including the justification of sample site selection, field procedures and equipment used;
+-   a demonstration that this design is appropriate and sufficient to assess GHG fluxes for the activity area over the certification period;
+-   the procedures for dealing with exclusions and replacements;
+-   the expected minimum relevant GHG flux change over the certification period and the expected variability in GHG fluxes.
+
+In addition, these Guidelines recommend documenting the WTD characteristic mapped and its consistency with the proxy model.
+
+## Summary {#sec-peat-summary}
+
+Managed peatlands require a different sampling logic from mineral soils: the target variable is WTD rather than SOC stock, its characterisation requires time series, and the objective is a map rather than a mean per stratum. Model-based raster mapping requires monitoring locations covering the feature space and independent validation; design-based mapping estimates the distribution of WTD within mapping units with model-free uncertainty. The two are complementary: design-based estimates can benchmark model-based maps, and both benefit from a network combining a few permanent loggers with a larger number of temporary locations. Remote sensing captures temporal WTD dynamics better than spatial differences and its performance is site-specific, so spatially explicit WTD information at project scale still depends strongly on in-situ data and on stratification by microtopography, peat depth, peatland type, water management and distance to drainage structures.

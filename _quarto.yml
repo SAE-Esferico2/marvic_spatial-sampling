@@ -1,31 +1,34 @@
 project:
   type: book
+  resources:
+    - decision_tree.html
 
 book:
-  title: "Smart soil sampling tool for carbon farming at project-specific level"
+  title: "Smart soil sampling decision tool for carbon farming at project level"
   
   author: 
     - "Karina MARQUES (EMS)"
     - "Fenny van EGMOND (WR)"
-    - "Marta BERTOLA (UCSC)"
     - "Andrea FERRARINI (UCSC)"
-    - "Martin KNOTTERS (WR)"
-    - "Greet RUYSSCHAERT (ILVO)"
+    - "Michele CROCI (UCSC)"
   
-  chapters:
+  chapters: 
     - index.qmd
     - 01-introduction.qmd
     - 02-how-to-use-the-decision-tree.qmd
-    - 03-data-requirements.qmd
-    - 04-spatial-sampling-approaches.qmd
-    - 05-types-of-space-time-sampling-designs.qmd
-    - 06-estimating-sample-size.qmd
-    - 07-spatial-support.qmd
-    - 08-sample-collection-and-analysis.qmd
-    - 09-estimation-of-spatial-means-and-mapping.qmd
+    - part: "Mineral soils"
+      chapters:
+        - 03-data-and-stratification.qmd
+        - 04-sample-size-and-allocation.qmd
+        - 05-sampling-designs-within-parcels.qmd
+        - 06-spatial-support.qmd
+        - 07-sample-collection-and-analysis.qmd
+        - 08-estimation-change-and-uncertainty.qmd
+        - 09-remeasurement-and-verification.qmd
+    - part: "Organic soils"
+      chapters:
+        - 10-managed-peatlands.qmd
     - references.qmd
-    - annex-1.qmd
-    - annex-2.qmd
     
 format:
   html:

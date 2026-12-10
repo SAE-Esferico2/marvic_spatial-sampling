@@ -1,0 +1,94 @@
+# Estimation, SOC stock change and uncertainty {#sec-estimation}
+
+This chapter covers Steps 7 and 8 of the reference workflow: estimating SOC stocks for each stratum, quantifying the change over each certification period and its uncertainty, and calculating the uncertainty deduction factor (UNC).
+
+## Estimating the mean SOC stock {#sec-mean}
+
+For any probability design, the mean SOC stock can be estimated with the Horvitz–Thompson (**π**) **estimator**, a weighted sum of the observations in which each location is weighted by the inverse of its inclusion probability ([Brus, 2022](references.qmd)). This gives unbiased estimates without assumptions about the spatial variation of SOC:
+
+-   for simple random sampling, the π estimator is the unweighted sample mean;
+-   for stratified simple random sampling, it is the weighted sum of the stratum means, with weights equal to the relative size (area) of the strata:
+
+$$
+\bar{z}_{st} = \sum_{h=1}^{H} W_h \, \bar{z}_h, \qquad
+SE(\bar{z}_{st}) = \sqrt{\sum_{h=1}^{H} W_h^2 \, \frac{s_h^2}{n_h}}
+$$ {#eq-strat}
+
+where $W_h$ is the relative area of stratum $h$, $\bar{z}_h$ and $s_h^2$ are the sample mean and variance in stratum $h$, and $n_h$ is the number of observations in it;
+
+-   for spatially balanced designs (LPM, GRTS), the mean is also estimated with the π estimator, but its variance can only be approximated;
+-   for the **stratified two-stage design** (parcels selected within strata, locations within parcels), the two-stage estimator should be used, which accounts for differences in parcel size and for the selection probabilities of the parcels. Its variance can be estimated from the variation between the parcel means within each stratum, which is why at least two parcels per stratum are needed ([Brus, 2022](references.qmd)).
+
+The result is a mean SOC stock for each stratum (or for other domains, such as farms, if enough samples fall within them), not a value for each parcel. Where covariates are available for the whole activity area, **model-assisted estimators** (regression, ratio or post-stratified estimators) can increase precision while remaining approximately design-unbiased.
+
+For purposive designs (cLHS, FSCS), inclusion probabilities are unknown and the mean and its variance must be estimated with a model of the spatial variation (model-based inference), whose assumptions shall be documented.
+
+## SOC stock mapping and validation {#sec-mapping}
+
+Maps of SOC stocks can be produced from purposive or probability samples with geostatistics or machine learning (e.g., [Adhikari et al., 2014](references.qmd); [Heuvelink et al., 2020](references.qmd)). Where a map is used to initialise a model under Approach 1, its validation shall be documented. Validation should use independent observations not used for mapping, ideally from a probability sample, so that map quality indices can be estimated with design-based inference without a model of the prediction errors ([Brus, 2022](references.qmd)). Common indices are the mean error (ME), mean absolute error (MAE), mean squared error (MSE), coefficient of determination (R²) and model efficiency coefficient (MEC).
+
+## SOC stock change {#sec-change}
+
+Certified units are based on SOC stock changes over each certification period, not on stocks. The change is calculated for each stratum as the difference between the stock at the end and at the start of the certification period, based on resampling of the same locations, and converted to CO₂ by multiplying by −44/12. Since the change is expressed in tonnes of carbon, the mean change per hectare in each stratum is multiplied by the stratum area, and the stratum totals are summed over the activity area. Equivalently, the mean change per hectare for the activity area is the area-weighted mean of the stratum means.
+
+When the same locations are resampled, the change should be computed at each location (paired differences) and then averaged. The variance of paired differences is generally much smaller than the variance of the stocks, which makes resampling the same locations far more efficient than drawing new ones.
+
+## Baseline {#sec-baseline}
+
+-   **Approach 1:** the projected baseline is adjusted at each re-certification audit to account for actual weather conditions.
+-   **Approach 2:** the baseline shall be measured in **control plots** where the same management as in the reference period is carried out, or **set equal to zero**. Where the baseline is set equal to zero, only increases in SOC stocks can be claimed as carbon removals; emission reductions require control plots. Control plots shall be sampled with the same design, protocol and laboratory methods as the activity area.
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Grassland:** for improved management of permanent grassland, control plots are grassland parcels managed as in the reference period, comparable in soil, climate and management history; for conversion of cropland to grassland, control plots are cropland under the reference crop rotation. Ploughing for renewal or reseeding can release accumulated SOC and should be recorded and assessed as a potential reversal.
+-   **Agroforestry:** control plots can be selected using five criteria: geographic distance, inherent site properties, land-use history, landscape context and management ([Minarsch et al., 2025](references.qmd)). Using the centre of the alley as a control is only defensible in systems with small trees or wide alleys ([Minarsch et al., 2024](references.qmd)).
+:::
+
+## Uncertainty {#sec-uncertainty}
+
+The uncertainty of the estimated change shall combine:
+
+-   the **sampling error** (standard error of the mean, from repeated sampling of the same locations or local information on SOC variability);
+-   the **measurement error** (from the laboratories; when the same locations are resampled, random laboratory error is already reflected in the variability of the paired differences);
+-   under Approach 1, the **model prediction error**.
+
+Where control plots are used, the uncertainty of the change in the control plots should also be included, since the benefit is the difference between the two changes. Where relevant, spatial autocorrelation shall be accounted for when aggregating uncertainty over the activity area, and uncertainty may be cumulated over several certification periods.
+
+## Uncertainty deduction factor {#sec-unc}
+
+The uncertainty deduction factor is calculated as:
+
+$$
+UNC = \frac{SE_{\Delta}}{\Delta} \times t_{ci} \quad \text{(Approach 2)}, \qquad
+UNC = \frac{SD_{\Delta}}{\Delta} \times t_{ci} \quad \text{(Approach 1)}
+$$ {#eq-unc}
+
+where $\Delta$ is the mean estimated SOC stock change, $SE_{\Delta}$ is the standard error of the mean measured change, $SD_{\Delta}$ is the standard deviation of the mean modelled change, and $t_{ci}$ is the t-value for a one-sided 70% confidence level (about 0.52 for large samples). **UNC shall be at least 8%**. It is calculated at the level of the group of operators and applied to the difference between baseline and activity removals before associated GHG emissions are subtracted. Where the result is negative despite an increase in removals, it is recorded as a crediting deficit and subtracted in the following certification period.
+
+Because $\Delta$ is in the denominator, UNC increases sharply when the expected change is small relative to its uncertainty. The decisions on sample size, design and support ([Chapters 5](04-sample-size-and-allocation.qmd)–[7](06-spatial-support.qmd)) and the resampling of the same locations ([Chapter 10](09-remeasurement-and-verification.qmd)) therefore directly determine the share of the estimated removals that can be certified.
+
+::: {.callout-note collapse="false"}
+## Worked example
+
+**Approach 2 (measurements).** An activity area of 100 ha is divided into two strata: stratum A (60 ha, W = 0.6) and stratum B (40 ha, W = 0.4). The same 20 locations were sampled at the start and at the end of a five-year certification period (12 in A, 8 in B), and the baseline is set equal to zero.
+
+1.  Change at each location: ΔSOC = SOC stock at the end − SOC stock at the start (t C ha⁻¹, 0–30 cm).
+2.  Mean and standard error of the changes in each stratum (SE = SD/√n): stratum A, mean = 2.0, SD = 2.4, SE = 2.4/√12 = 0.69; stratum B, mean = 1.0, SD = 2.0, SE = 2.0/√8 = 0.71 t C ha⁻¹.
+3.  Area-weighted mean change: Δ = 0.6 × 2.0 + 0.4 × 1.0 = 1.6 t C ha⁻¹, i.e., 1.6 × 100 ha = 160 t C for the activity area.
+4.  Standard error of the mean change (@eq-strat): SE = √(0.6² × 0.69² + 0.4² × 0.71²) = 0.50 t C ha⁻¹.
+5.  t-value for a one-sided 70% confidence level with 18 degrees of freedom (20 locations − 2 strata): t ≈ 0.53.
+6.  UNC = (0.50/1.6) × 0.53 ≈ 0.17, i.e., 17%, above the minimum of 8%.
+7.  Removals: 160 t C × 44/12 ≈ 587 t CO₂. Net carbon removal benefit ≈ 587 × (1 − 0.17) ≈ 488 t CO₂, before subtracting associated GHG emissions.
+
+If control plots are used instead of a zero baseline, the mean change in the control plots is subtracted from that in the activity area, and the two standard errors are combined as √(SE²~activity~ + SE²~control~).
+
+**Approach 1 (models).** The standard deviation of the mean modelled change is obtained either from a Monte Carlo simulation, in which the model is run many times (e.g., 1,000) with parameters and inputs (e.g., initial SOC stock, bulk density, weather) drawn from their uncertainty distributions, or from validation against measurements, as the standard deviation of the differences between modelled and measured values. For example, a mean modelled change of 1.5 t C ha⁻¹ with a standard deviation of 0.45 t C ha⁻¹ gives UNC = (0.45/1.5) × 0.52 ≈ 0.16, i.e., 16%.
+:::
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Permanent grassland and young agroforestry systems:** expected changes within a five-year certification period are small relative to existing stocks and their  ([Doblas-Rodrigo et al., 2022](references.qmd)), so UNC may be high. Anticipate the minimum detectable difference and the resulting UNC when estimating the sample size ([Chapter 5](04-sample-size-and-allocation.qmd)).
+-   **Agroforestry:** SOC stocks are calculated per distance zone, aggregated to the parcel with area-weighted means, and then to strata and the activity area. The area shares of the zones should be measured in the field or derived from high-resolution imagery and documented in the monitoring plan.
+:::

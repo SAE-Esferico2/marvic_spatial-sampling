@@ -1,0 +1,90 @@
+# Spatial support and land-use-specific designs {#sec-support}
+
+This chapter covers the second part of Step 4 of the reference workflow: the spatial support of each observation and how sampling within parcels is adapted to arable land, grassland and agroforestry.
+
+## Concept {#sec-support-concept}
+
+Spatial support defines the physical size, shape and orientation of the unit from which a soil measurement is made. It ranges from a point support (e.g., a single soil core) to a block or areal support (e.g., a pixel or a parcel) ([de Gruijter et al., 2006](references.qmd); [Brus, 2022](references.qmd)). In practice, the support represents the area that each SOC stock observation represents. The value of a block support is usually approximated by a **composite sample** of several cores taken within it. No number of subsamples is prescribed for composite samples; at least five cores per composite is a common recommendation ([FAO, 2019](references.qmd)), and more may be needed in grazed parcels.
+
+Changing the support changes the variance and the shape of the distribution of the observations (the **change-of-support effect**), but not the population mean of an additive variable such as SOC stock: larger supports smooth short-range variability but reduce spatial detail ([Webster and Oliver, 2007](references.qmd)). Composite samples are therefore suitable for estimating means, but not for characterising the variability between locations.
+
+::: callout-important
+The same spatial support (geometry, area, number and pattern of subsamples) must be defined in the initial campaign, documented in the monitoring plan and kept identical in all subsequent campaigns. Otherwise, differences between campaigns may reflect the change of support rather than a change in SOC stock.
+:::
+
+## Types of spatial support {#sec-support-types}
+
+@fig-support illustrates the most common supports.
+
+-   **Point support:** a single core. Highest spatial detail; suitable for calibration of proximal or remote sensing data and for geostatistics, but individual values are strongly affected by short-range variability.
+-   **Circular plot:** several subsamples bulked within a fixed radius around each location. Cost-effective for estimating means while reducing the influence of short-range variability (e.g., excreta patches in grazed grassland).
+-   **Square or pixel support:** subsamples bulked within a square aligned with the resolution of remote sensing data (e.g., 10 × 10 m for Sentinel-2). Ensures consistency between observations and pixel-based covariates or maps.
+-   **Transect support:** sampling positions along a line crossing a known gradient (e.g., from a tree row into the alley). Explicitly accounts for structured heterogeneity, but requires area weighting of the positions.
+
+![Types of spatial support for SOC stock sampling.](images/spatial_support_types.svg){#fig-support fig-align="center" width="100%"}
+
+Record all elements that define the support (geometry, area, number and pattern of subsamples, depth increments) to ensure reproducibility and verification.
+
+## Arable land {#sec-arable}
+
+On arable land, tillage homogenises the topsoil and periodic bare-soil periods allow covariate-guided designs ([Chapter 6](05-sampling-designs-within-parcels.qmd)). A pixel support aligned with the covariates used for the design (e.g., a 10 × 10 m plot with several subsamples) links each observation to the pixel on which locations were selected.
+
+A common practice is to take one composite sample per parcel along a diagonal, W-shape or similar pattern. Such a composite approximates the parcel mean, but it provides a single value per parcel. It can be used with a two-stage design in which parcels are the primary units and the variance is estimated from the variation between parcels within each stratum (at least two parcels per stratum), but it cannot characterise the variability within parcels.
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+-   In the Belgian test case, each sampling location was a 10 × 10 m plot with eight subsamples, matching the Sentinel-2 pixel used for the design.
+-   Whole-parcel composites taken along diagonals approximated the mean SOC but compressed the spread of the values (ratio of standard deviations of 0.78–0.87 for SOC and 0.38 for pH compared with point samples). Such composites are therefore not suitable where the distribution of SOC must be represented, for example for model initialisation or verification.
+-   The number of locations required was similar for the 0–10, 10–30 and 0–30 cm layers.
+:::
+
+## Grassland {#sec-grassland}
+
+Grassland is addressed through two practices with different implications for sampling: **conversion of cropland to grassland** and **improved management of permanent grassland**. For conversion, parcels are still arable at the start of the activity, so the arable recommendations apply at the initial campaign. For permanent grassland, soils have not been tilled for years, show a pronounced vertical SOC gradient and are permanently covered.
+
+Grazing creates two scales of heterogeneity within parcels:
+
+-   **Small-scale variability** from dung and urine patches is not spatially predictable and is best handled through the spatial support: composite samples of enough subsamples within a defined radius around each location reduce the influence of individual patches.
+-   **Spatially structured zones** where animals concentrate (gates, troughs, feeders, shade and tracks) are predictable and can be mapped. Excluding them from sampling while keeping them in the activity area would bias the estimate.
+
+::: callout-important
+## MARVIC recommendations
+
+-   Define the compositing scheme (number of subsamples, pattern and radius) in the initial campaign and keep it identical in all campaigns.
+-   Treat zones of animal concentration in one of three ways: (1) delineate them as separate zones within the parcel, sampled and weighted by their area share (as for distance zones in agroforestry), with boundaries fixed at the start of the activity even if troughs or feeders are later moved; (2) document their limited extent in the monitoring plan and include them in the random selection without specific treatment; or (3) exclude permanent infrastructure that is not grassland (e.g., farm tracks, yards or hardstanding around troughs) from the activity area itself, consistently in all campaigns. Do not exclude zones from sampling only.
+-   Where parts of a parcel are grazed and others mown, or managed differently, treat them as separate management zones in the same way. Parcels that are only mown can follow the arable recommendations for spatial support.
+-   Sample in depth increments covering 0–30 cm (e.g., 0–10, 10–20 and 20–30 cm) to characterise the vertical gradient ([Chapter 8](07-sample-collection-and-analysis.qmd)).
+:::
+
+## Agroforestry {#sec-agroforestry}
+
+This section addresses SOC in the two most common in-field configurations: **alley cropping systems**, with tree strips alternating with arable or grassland strips, and **orchards with individual, widely spaced trees**. Trees create gradients in SOC that decline with distance from the trees: perpendicular to the strips in alley cropping, and radial around each trunk in orchards. These gradients are not random in space and generally not linear with distance, so simple random selection within each component (tree strip and alley), even when weighted by area, does not capture them efficiently; sampling should be structured by distance to the trees (Minarsch et al., 2025). The geometry of the tree component, not the crop type, determines which design applies: orchards planted in continuous rows with touching crowns behave like alley cropping.
+
+The stratification, allocation and random selection of parcels follow the general workflow; what changes is the design within parcels (@fig-af-transects).
+
+![Examples of transect designs for SOC sampling in agroforestry parcels. (a) Alley cropping: the tree row is divided into segments of equal length, one transect origin is selected at random within each segment, and the transect runs perpendicular to the tree row across the distance zones (tree strip, near the tree strip, intermediate, alley centre); within each zone, the sampling position is randomised along the transect. (b) Orchard with individual trees: trees are selected at random, and sampling positions are placed along transects radiating from the trunk across zones defined relative to the crown.](images/agroforestry-transect-designs.png){#fig-af-transects fig-align="center" width="100%"}
+
+| Design choice | Risk if not addressed | Recommended approach |
+|------------------|-------------------|----------------------------------|
+| Transect location | Non-representative transects; loss of the probability design | Select transect origins at random or in a spatially balanced way within the parcel, avoiding headlands, field edges and driving lanes |
+| Transect orientation | Over- or underrepresentation of one side of the tree strip | Transects crossing the tree strip into both adjacent strips, with at least four replicate transects per system; if one-sided, equal shares of both orientations |
+| Position along the tree row | Bias if transects start only next to a tree or only between trees | Random origins sample both positions in proportion to their occurrence; with few transects, select one origin at random within each segment of the row |
+| Alley (arable or grassland strip) | Bias if only near-tree or only centre positions are sampled | At least three zones per side (e.g., close to the tree strip, about one quarter and half of the strip width); positions randomised within each zone |
+| Tree strip | Underestimation of SOC if omitted | At least one position per transect inside the tree strip; for multi-row strips, alternate centre and edge positions |
+| Depth | Underestimation of deeper tree inputs | 0–30 cm as required; where feasible, extend to ≥ 60 cm |
+| Area weighting | Overestimation of tree influence | Weight each zone by its measured area share when aggregating |
+
+: Within-parcel sampling design for alley cropping systems, adapted from [Minarsch et al. (2024)](references.qmd). {#tbl-af-design}
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Probability design within parcels.** Transect origins are selected at random, and the distance classes along each transect define zones with known areas (e.g., tree strip, transition zone, alley centre). Treating these zones as strata, with positions randomised within each zone, keeps the design-based inference. Sampling at fixed distances from the trees, as is common in research, requires a model of SOC as a function of distance (model-based inference).
+-   **Transects as clusters.** Positions along the same transect are correlated. Where the variance is estimated within a parcel, at least two transects per parcel are needed; where it is estimated from the variation between parcels, transects of the same parcel can be pooled.
+-   **Effort and weighting.** The number of positions per zone can reflect its expected heterogeneity (SOC changes most steeply close to the trees), while area weighting is applied at the estimation stage ([Minarsch et al., 2025](references.qmd)).
+-   **Orchards with individual trees.** Select trees at random and place positions along transects radiating from the trunk, with the orientation of the set of transects rotated at random for each tree, or on concentric rings, covering the area both under and outside the crown; measure the area share of each zone. For design-based inference within ring-shaped zones, draw the radius with a probability density proportional to the distance from the trunk, so that all locations in the ring are equally likely. Management zones typical of orchards, such as the tree row and the grassed inter-row, should be reflected in the zone definition. The number of trees needed has not been quantified for SOC and remains to be tested.
+-   **Compositing.** Composite samples should only combine subsamples from the same zone, for example from the same position on different transects. Pooling the same zone across the transects of a parcel gives one composite per zone and depth; the variance is then estimated between parcels. Combining zones into one composite is not recommended. Subsamples should have equal volume, with an equal number on each side of the tree strip.
+-   **Predictive placement.** Since tree influence grows over time, transects and positions should be laid out at the start of the activity to cover the expected future extent of the gradient, and then kept fixed. No significant SOC gradient was found 2–5 years after establishment, while near mature tree rows (15–47 years) SOC increased by 5.3 t C ha⁻¹ on average in the 0–23 cm layer within 30 m of the trees ([Pardon et al., 2017](references.qmd)).
+-   **Tyre tracks.** Locations falling on tyre tracks may be shifted slightly beside the track, if this rule is defined in advance in the monitoring plan and applied in all campaigns.
+:::

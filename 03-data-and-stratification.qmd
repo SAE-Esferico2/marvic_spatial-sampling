@@ -1,0 +1,92 @@
+# Data requirements and stratification {#sec-data-stratification}
+
+Designing an effective soil sampling strategy requires a data-driven approach that accounts for heterogeneous soil properties, topography, climate and land management history. These Guidelines recommend the systematic integration of ancillary data, such as existing soil maps, remote and proximal sensing data, digital elevation models (DEMs), climate data and historical land management records, to support statistically robust and spatially explicit sampling designs.
+
+Ancillary data serve three purposes:
+
+1.  **Stratification and sample allocation.** Covariates known to influence SOC are used to group parcels into strata and to allocate sampling effort, which increases the likelihood of capturing SOC variability across the activity area and optimises resource use. Stratification is also recommended or required by related methodologies (e.g., at least three strata in [FAO, 2019](references.qmd)).
+2.  **Model initialisation under Approach 1.** Where a validated regional or national SOC stock map is available, it may replace field sampling as the source of the initial SOC stock. No criteria define what constitutes a validated map, so its type, source, validation and uncertainty shall be documented in the monitoring plan to allow its suitability to be assessed during the audit. Using a map does not remove the obligation to use measured soil data for model verification ([Chapter 10](09-remeasurement-and-verification.qmd)).
+3.  **Requirements beyond sampling design.** Land-use records, such as the Land Parcel Identification System (LPIS), and remote sensing time series provide evidence of eligibility (e.g., that the activity does not take place on permanent grassland converted to cropland after 1 January 2023). Historical management records document the practices of the reference period on which the baseline is based. EU-wide soil datasets, such as SOC change, carbon saturation, and flooding and landslide susceptibility layers from the EU Soil Observatory (EUSO), support the hazard and vulnerability indicators of the risk assessment.
+
+Key site-specific factors influencing SOC that ancillary data help to capture include land use and management practices, soil texture, climate and soil biodiversity ([Wiesmeier et al., 2019](references.qmd); [Poeplau and Don, 2023](references.qmd)).
+
+::: callout-note
+For managed peatlands, SOC stock is not the primary indicator. Spatial datasets are used there as covariates to map water table depth (WTD) and to guide peat depth measurements, rather than to delineate strata for SOC sampling ([Chapter 11](10-managed-peatlands.qmd)).
+:::
+
+## Existing soil maps {#sec-soil-maps}
+
+Existing regional or national SOC stock maps play a dual role. Where they are validated, and their validation is documented, they may be used directly for model initialisation under Approach 1. Where such maps are not available or not validated, or where Approach 2 is used, they still support stratification, guide the allocation of sampling effort towards areas of expected variability, and help to identify where field verification is most needed.
+
+Maps of soil type and other soil attributes are among the most useful covariates for stratification, since properties such as texture (especially clay content), drainage class, depth, calcium carbonate content and pH strongly influence SOC stocks and their variability. National or regional soil maps, typically at scales between 1:25,000 and 1:50,000, provide categorical soil units that can be used directly as strata or combined with other layers. At EU level, continuous maps of topsoil properties derived from the Land Use/Cover Area frame Survey (LUCAS) are available through the EUSO, and global products such as SoilGrids (250 m; [Poggio et al., 2021](references.qmd)) can fill gaps where no national data exist. Soil map units often contain several soil types, and coarse-resolution products may not capture variability within parcels, so national or regional maps should be preferred where available.
+
+## Remote and proximal sensing data {#sec-remote-sensing}
+
+Satellite observations, such as surface reflectance from Sentinel-2 (10–20 m for most bands) and Landsat (30 m), provide spatially continuous covariates with high temporal coverage on land cover, vegetation and bare soil exposure. Their suitability for stratification within fields depends on field size and spatial heterogeneity.
+
+On arable land, where bare soil is periodically exposed, spectral bands in the visible, near-infrared (NIR) and short-wave infrared (SWIR) ranges can be related directly or indirectly to soil properties that influence SOC stocks, such as texture, organic matter content and soil moisture (e.g., [Castaldi et al., 2025](references.qmd); [Dharumarajan et al., 2025](references.qmd)). Under persistent vegetation cover, as in permanent grassland and agroforestry, direct observation of the soil is limited; vegetation indices (e.g., NDVI, EVI, LAI), particularly from long-term time series, then serve as indirect proxies for productivity and carbon inputs ([Forkel et al., 2015](references.qmd); [Serrano et al., 2018](references.qmd)).
+
+Proximal soil sensors (operating in contact with the soil or within 2 m of it), such as gamma-ray spectrometry, electromagnetic induction, visible–near-infrared (Vis-NIR) or mid-infrared (MIR) spectroscopy and apparent electrical conductivity, provide high-resolution information on properties such as texture, water holding capacity and SOC content ([Lozano-Fondón et al., 2026](references.qmd)). Two uses of spectroscopy should be distinguished. NIR spectroscopy applied in the laboratory to collected samples (EN ISO 17184) is an accepted method to determine organic carbon content ([Chapter 8](07-sample-collection-and-analysis.qmd)). Where proximal sensing is used in the field as the measurement method itself, the technique shall have been recognised as compliant with the criteria of transparency, scientific credibility, suitability and minimum accuracy; not all proximal sensors are therefore eligible for this purpose.
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+-   On arable farms in the Po Plain (Italy), multi-year Sentinel-2 bare-soil composites were the most informative covariates. Their advantage over random sampling scaled with their stratification power: largest for texture and exchange properties (clay, sand, CEC), consistent for SOC, SOC stock and total N, and small for pH and CaCO₃.
+-   Inappropriate covariates (e.g., vegetation indices on arable land) could degrade sampling performance compared with using geographic coordinates alone.
+-   On Belgian farms, frequent rainfall, cloud cover and cover crops limited the bare-soil observation window (a median of about 19 valid observations over five years on one farm), and the advantage of covariate-guided designs over random sampling largely disappeared. Check the availability of bare-soil observations (e.g., at least about 20 valid observations, using multi-year bare-soil composite products) before relying on them.
+:::
+
+## Digital elevation models and derivatives {#sec-dem}
+
+Topographic variables derived from a DEM, such as slope, aspect, curvature and the Topographic Wetness Index (TWI), reflect water redistribution, erosion and deposition and microclimate, which affect SOC accumulation ([Jendoubi et al., 2019](references.qmd); [Pan et al., 2023](references.qmd)). The Copernicus DEM GLO-30 (about 30 m) offers consistent EU-wide coverage, but as a surface model it represents the elevation of vegetation and buildings, which can bias derived variables under dense tree cover. Where available, national high-resolution digital terrain models (e.g., LiDAR-based) should be preferred, especially for stratification at field level.
+
+## Climate data {#sec-climate}
+
+Precipitation, temperature and evapotranspiration control decomposition rates, primary productivity and moisture-driven heterogeneity ([Wiesmeier et al., 2019](references.qmd)). Gridded datasets, such as those of the Copernicus Climate Change Service, are suitable for stratifying activity areas that span several agro-climatic zones, but their resolution (typically several kilometres) is too coarse to distinguish neighbouring parcels. Climate data remain essential inputs for process-based models under Approach 1. For the risk assessment, the hazard indicator uses the observed change in SOC over the ten years preceding the activity as a proxy for climatic and management drivers.
+
+## Historical land management and land-use records {#sec-history}
+
+Historical management data, such as crop rotation, tillage, fertilisation and past land-use change, are essential both for stratification and for the baseline, which shall reflect the continuation of the management carried out during a reference period of at least three years before the start of the activity (extended to the length of the crop rotation where applicable). The Integrated Administration and Control System (IACS) and the LPIS provide georeferenced field-level records of land use and declared crops, and LPIS records are accepted as evidence of previous land use, including permanent grassland status. Where records are incomplete, remote sensing time series can help to reconstruct land-use and management history, with lower certainty.
+
+SOC stocks at the start of the activity reflect land use and management over much longer periods than the reference period. Changes in management practices typically affect SOC stocks over 5–10 years, whereas the effects of land-use change, such as conversion of grassland to cropland or historical drainage, can persist for 20–50 years. For stratification, management history over the last 5–10 years and land-use history over the last 20–50 years should be considered whenever data are available (e.g., historical maps, aerial photographs, Landsat archives since the 1980s or information from farmers).
+
+## Suggested covariates by land use {#sec-covariates-lust}
+
+No single data source is sufficient on its own. @tbl-covariates suggests covariates that are commonly informative for SOC for each land use. These suggestions are a starting point, not a closed list: covariates may be added or omitted depending on the project context, the data available at the required resolution, and local expert knowledge.
+
+| Land use | Suggested covariates |
+|------------------------------|------------------------------------------|
+| Arable land | Multi-year bare-soil reflectance composites (if enough valid observations); soil maps; DEM derivatives; proximal sensing or yield maps; management history |
+| Grassland – conversion of cropland to grassland | As for arable land, since parcels are still arable at the start of the activity |
+| Grassland – improved management of permanent grassland | Long-term vegetation index time series; DEM derivatives (slope, TWI); soil maps; management history (time since last ploughing or reseeding, grazing or mowing regime, stocking density, fertilisation; partly from LPIS) |
+| Agroforestry | Same general layers as for arable land or grassland for the activity area; high-resolution imagery to delineate tree rows or crowns for the design within parcels ([Chapter 7](06-spatial-support.qmd)) |
+
+: Suggested covariates for stratification by land use. The final choice depends on the project context and expert knowledge. {#tbl-covariates}
+
+::: callout-tip
+The [MARVIC metadata catalogue](https://marvic-catalogue.wur.nl/) helps to identify publicly available datasets and to check their metadata before including them as covariates.
+:::
+
+## Stratification {#sec-stratification}
+
+Stratified random sampling groups the parcels of the activity area into **strata**, each including parcels with comparable biophysical and management conditions, such as climate, soil type and management history. Strata can be delineated in two ways:
+
+-   by **overlaying categorical layers** (e.g., soil type × management history);
+-   by **clustering continuous covariates** (e.g., k-means clustering, which maximises the similarity within strata and the differences between strata).
+
+The optimal number of strata depends on the heterogeneity of the area, the explanatory strength of the covariates and the sample size, since each stratum needs at least two parcels to estimate the within-stratum variance ([Chapter 5](04-sample-size-and-allocation.qmd)). Clustering validity indices, such as the Silhouette coefficient ([Rousseeuw, 1987](references.qmd)), can help to choose the number of strata.
+
+Stratification is not mandatory, but it is strongly implied by the requirement that changes in soil carbon stock and soil emissions shall be quantified separately for each stratum and then summed across all strata. Consequently:
+
+-   every stratum must be sampled, since a change cannot be reported for a stratum that was never sampled;
+-   the sampling design and strata shall remain the same between measurement and remeasurement;
+-   two-stage sampling within each stratum (parcels as primary units, locations as secondary units) remains compatible with this requirement.
+
+Where operators join a group gradually, strata should be defined as fixed classification rules (e.g., cluster centroids or combinations of layers) rather than as fixed polygons, so that parcels joining later can be assigned to existing strata without changing their definition. Each entry cohort then requires its own initial campaign following the same design, since sampling windows refer to the start of each operator's activity period.
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Permanent grassland:** bare-soil covariates are rarely available. Covariates that remain informative under permanent cover (vegetation index time series, DEM derivatives, soil maps and especially management history) can support stratification, but they may not be informative enough to guide the selection of locations within strata. In that case, select locations by simple random sampling or within compact geographical strata ([Chapter 6](05-sampling-designs-within-parcels.qmd)).
+-   **Agroforestry:** the activity area is stratified with the same general layers as other land uses; the trees matter for the design within parcels, not for stratification.
+:::

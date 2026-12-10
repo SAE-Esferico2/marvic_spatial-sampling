@@ -1,47 +1,112 @@
----
-title: "References"
-format: html
-editor: visual
----
+# References {.unnumbered}
 
-Adhikari, K., Hartemink, A. E., Minasny, B., Kheir, R. B., Greve, M. B., Greve, M. H. (2014). [Digital mapping of soil organic carbon contents and stocks in Denmark](https://doi.org/10.1371/journal.pone.0105519). PLoS One, 9, e105519.
+<!-- Author-year style. Entries marked [Complete reference ...] must be completed before publication. -->
 
-Bettigole, C., Silver, W. L., & Riley, W. J. (2023).[Optimizing sampling strategies for near-surface soil carbon inventory: One size doesn’t fit all](https://doi.org/10.3390/soilsystems7010027). *Soil Systems*, 7(1), 27.
+**Regulatory and standards documents**
 
-Boivin, P., Lemaître, T., Clark, J., Guittonneau, M., & Deluz, C. (2025). [The single-layer equivalent soil mass method for the evaluation of soil organic carbon stocks: Sources of errors, simplification, and associated detectable change](https://doi.org/10.1016/j.geoderma.2025.117279). *Geoderma*, 456, 117279.
+European Commission (2026). Commission Delegated Regulation of 9 July 2026 supplementing Regulation (EU) 2024/3012 of the European Parliament and of the Council by establishing the certification methodologies for carbon farming activities, C(2026) 4666 final, and Annex. Brussels.
 
-Bradford, M. A., Wieder, W. R., Crowther, T. W., & Georgiou, K. (2023). [Managing uncertainty in soil carbon feedbacks to climate change](https://doi.org/10.1038/s41586-023-05774-2). *Nature*, 615(7950), 296–305.
+European Union (2024). Regulation (EU) 2024/3012 of the European Parliament and of the Council of 27 November 2024 establishing a Union certification framework for permanent carbon removals, carbon farming and carbon storage in products. Official Journal of the European Union, L 2024/3012. [https://eur-lex.europa.eu/eli/reg/2024/3012/oj/eng](https://eur-lex.europa.eu/eli/reg/2024/3012/oj/eng)
 
-Brus, D. J. (2022). [Spatial sampling with R](https://github.com/DickBrus/SpatialSamplingwithR) (1st ed.). CRC Press.
+**Literature**
 
-Chen, S., Chen, Z., Zhang, X., Luo, Z., Schillaci, C., Arrouays, D., Richer-de-Forges, A. C., & Shi, Z. (2024). [A soil organic carbon stock database (0–20 cm) using machine-learning-based pedotransfer functions](https://doi.org/10.5194/essd-16-2367-2024). *Earth System Science Data*, 16, 2367–2383.
+Adhikari, K., Hartemink, A.E., Minasny, B., Kheir, R.B., Greve, M.B., Greve, M.H. (2014). Digital mapping of soil organic carbon contents and stocks in Denmark. PLoS ONE 9, e105519. [https://doi.org/10.1371/journal.pone.0105519](https://doi.org/10.1371/journal.pone.0105519)
 
-Cinelli, M., Spada, M., Kim, W., et al. (2021). [MCDA Index Tool: An interactive software to develop indices and rankings](https://doi.org/10.1007/s10669-020-09784-x). *Environmental Systems and Decisions*, 41, 82–109.
+Asmuß, T., Bechtold, M., Tiemeyer, B. (2019). On the potential of Sentinel-1 for high resolution monitoring of water table dynamics in grasslands on organic soils. Remote Sensing 11, 1659. [https://doi.org/10.3390/rs11141659](https://doi.org/10.3390/rs11141659)
 
-de Gruijter, J. J., Brus, D. J., Bierkens, M. F. P., & Knotters, M. (2006). [Sampling for natural resource monitoring](https://doi.org/10.1007/3-540-33161-1). Springer.
+Bechtold, M., Schlaffer, S., Tiemeyer, B., De Lannoy, G. (2018). Inferring water table depth dynamics from ENVISAT-ASAR C-band backscatter over a range of peatlands from deeply-drained to natural conditions. Remote Sensing 10, 536. [https://doi.org/10.3390/rs10040536](https://doi.org/10.3390/rs10040536)
 
-FAO. (2019). [Measuring and modelling soil carbon stocks and stock changes in livestock production systems: Guidelines for assessment (Version 1)](https://www.fao.org/3/ca2934en/CA2934EN.pdf). Livestock Environmental Assessment and Performance (LEAP) Partnership. Rome, FAO. 170 pp.
+Boivin, P., Lemaître, T., Clark, J., Guittonneau, M., Deluz, C. (2025). The single-layer equivalent soil mass method for the evaluation of soil organic carbon stocks: Sources of errors, simplification, and associated detectable change. Geoderma 456, 117279. [https://doi.org/10.1016/j.geoderma.2025.117279](https://doi.org/10.1016/j.geoderma.2025.117279)
 
-Heuvelink, G.B.M., Angelini, M.E., Poggio, L., Bai, Z., Batjes, N.H., van den Bosch, R., Bossio, D., Estella, S., Lehmann, J., Olmedo, G.F., Sanderman, J. (2020). [Machine learning in space and time for modelling soil organic carbon change](https://doi.org/10.1111/ejss.12998). Eur J Soil Sci. 2020;1–17.
+Bradford, M.A., Eash, L., Polussa, A., Jevon, F.V., Kuebbing, S.E., Hammac, W.A., Rosenzweig, S., Oldfield, E.E. (2023). Testing the feasibility of quantifying change in agricultural soil carbon stocks through empirical sampling. Geoderma 440, 116719. [https://doi.org/10.1016/j.geoderma.2023.116719](https://doi.org/10.1016/j.geoderma.2023.116719)
 
-Jendoubi, D., Liniger, H., Ifejika Speranza, C. (2019). [Impacts of land use and topography on soil organic carbon in a Mediterranean landscape (north-western Tunisia)](https://doi.org/10.5194/soil-5-239-2019). SOIL, 5, 239–251.
+Brus, D.J. (2022). Spatial Sampling with R. CRC Press, Boca Raton. [https://dickbrus.github.io/SpatialSamplingwithR/](https://dickbrus.github.io/SpatialSamplingwithR/)
 
-Pan, S., Shi, J., Peng, Y., Wang, Z., Wang., X. (2023). [Soil organic carbon pool distribution and stability with grazing and topography in a Mongolian grassland](https://doi.org/10.1016/j.agee.2023.108431). Agriculture, Ecosystems & Environment, 348, 108431.
+Burdun, I., Bechtold, M., Sagris, V., Komisarenko, V., De Lannoy, G., Mander, Ü. (2020). A comparison of three trapezoid models using optical and thermal satellite imagery for water table depth monitoring in Estonian bogs. Remote Sensing 12, 1980. [https://doi.org/10.3390/rs12121980](https://doi.org/10.3390/rs12121980)
 
-Parvizi, Y., Fatehi, S. (2025). [Geospatial digital mapping of soil organic carbon using machine learning and geostatistical methods in different land uses](https://doi.org/10.1038/s41598-025-88062-9). Sci Rep 15, 4449.
+Castaldi, F., Stenberg, B., Liebisch, F., Metzger, K., Ben-Dor, E., Knadel, M., Koganti, T., Wetterlind, J., Barbetti, R., Debaene, G., Klumpp, K., Lippl, M., Lorenzetti, R., Lozano Fondón, C., Sandén, T., Schaumberger, A., Stajnko, D., 2025. Estimating soil organic carbon using field VNIR-SWIR spectroscopy and existing soil spectral libraries: Mitigating heterogeneity, roughness and moisture effects. Smart Agricultural Technology 12, 101353. [https://doi.org/10.1016/j.atech.2025.101842](https://doi.org/10.1016/j.atech.2025.101842)
 
-Poeplau, C., Don, A. (2023). [A simple soil organic carbon level metric beyond the organic carbon-to-clay ratio](https://doi.org/10.1111/sum.12921). *Soil Use and Management*, 39(3), 1057-1067.
+Chen, S., Chen, Z., Zhang, X., Luo, Z., Schillaci, C., Arrouays, D., Richer-de-Forges, A.C., Shi, Z. (2024). A soil organic carbon stock database (0–20 cm) using machine-learning-based pedotransfer functions. Earth System Science Data 16, 2367–2383. [https://doi.org/10.5194/essd-16-2367-2024](https://doi.org/10.5194/essd-16-2367-2024)
 
-Rousseeuw, P. J. (1987). [Silhouettes: A graphical aid to the interpretation and validation of cluster analysis](https://doi.org/10.1016/0377-0427(87)90125-7). *Journal of Computational and Graphical Statistics*, 1(2), 53–65.
+Dharumarajan, S., Gomez, C., Kusuma, C.G., Vasundhara, R., Kalaiselvi, B., Lalitha, M., Hegde, R. (2025). Prediction of soil organic carbon stock along layers and profiles using Vis-NIR laboratory spectroscopy. Catena 257, 109150. [https://doi.org/10.1016/j.catena.2025.109150](https://doi.org/10.1016/j.catena.2025.109150)
 
-Saurette, D. D., Wadoux, A. M. C., & McBratney, A. B. (2023). [Divergence metrics for determining optimal training sample size in digital soil mapping](https://doi.org/10.1016/j.geoderma.2023.116553). *Geoderma*, 436, 116553.
+Doblas-Rodrigo, Á., Gallejones, P., Artetxe, A., Rosa, E., del Hierro, Ó., Merino, P. (2022). Grassland contribution to soil organic carbon stock under climate change scenarios in Basque Country (Spain). *Regional Environmental Change* 22, 34. [https://doi.org/10.1007/s10113-022-01877-4](https://doi.org/10.1007/s10113-022-01877-4)
 
-Verra. (2025). [VM0042: Improved agricultural land management, version 2.2](https://verra.org/methodologies/vm0042-improved-agricultural-land-management-v2-2/). Verified Carbon Standard Program.
+FAO (2019). Measuring and modelling soil carbon stocks and stock changes in livestock production systems: Guidelines for assessment (Version 1). Livestock Environmental Assessment and Performance (LEAP) Partnership. FAO, Rome. [https://www.fao.org/3/ca2934en/CA2934EN.pdf](https://www.fao.org/3/ca2934en/CA2934EN.pdf)
 
-Von Haden, A. C., Norris, C. E., & Grandy, A. S. (2020). [The importance of soil bulk density and methods of equivalent soil mass carbon accounting in long-term studies](https://doi.org/10.1002/saj2.20086). *Soil Science Society of America Journal*, 84(4), 1277–1288.
+Forkel, M., Migliavacca, M., Thonicke, K., Reichstein, M., Schaphoff, S., Weber, U., Carvalhais, N. (2015). Codominant water control on global interannual variability and trends in land surface phenology and greenness. Global Change Biology 21, 3414–3435. [https://doi.org/10.1111/gcb.12950](https://doi.org/10.1111/gcb.12950)
 
-Wadoux, A. M. C., Brus, D. J., Heuvelink, G. B. M. (2019). [Sampling design optimization for soil mapping with random forest](https://doi.org/10.1016/j.geoderma.2019.113913). *Geoderma*, 355, 113913.
+de Gruijter, J.J., Brus, D.J., Bierkens, M.F.P., Knotters, M. (2006). Sampling for Natural Resource Monitoring. Springer, Berlin. [https://doi.org/10.1007/3-540-33161-1](https://doi.org/10.1007/3-540-33161-1)
 
-Wendt, J. W., Hauser, S. (2013). [An equivalent soil mass procedure for monitoring soil organic carbon in multiple soil layers.](https://doi.org/10.1111/ejss.12002) *European Journal of Soil Science*, 64(1), 58–65.
+von Haden, A.C., Norris, C.E., Grandy, A.S. (2020). The importance of soil bulk density and methods of equivalent soil mass carbon accounting in long-term studies. Soil Science Society of America Journal 84, 1277–1288. [https://doi.org/10.1002/saj2.20086](https://doi.org/10.1002/saj2.20086)
 
-Wiesmeier, M., Urbanski, L., Hobley, E., Lang, B., von Lützow, M., Marin-Spiotta, E., van Wesemael, B., Rabot, E., Ließ, M., Garcia-Franco, N., Wollschläger, U., Vogel, H., Kögel-Knabner, I. (2019). [Soil organic carbon storage as a key function of soils - A review of drivers and indicators at various scales](https://doi.org/10.1016/j.geoderma.2018.07.026). *Geoderma*, 333, 149-162.
+Heuvelink, G.B.M., Angelini, M.E., Poggio, L., Bai, Z., Batjes, N.H., van den Bosch, R., Bossio, D., Estella, S., Lehmann, J., Olmedo, G.F., Sanderman, J. (2020). Machine learning in space and time for modelling soil organic carbon change. European Journal of Soil Science 72, 1607–1629. [https://doi.org/10.1111/ejss.12998](https://doi.org/10.1111/ejss.12998)
+
+IPCC (2006). 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 4: Agriculture, Forestry and Other Land Use. Prepared by the National Greenhouse Gas Inventories Programme, Eggleston, H.S., Buendia, L., Miwa, K., Ngara, T., Tanabe, K. (Eds.). IGES, Japan.
+
+IPCC (2019). 2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 4: Agriculture, Forestry and Other Land Use. Calvo Buendia, E., Tanabe, K., Kranjc, A., Baasansuren, J., Fukuda, M., Ngarize, S., Osako, A., Pyrozhenko, Y., Shermanau, P., Federici, S. (Eds.). IPCC, Switzerland.
+
+Isoaho, A., Ikkala, L., Päkkilä, L., Marttila, H., Kareksela, S., Räsänen, A. (2024). Multi-sensor satellite imagery reveals spatiotemporal changes in peatland water table after restoration. Remote Sensing of Environment 306, 114144. [https://doi.org/10.1016/j.rse.2024.114144](https://doi.org/10.1016/j.rse.2024.114144)
+
+Jendoubi, D., Liniger, H., Ifejika Speranza, C. (2019). Impacts of land use and topography on soil organic carbon in a Mediterranean landscape (north-western Tunisia). SOIL 5, 239–251. [https://doi.org/10.5194/soil-5-239-2019](https://doi.org/10.5194/soil-5-239-2019)
+
+Kalacska, M., Arroyo-Mora, J.P., Soffer, R.J., Roulet, N.T., Moore, T.R., Humphreys, E., Leblanc, G., Lucanus, O., Inamdar, D. (2018). Estimating peatland water table depth and net ecosystem exchange: A comparison between satellite and airborne imagery. Remote Sensing 10, 687. [https://doi.org/10.3390/rs10050687](https://doi.org/10.3390/rs10050687)
+
+Knotters, M., Walvoort, D., Gerritsen, P. (2022). Mapping water table depths in wetlands and polder areas by probability sampling. Geoderma 422, 115928. [https://doi.org/10.1016/j.geoderma.2022.115928](https://doi.org/10.1016/j.geoderma.2022.115928)
+
+Koch, J., Elsgaard, L., Greve, M.H., Gyldenkærne, S., Hermansen, C., Levin, G., Wu, S., Stisen, S. (2023). Water-table-driven greenhouse gas emission estimates guide peatland restoration at national scale. Biogeosciences 20, 2387–2403. [https://doi.org/10.5194/bg-20-2387-2023](https://doi.org/10.5194/bg-20-2387-2023)
+
+Lees, K., Artz, R., Chandler, D., Aspinall, T., Boulton, C., Buxton, J., Cowie, N., Lenton, T. (2021). Using remote sensing to assess peatland resilience by estimating soil surface moisture and drought recovery. Science of the Total Environment 761, 143312. [https://doi.org/10.1016/j.scitotenv.2020.143312](https://doi.org/10.1016/j.scitotenv.2020.143312)
+
+Lozano-Fondón, C., Lorenzetti, R., Barbetti, R., Metzger, K., Buttafuoco, G., Pinar, M.Ö., Madenoğlu, S., Sandén, T., Gholizadeh, A., Stenberg, B., Fantappiè, M., van Egmond, F., Liebisch, F., López Núñez, R., Knadel, M., Koganti, T. (2026). Accuracies and costs of prediction and mapping soil properties using proximal sensors: A systematic review. Computers and Electronics in Agriculture 243, 111378. [https://doi.org/10.1016/j.compag.2025.111378](https://doi.org/10.1016/j.compag.2025.111378)
+
+Malhotra, A., Moore, J.A.M., Weintraub-Leff, S., Georgiou, K., Berhe, A.A., Billings, S.A., de Graaff, M.-A., Fraterrigo, J.M., Grandy, A.S., Kyker-Snowman, E., Lu, M., Meier, C., Pierson, D., Tumber-Dávila, S.J., Lajtha, K., Wieder, W.R., Jackson, R.B. (2025). Fine root and soil carbon stocks are positively related in grasslands but not in forests. *Communications Earth & Environment* 6, 497. [https://doi.org/10.1038/s43247-025-02486-9](https://doi.org/10.1038/s43247-025-02486-9)
+
+Minarsch, E.-M.L., Schierning, P., Wichern, F., Gattinger, A., Weckenbrock, P. (2024). Transect sampling for soil organic carbon monitoring in temperate alley cropping systems – A review and standardized guideline. Geoderma Regional 36, e00757. [https://doi.org/10.1016/j.geodrs.2024.e00757](https://doi.org/10.1016/j.geodrs.2024.e00757)
+
+Minarsch, E.-M.L., Thoss, V.M., Beule, L. (2025). Guidance on spatial sampling designs and data reusability in agroforestry research. Agroforestry Systems 99, 127. [https://doi.org/10.1007/s10457-025-01225-5](https://doi.org/10.1007/s10457-025-01225-5)
+
+Minasny, B., McBratney, A.B. (2006). A conditioned Latin hypercube method for sampling in the presence of ancillary information. Computers & Geosciences 32, 1378–1388. [https://doi.org/10.1016/j.cageo.2005.12.009](https://doi.org/10.1016/j.cageo.2005.12.009)
+
+Pan, S., Shi, J., Peng, Y., Wang, Z., Wang, X. (2023). Soil organic carbon pool distribution and stability with grazing and topography in a Mongolian grassland. Agriculture, Ecosystems and Environment 348, 108431. [https://doi.org/10.1016/j.agee.2023.108431](https://doi.org/10.1016/j.agee.2023.108431)
+
+Pardon, P., Reubens, B., Reheul, D., Mertens, J., De Frenne, P., Coussement, T., Janssens, P., Verheyen, K. (2017). Trees increase soil organic carbon and nutrient availability in temperate agroforestry systems. Agriculture, Ecosystems and Environment 247, 98–111. [https://doi.org/10.1016/j.agee.2017.06.018](https://doi.org/10.1016/j.agee.2017.06.018)
+
+Pierce, H., Fenton, O., Daly, E., Healy, M.G., Tuohy, P. (2026). Examining challenges and uncertainties associated with using water table management to reduce greenhouse gas emissions from grassland peat soils. Environmental Science and Policy 184, 104495. [https://doi.org/10.1016/j.envsci.2026.104495](https://doi.org/10.1016/j.envsci.2026.104495)
+
+Poeplau, C. (2021). Grassland soil organic carbon stocks along management intensity and warming gradients. *Grass and Forage Science* 76, 186–195. [https://doi.org/10.1111/gfs.12537](https://doi.org/10.1111/gfs.12537)
+
+Poeplau, C., Don, A. (2023). A simple soil organic carbon level metric beyond the organic carbon-to-clay ratio. Soil Use and Management 39, 1057–1067. [https://doi.org/10.1111/sum.12921](https://doi.org/10.1111/sum.12921)
+
+Poeplau, C., Vos, C., Don, A. (2017). Soil organic carbon stocks are systematically overestimated by misuse of the parameters bulk density and rock fragment content. SOIL 3, 61–66. [https://doi.org/10.5194/soil-3-61-2017](https://doi.org/10.5194/soil-3-61-2017)
+
+Poggio, L., de Sousa, L.M., Batjes, N.H., Heuvelink, G.B.M., Kempen, B., Ribeiro, E., Rossiter, D. (2021). SoilGridDoblas-Rodrigo, Á., Gallejones, P., Artetxe, A., Rosa, E., del Hierro, Ó., Merino, P. (2022). Grassland contribution to soil organic carbon stock under climate change scenarios in Basque Country (Spain). *Regional Environmental Change* 22, 34. [https://doi.org/10.1007/s10113-022-01877-4](https://doi.org/10.1007/s10113-022-01877-4)
+s 2.0: producing soil information for the globe with quantified spatial uncertainty. SOIL 7, 217–240. [https://doi.org/10.5194/soil-7-217-2021](https://doi.org/10.5194/soil-7-217-2021)
+
+Reddin, E., Hanafin, J., Tong, M., Gill, L., Healy, M.G. (2025). Modelling water table depth at rewetted peatlands with Sentinel-1 and Sentinel-2. Science of Remote Sensing 11, 100238. [https://doi.org/10.1016/j.srs.2025.100238](https://doi.org/10.1016/j.srs.2025.100238)
+
+te Riele, W.J.M., Brus, D.J. (1991). Methoden van gerichte grondwaterstandsmetingen voor het schatten van de GHG. Rapport 158, DLO-Staring Centrum, Wageningen.
+
+Robinson, D.A., Thomas, A., Reinsch, S., Lebron, I., Feeney, C.J., Maskell, L.C., Wood, C.M., Seaton, F.M., Emmett, B.A., Cosby, B.J. (2022). Analytical modelling of soil porosity and bulk density across the soil organic matter and land-use continuum. Scientific Reports 12, 7085. [https://doi.org/10.1038/s41598-022-11099-7](https://doi.org/10.1038/s41598-022-11099-7)
+
+Rousseeuw, P.J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics 20, 53–65. [https://doi.org/10.1016/0377-0427(87)90125-7](https://doi.org/10.1016/0377-0427(87)90125-7)
+
+Räsänen, A., Tolvanen, A., Kareksela, S. (2022). Monitoring peatland water table depth with optical and radar satellite imagery. International Journal of Applied Earth Observation and Geoinformation 112, 102866. [https://doi.org/10.1016/j.jag.2022.102866](https://doi.org/10.1016/j.jag.2022.102866)
+
+Serrano, J., Shahidian, S., Marques da Silva, J. (2018). Monitoring seasonal pasture quality degradation in the Mediterranean Montado ecosystem: Proximal versus remote sensing. Water 10, 1422. [https://doi.org/10.3390/w10101422](https://doi.org/10.3390/w10101422)
+
+Sterratt, B., Marino, A., Silva-Perez, C., Page, G., Hunter, P., Subke, J.-A. (2024). Peatland water table depth monitoring using quad-polarimetric L-band SAR. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing 18, 5824–5837. [https://doi.org/10.1109/JSTARS.2024.3523997](https://doi.org/10.1109/JSTARS.2024.3523997)
+
+Tiemeyer, B., Albiac Borraz, E., Augustin, J., Bechtold, M., Beetz, S., Beyer, C., Drösler, M., Ebli, M., Eickenscheidt, T., Fiedler, S., Förster, C., Freibauer, A., Giebels, M., Glatzel, S., Heinichen, J., Hoffmann, M., Höper, H., Jurasinski, G., Leiber-Sauheitl, K., Peichl-Brak, M., Roßkopf, N., Sommer, M., Zeitz, J. (2016). High emissions of greenhouse gases from grasslands on peat and other organic soils. Global Change Biology 22, 4134–4149. [https://doi.org/10.1111/gcb.13303](https://doi.org/10.1111/gcb.13303)
+
+Tiemeyer, B., Freibauer, A., Albiac Borraz, E., Augustin, J., Bechtold, M., Beetz, S., Beyer, C., Ebli, M., Eickenscheidt, T., Fiedler, S., Förster, C., Gensior, A., Giebels, M., Glatzel, S., Heinichen, J., Hoffmann, M., Höper, H., Jurasinski, G., Laggner, A., Leiber-Sauheitl, K., Peichl-Brak, M., Drösler, M. (2020). A new methodology for organic soils in national greenhouse gas inventories: Data synthesis, derivation and application. Ecological Indicators 109, 105838. [https://doi.org/10.1016/j.ecolind.2019.105838](https://doi.org/10.1016/j.ecolind.2019.105838)
+
+Toca, L., Artz, R.R.E., Smart, C., Quaife, T., Morrison, K., Gimona, A., Hughes, R., Hancock, M.H., Klein, D. (2023). Potential for peatland water table depth monitoring using Sentinel-1 SAR backscatter: Case study of Forsinard Flows, Scotland, UK. Remote Sensing 15, 1900. [https://doi.org/10.3390/rs15071900](https://doi.org/10.3390/rs15071900)
+
+Walter, K., Don, A., Tiemeyer, B., Freibauer, A. (2016). Determining soil bulk density for carbon stock calculations: A systematic method comparison. Soil Science Society of America Journal 80, 579–591. [https://doi.org/10.2136/sssaj2015.11.0407](https://doi.org/10.2136/sssaj2015.11.0407)
+
+Webster, R., Oliver, M.A. (2007). Geostatistics for Environmental Scientists, second ed. John Wiley & Sons, Chichester.
+
+Wendt, J.W., Hauser, S. (2013). An equivalent soil mass procedure for monitoring soil organic carbon in multiple soil layers. European Journal of Soil Science 64, 58–65. [https://doi.org/10.1111/ejss.12002](https://doi.org/10.1111/ejss.12002)
+
+Wiesmeier, M., Urbanski, L., Hobley, E., Lang, B., von Lützow, M., Marin-Spiotta, E., van Wesemael, B., Rabot, E., Ließ, M., Garcia-Franco, N., Wollschläger, U., Vogel, H.-J., Kögel-Knabner, I. (2019). Soil organic carbon storage as a key function of soils – A review of drivers and indicators at various scales. Geoderma 333, 149–162. [https://doi.org/10.1016/j.geoderma.2018.07.026](https://doi.org/10.1016/j.geoderma.2018.07.026)

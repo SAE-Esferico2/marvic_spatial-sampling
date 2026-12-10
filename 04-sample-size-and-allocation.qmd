@@ -1,0 +1,86 @@
+# Sample size, allocation and parcel selection {#sec-sample-size}
+
+This chapter covers Steps 1 and 3 of the reference workflow ([Chapter 3](02-how-to-use-the-decision-tree.qmd#sec-workflow)): estimating the sample size, allocating it among strata and selecting parcels. In practice, these steps are iterative with stratification ([Chapter 4](03-data-and-stratification.qmd#sec-stratification)).
+
+## Sample size {#sec-n}
+
+The sample size shall be calculated ex ante (before sampling), using **confidence interval** or **hypothesis testing** methods, so that the design is large enough to quantify changes at the lower bound of a one-sided confidence interval with a minimum confidence level of **70%**, while also mitigating the risk of losing sampling locations over time. This is a requirement on the method, not on a specific number of samples or a fixed sampling density: the same formula applied to projects with different variability gives different sample sizes.
+
+$$
+n \geq \frac{\sigma^2 \, z_{\alpha}^2}{E^2}
+$$ {#eq-n}
+
+where:
+
+-   $n$ is the expected minimum number of samples;
+-   $\sigma^2$ is the expected variance of SOC stocks based on existing local datasets, or of SOC stock changes if those data are available;
+-   $z_{\alpha}$ is the critical value of the standard normal distribution at the significance level $\alpha$ ($\alpha$ = 100% − confidence level), equal to 0.52 for a one-sided 70% confidence level;
+-   $E$ is the tolerable error ("expected effect size multiplied by the confidence level or the Minimum Detectable Difference, MDD"), i.e., the acceptable margin of error, expressed in the same units as $\sigma$.
+
+Since data on SOC stock changes are rarely available before the first campaign, the variance of SOC stocks is usually used instead. When the same locations are resampled, this is a conservative choice, as the variance of the change is generally smaller than the variance of the stocks. In that case, $E$ should be set in relation to the expected SOC stock change rather than to the SOC stock itself. A margin (e.g., 10–20%) should be added to compensate for locations lost over time.
+
+Where no prior information on the variance is available, it can be estimated from a pilot sample or from published values for comparable pedo-climatic conditions and land use. For groups of operators joining gradually, the data of earlier campaigns become the prior information for later cohorts.
+
+::: callout-note
+## Confidence intervals and statistical power
+
+Confidence intervals express the uncertainty in the estimated SOC stock or stock change, but they do not directly assess the probability of detecting a meaningful change with acceptable **Type I** (concluding that an effect exists when it does not) and **Type II** (failing to detect a real effect) errors ([Brus, 2022](references.qmd)). The Minimum Detectable Difference can be used to check whether the planned design can detect the expected change:
+
+$$
+MDD \geq \frac{S_d}{\sqrt{n}} \left(t_{\alpha,\nu} + t_{\beta,\nu}\right)
+$$
+
+where $S_d$ is the standard deviation of the paired differences between campaigns and $t_{\alpha,\nu}$ and $t_{\beta,\nu}$ are the t-values for the chosen Type I and Type II error rates. No design can report changes with 100% certainty: choosing a tolerable error and a confidence level above the minimum is a trade-off between sampling cost and the risk of failing to detect a real change.
+:::
+
+::: callout-tip
+## Evidence from MARVIC test cases
+
+-   On eight commercial arable farms in the Po Plain (43–366 ha), sample size was the main factor governing how well the sample represented the SOC distribution, with strongly diminishing returns beyond 20–30 samples.
+-   With a covariate-guided design on bare-soil reflectance, **15–20 samples per farm** were sufficient to represent the SOC distribution for model initialisation (Approach 1), regardless of farm area. The range was confirmed on two Belgian farms. This target applies to capturing spatial variability; for Approach 2, the sample size shall be calculated with @eq-n from the variance and the expected change, and a margin (e.g., 10–20%) added for lost locations.
+-   The same 15–20 locations also represented texture, CEC and total N in 91% of the farm × property combinations, which allows the campaign to serve agronomic purposes as well.
+-   On a Belgian farm, the sample size required was similar for the 0–10, 10–30 and 0–30 cm layers, so sampling in depth increments does not require more locations.
+:::
+
+::: callout-important
+## MARVIC recommendations
+
+-   **Permanent grassland:** expected changes are small relative to existing stocks and their variability ([Doblas-Rodrigo et al., 2022](references.qmd)). Check the MDD against the length of the certification period before committing to Approach 2.
+-   **Agroforestry:** within-parcel gradients increase the variance compared with treeless arable land, so the variance in @eq-n should come from comparable agroforestry systems or a pilot sample. No significant SOC gradient was found 2–5 years after establishment ([Pardon et al., 2017](references.qmd)), so changes in young systems may be too small to detect within the first certification period(s).
+:::
+
+## Stratification and sample size {#sec-n-strata}
+
+The preliminary sample size indicates how many strata can be sampled with at least two parcels each (the minimum needed to estimate the within-stratum variance). Once strata are defined, the sample size can be recalculated with the within-stratum standard deviations $S_h$ and the relative stratum sizes $W_h$, which usually reduces the number of samples needed for the same tolerable error ([Brus, 2022](references.qmd)). Ignoring the finite population correction:
+
+$$
+n = \frac{z_{\alpha}^2 \left(\sum_h W_h S_h\right)^2}{E^2} \quad \text{(Neyman allocation)}, \qquad
+n = \frac{z_{\alpha}^2 \sum_h W_h S_h^2}{E^2} \quad \text{(proportional allocation)}
+$$
+
+## Allocation among strata {#sec-allocation}
+
+No allocation method is prescribed, so any of the methods in @tbl-allocation may be used.
+
+| Method | Description | Advantages | Limitations |
+|------------------|------------------|------------------|------------------|
+| Equal allocation | Same number of parcels in every stratum | Simple; balanced sample counts | May underrepresent large or highly variable strata |
+| Proportional allocation | Number of parcels proportional to stratum area | Reflects spatial representation | Ignores differences in variability |
+| Neyman allocation | Number of parcels proportional to stratum size × within-stratum standard deviation | Minimises the estimator variance; most efficient | Requires prior knowledge of within-stratum variability |
+| Cost-constrained optimal allocation | Minimises the estimator variance for a fixed budget, considering the cost per parcel in each stratum | Balances cost and precision | Requires cost and variance estimates per stratum |
+
+: Allocation methods under stratified random sampling. {#tbl-allocation}
+
+Equal and proportional allocation do not account for variability within strata and may undersample heterogeneous areas. **Neyman allocation is recommended when variance data are available, as it concentrates sampling effort where stratum size and variability are largest**. Its effectiveness depends on reliable prior estimates of the within-stratum variances, which can come from existing local or regional datasets or a pilot sample. When such information is unavailable, proportional allocation is a practical default.
+
+## Parcel selection and two-stage design {#sec-parcels}
+
+Once the number of parcels per stratum is defined, the parcels are selected at random within each stratum, so that every parcel has a known, non-zero probability of selection. Parcels can be selected with equal probability or with probability proportional to their area; in both cases, the estimator must account for the selection probabilities and parcel sizes ([Chapter 9](08-estimation-change-and-uncertainty.qmd)). Sampling locations are then selected within each selected parcel ([Chapter 6](05-sampling-designs-within-parcels.qmd)), which makes the design a **stratified two-stage sample**, with parcels as primary units and locations as secondary units.
+
+Where one location (or one composite sample) is taken per selected parcel, the number of parcels equals the sample size. Where several locations are taken per parcel, the number of parcels should still be based on the variance between parcels, since locations within the same parcel are not independent ([Brus, 2022](references.qmd)). In general, more parcels with fewer locations each are more efficient than few parcels with many locations, when the variation between parcels dominates.
+
+## Sample size for model verification {#sec-n-verification}
+
+Under Approach 1, the number of verification samples shall be chosen to achieve the targeted uncertainty level or, where process-based models are used, may be set at 20% of the result of @eq-n. Verification is conducted at the level of the group of operators using the same model within similar pedo-climatic conditions, so the verification sample can be pooled across operators.
+
+Since the confidence interval of the measured change becomes wider as the number of samples decreases, a small verification sample makes the verification criterion easier to meet without providing stronger evidence of model performance ([Chapter 10](09-remeasurement-and-verification.qmd)). The number of verification samples should therefore be chosen to achieve a target uncertainty level rather than set at the minimum allowed, for example by defining in the monitoring plan a maximum acceptable width of the 90% confidence interval, from which the sample size is derived with @eq-n.

@@ -117,6 +117,14 @@
   .legend-dot.rec { background: var(--recommended); }
   .legend-dot.out { background: var(--outcome); }
   .legend-star { font-size: 11px; color: var(--recommended); }
+
+  .step-note, .step-ref, .outcome-body { white-space: pre-line; }
+  .step-extra { border-left-color: #4a7c59; background: #eef5f0; }
+  .outcome-extra { margin-top: 10px; padding: 8px 12px; background: rgba(255,255,255,0.55); border-radius: 6px; border-left: 3px solid var(--outcome); }
+  .outcome-card.final .outcome-extra { background: rgba(255,255,255,0.10); border-left-color: #a8d5b5; }
+  .outcome-ref { font-size: 0.75rem; margin-top: 10px; opacity: 0.8; }
+  .restart-bar { display: flex; gap: 10px; justify-content: center; }
+  .phase-item { font-size: 0.58rem; }
 </style>
 </head>
 <body>
@@ -127,14 +135,14 @@
   </div>
 
   <div class="phase-tracker" id="phaseTracker">
-    <div class="phase-item" id="phase1"><span class="phase-num">①</span>Objective &amp; Design</div>
-    <div class="phase-item" id="phase2"><span class="phase-num">②</span>Sample Size &amp; Allocation</div>
-    <div class="phase-item" id="phase3"><span class="phase-num">③</span>Spatial Support</div>
-    <div class="phase-item" id="phase4"><span class="phase-num">④</span>Field &amp; Lab</div>
-    <div class="phase-item" id="phase5"><span class="phase-num">⑤</span>Estimation &amp; Uncertainty</div>
-    <div class="phase-item" id="phase6"><span class="phase-num">⑥</span>Quant. Approach</div>
+    <div class="phase-item" id="phase1"><span class="phase-num">①</span>Scope &amp; approach</div>
+    <div class="phase-item" id="phase2"><span class="phase-num">②</span>Stratification</div>
+    <div class="phase-item" id="phase3"><span class="phase-num">③</span>Sample size &amp; design</div>
+    <div class="phase-item" id="phase4"><span class="phase-num">④</span>Locations &amp; support</div>
+    <div class="phase-item" id="phase5"><span class="phase-num">⑤</span>Field &amp; lab</div>
+    <div class="phase-item" id="phase6"><span class="phase-num">⑥</span>Estimation &amp; uncertainty</div>
+    <div class="phase-item" id="phase7"><span class="phase-num">⑦</span>Monitoring &amp; verification</div>
   </div>
-
   <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   <div class="breadcrumb" id="breadcrumb"></div>
   <div id="treeContent"></div>
@@ -147,778 +155,739 @@
 </div>
 
 <script>
-// Phase mapping: nodeId prefix → phase index (1-based)
-const phaseMap = {
-  start: 1, map_: 1, mean_: 1,
-  outcome_grid: 1, outcome_clhs: 1, outcome_infill: 1,
-  outcome_mapping_method: 1, outcome_ml_map: 1, outcome_kriging_map: 1,
-  outcome_simple_random: 1, outcome_systematic: 1,
-  outcome_stratified: 1, outcome_two_stage: 1, outcome_cluster_random: 1,
-  ss_: 2, ssize_: 2, alloc_: 2,
-  spatial_: 3,
-  field_: 4, lab_: 4, esm_: 4,
-  estim_: 5, unc_: 5,
-  quant_: 6, approach2_: 6, outcome_approach: 6,
-  outcome_independent: 6, outcome_static: 6, outcome_rotating: 6, outcome_supplemented: 6,
-  outcome_mean_t1: 6, outcome_mapping_t1: 6, FINAL_: 6
-};
-
-function getPhase(nodeId) {
-  for (const [prefix, phase] of Object.entries(phaseMap)) {
-    if (nodeId.startsWith(prefix)) return phase;
-  }
-  return 1;
-}
-
+// ════════════════════════════════════════════════════════════════════════
+// SSS DECISION TREE — node definitions (v2)
+// Node fields: type, phase, label, question, note, ref, options[{text,next,set,when,recommended}],
+// title, body, next, extras[{when:{key:value|[values]}, text}]
+// next may be a node id or {by:'ctxKey', map:{value:nodeId}, default:nodeId}
+// ════════════════════════════════════════════════════════════════════════
 const nodes = {
 
-  // ════════════════════════════════════════════════════════════════
-  // PHASE 1 — OBJECTIVE & SAMPLING DESIGN
-  // ════════════════════════════════════════════════════════════════
-
+  // ═════════════ PHASE 1 — SCOPE & QUANTIFICATION APPROACH ═════════════
   start: {
-    type: 'question',
-    phase: 1,
-    label: 'Step 1 — Estimation objective',
-    question: 'What is the primary objective of your SOC stock assessment?',
-    note: 'Choose "Spatial mean" if you need a single representative value per field or stratum. Choose "Spatial map" if you need a continuous spatial prediction of SOC stock across the area.',
-    options: [
-      { text: 'Spatial mean — one representative value per field/stratum', next: 'mean_stratify' },
-      { text: 'Spatial map — continuous SOC stock map', next: 'map_prior_data' }
-    ]
-  },
-
-  // ── LEFT BRANCH: MAPPING ──
-  map_prior_data: {
     type: 'question', phase: 1,
-    label: 'Step 2 — Mapping branch',
-    question: 'Are prior SOC stock spatial data available (within ± 5 years, same spatial support)?',
+    label: 'Start — Soil type of the activity area',
+    question: 'Is the activity area on mineral soils or on organic soils (peatlands and other organic soils)?',
+    note: 'Organic soils are defined according to the 2006 IPCC Guidelines or national definitions accepted under GHG inventory reporting; all other soils are mineral soils. National definitions differ (e.g., minimum thickness of the organic layer), so check the definition applied before delineating the activity area.',
+    ref: 'Chapter 2 (Introduction); Chapter 11 (Managed peatlands).',
     options: [
-      { text: 'No prior data available', next: 'map_ancillary' },
-      { text: 'Yes — prior data available', next: 'map_include_prior' }
+      { text: 'Mineral soils — arable land, grassland, agroforestry (SOC stock change)', next: 'min_lust', set: { soil: 'mineral' } },
+      { text: 'Organic soils — rewetting and restoration of peatlands (water table depth mapping)', next: 'org_eligibility', set: { soil: 'organic' } }
     ]
   },
 
-  map_ancillary: {
+  // ── MINERAL SOILS ──
+  min_lust: {
     type: 'question', phase: 1,
-    label: 'Step 3 — Mapping branch',
-    question: 'Are ancillary spatial data available (soil type, land use, remote sensing, topography)?',
-    ref: 'See Chapter 4 (Data requirements) for guidance on ancillary data sources.',
+    label: 'Phase 1 — Land use and soil type (LUST)',
+    question: 'Which land use applies to the activity area?',
+    note: 'Steps 1–3 (sample size, stratification, allocation and parcel selection) are common to all mineral-soil LUSTs. The LUST mainly changes the covariates available for stratification, the within-parcel design and spatial support (Step 4), field protocols and the baseline.',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
     options: [
-      { text: 'No ancillary data', next: 'outcome_grid_spatial' },
-      { text: 'Yes — ancillary data available', next: 'outcome_clhs', recommended: true }
+      { text: 'Arable land', next: 'min_approach', set: { lust: 'arable' } },
+      { text: 'Grassland', next: 'min_grass_practice', set: { lust: 'grassland' } },
+      { text: 'Agroforestry (alley cropping or orchards)', next: 'min_af_config', set: { lust: 'agroforestry' } }
     ]
   },
 
-  map_include_prior: {
+  min_grass_practice: {
     type: 'question', phase: 1,
-    label: 'Step 3 — Mapping branch',
-    question: 'Do you want to include the prior samples in the new design (spatial/covariate infill)?',
+    label: 'Phase 1 — Grassland practice',
+    question: 'Which grassland practice is implemented?',
+    note: 'Both practices shall not take place on land where permanent grassland was converted to cropland after 1 January 2023. Where the activity includes conversion of cropland to grassland, operators may not convert permanent grassland to cropland in the area under their operational control (minimum sustainability requirement).',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
     options: [
-      { text: 'No — design from scratch', next: 'outcome_grid_spatial' },
-      { text: 'Yes — infill the existing dataset', next: 'outcome_infill' }
+      { text: 'Conversion of cropland to grassland', next: 'min_approach', set: { grass: 'conversion' } },
+      { text: 'Improved management of permanent grassland (e.g., rotational grazing, mixed swards)', next: 'min_approach', set: { grass: 'permanent' } }
     ]
   },
 
-  // ── RIGHT BRANCH: SPATIAL MEAN ──
-  mean_stratify: {
+  min_af_config: {
     type: 'question', phase: 1,
-    label: 'Step 2 — Spatial mean branch',
-    question: 'Do you want to stratify the area using ancillary data?',
-    note: 'Stratification informed by spatial layers (soil type, texture, topography, remote sensing) is recommended by CRCF, as it improves precision and reduces required sample size.',
-    ref: 'See Chapter 5 (Spatial sampling approaches) — Stratified simple random sampling.',
+    label: 'Phase 1 — Agroforestry configuration',
+    question: 'What is the spatial configuration of the trees within the parcels?',
+    note: 'Agroforestry practices are listed for their carbon removals in living biomass, which are outside the scope of this tool. SOC stock changes in the activity area follow the rules for mineral soils. The geometry of the tree component, not the crop type, determines the direction of the SOC gradients. Woody elements between parcels (e.g., hedgerows) are not addressed.',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
     options: [
-      { text: 'No stratification', next: 'mean_no_strat' },
-      { text: 'Yes — stratify using ancillary data', next: 'mean_ancillary_type', recommended: true }
+      { text: 'Alley cropping — tree strips alternating with crop or grass strips', next: 'min_approach', set: { af: 'alley' } },
+      { text: 'Orchard with continuous rows and touching crowns (treated as alley cropping)', next: 'min_approach', set: { af: 'alley' } },
+      { text: 'Orchard with individual, widely spaced trees (radial gradients)', next: 'min_approach', set: { af: 'orchard' } }
     ]
   },
 
-  mean_no_strat: {
+  min_approach: {
     type: 'question', phase: 1,
-    label: 'Step 3 — No stratification',
-    question: 'Which non-stratified sampling design do you prefer?',
+    label: 'Phase 1 — Quantification approach',
+    question: 'Which approach will be used to quantify SOC stock changes?',
+    note: 'Choose the approach first: it determines the purpose of sampling, the timing of the campaigns, the baseline, verification and the uncertainty deduction factor (UNC). SOC in mineral soils can be quantified with models (Approach 1) or measurements (Approach 2).',
+    ref: 'Chapter 2 (Introduction — quantification approaches).',
     options: [
-      { text: 'Simple random sampling (SRS)', next: 'outcome_simple_random' },
-      { text: 'Systematic random sampling (grid)', next: 'outcome_systematic' }
+      { text: 'Approach 2 — Measurements (measure–remeasure)', next: 'strat_cov', set: { approach: 'a2', purpose: 'quantification' } },
+      { text: 'Approach 1 — Models (initialisation and verification by sampling)', next: 'a1_init', set: { approach: 'a1' } }
     ]
   },
 
-  mean_ancillary_type: {
-    type: 'multiselect', phase: 1,
-    label: 'Step 3 — Stratification covariates',
-    question: 'Which ancillary layers will you use for stratification?',
-    note: 'Select one or more layers. Multiple layers can be combined for stratification (e.g., soil type × land use). Use the Silhouette coefficient to determine the optimal number of strata.',
-    next: 'mean_sample_strata',
-    options: [
-      { text: 'Soil type' },
-      { text: 'Land use' },
-      { text: 'Soil texture' },
-      { text: 'Slope' },
-      { text: 'Elevation' },
-      // { text: 'Spectral signal' },
-      { text: 'Vegetation indices (NDVI, EVI)' },
-      { text: 'Land management practices' }
-    ]
-  },
-
-  mean_sample_strata: {
+  a1_init: {
     type: 'question', phase: 1,
-    label: 'Step 4 — Stratum coverage',
-    question: 'Will you sample within every defined stratum?',
-    note: 'CRCF requires that SOC stocks be determined for all strata. Designs that sample only a subset of strata (e.g., one-stage cluster) may not fully comply.',
+    label: 'Phase 1 — Approach 1: model initialisation',
+    question: 'How will the model be initialised?',
+    note: 'Initialisation samples shall, as a general rule, be taken within 18 months before or after the start of the activity period and cover the main strata of the activity area, following the same sampling rules as Approach 2; SOC stock information from samples taken in the five years before the start may also be used. Alternatively, a validated regional or national SOC stock map may be used.',
+    ref: 'Chapter 2 (Introduction) and Chapter 10 (Remeasurement and verification).',
     options: [
-      { text: 'No — only a subset of strata', next: 'mean_all_fields' },
-      { text: 'Yes — all strata will be sampled', next: 'outcome_stratified_random', recommended: true }
+      { text: 'Soil samples (initialisation sampling)', next: 'strat_cov', set: { init: 'samples', purpose: 'initialisation' } },
+      { text: 'Validated SOC stock map (no initialisation sampling)', next: 'a1_map', set: { init: 'map' } }
     ]
   },
 
-  mean_all_fields: {
+  a1_map: {
+    type: 'outcome', phase: 1,
+    title: 'Approach 1 — Initialisation with a validated SOC stock map',
+    body: 'The map replaces the initialisation sampling, but not the verification. Measured soil data for model verification remain mandatory:\n• verification samples within 18 months before or after the start of the activity period, then at least every five years, resampling the same locations; or\n• data from qualifying regional or national monitoring networks.\n\nThe prediction error of the map should be included as input uncertainty when quantifying UNC. Since map errors are spatially correlated, they do not average out over the activity area as independent sampling errors do: map-based initialisation may lower sampling costs but increase UNC.',
+    next: 'a1_verif_source'
+  },
+
+  a1_verif_source: {
     type: 'question', phase: 1,
-    label: 'Step 5 — Field selection within strata',
-    question: 'Will you sample all fields within the selected strata?',
+    label: 'Phase 1 — Approach 1: source of verification data',
+    question: 'Which data will be used for model verification?',
+    note: 'Monitoring network data qualify only if the networks include data on crop and soil management, are based on samples taken with at least the same sampling density and temporal resolution, cover similar land management practices, and are located within the region of the activity area.',
+    ref: 'Chapter 10 (Remeasurement and verification).',
     options: [
-      { text: 'No — subsample a subset of fields', next: 'outcome_two_stage' },
-      { text: 'Yes — include all fields in selected strata', next: 'outcome_cluster_random' }
+      { text: 'Own verification sampling (design the verification sample)', next: 'strat_cov', set: { purpose: 'verification' } },
+      { text: 'Regional or national monitoring network data', next: 'a1_network', set: { purpose: 'network' } }
     ]
   },
 
-  // ── PHASE 1 INTERMEDIATE OUTCOMES (mapping) ──
-  outcome_grid_spatial: {
+  a1_network: {
     type: 'outcome', phase: 1,
-    title: 'Regular grid / Spatial coverage sampling',
-    body: 'Use a regular grid or spatial coverage design for initial SOC mapping. These designs ensure even spatial coverage across the project area without requiring ancillary data.\n\nSuitable when no prior data or covariates are available. The grid origin should be placed randomly. Proceed to select the mapping method.',
-    next: 'outcome_mapping_method'
+    title: 'Verification with monitoring network data',
+    body: 'No own sampling design is needed. Document in the monitoring plan how the network meets these conditions (management data, sampling density, temporal resolution, similar practices, location within the region). Verification is conducted at the level of the group of operators using the same model within similar pedo-climatic conditions.',
+    next: 'unc_a1'
   },
 
-  outcome_clhs: {
-    type: 'outcome', phase: 1,
-    title: 'Conditioned Latin Hypercube Sampling (cLHS)',
-    body: 'cLHS is recommended when ancillary data are available. It optimally covers the feature space (multivariate covariate distribution), producing samples representative of the full environmental variability of the site. Widely used for digital soil mapping.\n\nProceed to select the mapping method.',
-    recommended: true,
-    next: 'outcome_mapping_method'
-  },
-
-  outcome_infill: {
-    type: 'outcome', phase: 1,
-    title: 'Spatial infill / cLHS infill sampling',
-    body: 'When prior samples exist, infill designs add new samples to complement the existing dataset. Covariate space infill or cLHS infill ensures new samples fill gaps in geographic or feature space. The spatial support and measurement method must be the same as for the prior data.\n\nProceed to select the mapping method.',
-    next: 'outcome_mapping_method'
-  },
-
-  outcome_mapping_method: {
-    type: 'question', phase: 1,
-    label: 'Step 4 — Mapping method',
-    question: 'Which spatial prediction method will you use to produce the SOC stock map?',
-    ref: 'See Chapter 10 (Estimation of spatial means and mapping) for details on validation indices (ME, MAE, MSE, R², MEC).',
-    options: [
-      { text: 'Machine learning (e.g., Random Forest)', next: 'outcome_ml_map' },
-      { text: 'Kriging (geostatistical interpolation)', next: 'outcome_kriging_map' }
-    ]
-  },
-
-  outcome_ml_map: {
-    type: 'outcome', phase: 1,
-    title: 'Mapping — Machine learning (t₀)',
-    body: 'Use a machine learning model (e.g., Random Forest, gradient boosting) trained on collected samples and ancillary covariates to predict SOC stocks continuously across the activity area.\n\nRequires: sufficient training samples, relevant covariates, and independent validation data for map quality assessment.',
-    next: 'ss_map_info'
-  },
-
-  outcome_kriging_map: {
-    type: 'outcome', phase: 1,
-    title: 'Mapping — Kriging / geostatistics (t₀)',
-    body: 'Use geostatistical interpolation (ordinary kriging or Kriging with External Drift — KED) to produce a continuous SOC stock map. Suitable when spatial autocorrelation is present. Requires variogram modelling from a sufficient number of spatially distributed samples.\n\nKED is preferred when auxiliary covariates are available.',
-    next: 'ss_map_info'
-  },
-
-  // ── PHASE 1 INTERMEDIATE OUTCOMES (spatial mean) ──
-  outcome_simple_random: {
-    type: 'outcome', phase: 1,
-    title: 'Simple random sampling (SRS)',
-    body: 'Samples are selected with equal probability from the entire field area. Straightforward to implement and analyse; provides unbiased estimates via the Horvitz-Thompson estimator.\n\nSuitable for small, homogeneous fields or as a first-step to estimate spatial variance. May require more samples than stratified designs in heterogeneous areas.',
-    next: 'ss_srs_formula'
-  },
-
-  outcome_systematic: {
-    type: 'outcome', phase: 1,
-    title: 'Systematic random sampling (grid)',
-    body: 'Samples are placed at regular grid intervals across the field area. Ensures even spatial coverage and is simple to implement. Grid origin should be placed randomly.\n\nNote: does not allow standard variance estimation without additional assumptions. More efficient than SRS when SOC shows spatial trend.',
-    next: 'ss_systematic_info'
-  },
-
-  outcome_stratified_random: {
-    type: 'outcome', phase: 1,
-    title: 'Stratified random sampling ★',
-    body: 'The activity area is divided into strata based on ancillary data. Random samples are allocated within each stratum, reducing overall variance and sample size. See Chapter 5 (Spatial sampling approaches) for further guidance on stratification.',
-    recommended: true,
-    next: 'ss_stratified_n'
-  },
-
-  outcome_two_stage: {
-    type: 'outcome', phase: 1,
-    title: 'Two-stage cluster random sampling',
-    body: 'In stage 1, a random subset of fields (PSUs) is selected from defined strata. In stage 2, sampling points are placed randomly within each selected field. Efficient when field-level logistics dominate sampling costs.\n\nNote: only a subset of strata is sampled — verify compliance with CRCF requirement that SOC stocks be determined for all strata.',
-    next: 'ss_cluster_info'
-  },
-
-  outcome_cluster_random: {
-    type: 'outcome', phase: 1,
-    title: 'Cluster random sampling (all fields)',
-    body: 'All fields within the selected strata are included, and sampling points are randomly placed within each field. Suitable when all fields must be represented and logistical access is not a constraint.\n\nNote: One-stage cluster designs may not meet CRCF requirements if not all strata are sampled.',
-    next: 'ss_cluster_info'
-  },
-
-  // ════════════════════════════════════════════════════════════════
-  // PHASE 2 — SAMPLE SIZE & ALLOCATION
-  // ════════════════════════════════════════════════════════════════
-
-  // Mapping entry — simplified since mapping has its own rules
-  ss_map_info: {
+  // ═════════════ PHASE 2 — STRATIFICATION (MINERAL SOILS) ═════════════
+  strat_cov: {
     type: 'question', phase: 2,
-    label: 'Phase 2 — Sample size (mapping)',
-    question: 'How will you determine the required number of samples for mapping?',
-    note: 'For mapping, sample size depends on the desired prediction accuracy (RMSE, R²), the variogram range, and the number of covariates (for ML models).',
-    ref: 'See Chapter 7 (Estimating sample size) — Step 4 of the adaptive framework.',
+    label: 'Step 2 — Covariates for stratification',
+    question: 'Are at least about 20 valid bare-soil Sentinel-2 observations available for the parcels (e.g., multi-year bare-soil composites)?',
+    note: 'Bare-soil reflectance was the most informative covariate in the arable test cases. Where bare-soil observations were scarce (Belgian case), the advantage of covariate-guided designs over simple random sampling largely disappeared.',
+    ref: 'Chapter 4 (Data requirements and stratification).',
+    extras: [
+      { when: { grass: 'permanent' }, text: 'Permanent grassland rarely has bare-soil periods: answer "No" and use covariates that remain informative under permanent cover.' },
+      { when: { grass: 'conversion' }, text: 'For conversion of cropland to grassland, the parcels are still arable at the start, so bare-soil composites can be used for the initial stratification.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: stratification of the activity area uses the same general layers as arable land; the trees matter only for the within-parcel design (Step 4).' }
+    ],
     options: [
-      { text: 'Adaptive framework (divergence test / cost-accuracy curves)', next: 'ss_adaptive_explain' },
-      { text: 'Variogram-based / geostatistical criteria', next: 'ss_variogram_explain' }
+      { text: 'Yes — bare-soil composites available', next: 'strat_rs', set: { bare: 'yes' }, when: { grass: [undefined, 'conversion'] } },
+      { text: 'No — limited or no bare-soil observations', next: 'strat_alt', set: { bare: 'no' } }
     ]
   },
 
-  ss_adaptive_explain: {
+  strat_rs: {
     type: 'outcome', phase: 2,
-    title: 'Adaptive framework for sample size optimization',
-    body: 'Use Monte Carlo bootstrapping combined with the Jensen-Shannon divergence test to identify the minimum sample size that achieves a predefined representativeness threshold (e.g., 95% CDF).\n\n① Simulate thousands of sampling events at increasing densities\n② Fit an exponential decay curve to divergence scores\n③ Normalize to a CDF and read off the sample size at the target confidence level\n④ Build cost-accuracy curves to compare strategies\n\nThe relative cost-efficiency metric (ε) enables quantitative comparison between candidate strategies.',
-    next: 'spatial_support_q'
+    title: 'Suggested covariates — bare-soil reflectance',
+    body: 'Suggested layers: Sentinel-2 bare-soil bands and indices from multi-year composites, combined with soil maps, DEM derivatives and management history. In the arable test cases, these covariates were informative for SOC, SOC stock, total N, clay and CEC, but much less for pH and CaCO₃.\n\nThe final choice of covariates depends on the project context and expert knowledge; test their explanatory power for SOC stock where data allow.',
+    next: 'strat_method'
   },
 
-  ss_variogram_explain: {
+  strat_alt: {
     type: 'outcome', phase: 2,
-    title: 'Variogram-based sample size guidance',
-    body: 'For geostatistical (kriging) mapping, the sample configuration should:\n\n① Include samples at distances well below the variogram range (to capture short-range variation)\n② Provide adequate spatial coverage of the domain\n③ Contain a minimum of ~50–100 samples for reliable variogram estimation\n\nA reconnaissance grid survey may be needed first to estimate the variogram, before designing the full sampling campaign.',
-    next: 'spatial_support_q'
+    title: 'Suggested covariates — without bare-soil reflectance',
+    body: 'Suggested layers (Chapter 3):\n• existing soil maps and legacy soil data;\n• DEM derivatives (slope, wetness indices such as TWI);\n• long-term vegetation index time series as proxies for productivity;\n• proximal sensing or yield maps, where available;\n• management history (e.g., from LPIS records).\n\nThese covariates can support stratification, but they may not be informative enough for covariate-guided selection of locations within strata (Step 4).\n\nThe final choice of covariates depends on the project context and expert knowledge.',
+    extras: [
+      { when: { lust: 'grassland' }, text: 'Grassland: management history is especially relevant — time since the last ploughing or reseeding, grazing or mowing regime, stocking density and fertilisation history (partly available from LPIS, which also documents permanent grassland status).' }
+    ],
+    next: 'strat_method'
   },
 
-  // SRS sample size path
-  ss_srs_formula: {
+  strat_method: {
     type: 'question', phase: 2,
-    label: 'Phase 2 — Sample size method (SRS)',
-    question: 'Which method will you use to calculate the minimum sample size?',
-    ref: 'See Chapter 7 (Estimating sample size). CRCF minimum: 70% confidence level (z = 1.04).',
+    label: 'Step 2 — Delineation of strata',
+    question: 'How will the strata be delineated?',
+    note: 'Strata group parcels with comparable biophysical and management conditions (climate, soil type, management history). Their number is limited by the sample size, since each stratum needs at least two parcels (Step 3). Clustering validity indices (e.g., the Silhouette coefficient) can help to choose the number of strata.',
+    ref: 'Chapter 4 (Data requirements and stratification).',
     options: [
-      { text: 'Confidence interval (CRCF formula): n ≥ σ² · z²α / E²', next: 'ss_ci_params' },
-      { text: 'Power analysis / MDD approach (recommended for change detection)', next: 'ss_mdd_explain', recommended: true }
+      { text: 'Overlay of categorical layers (e.g., soil type × management history)', next: 'strat_check' },
+      { text: 'Clustering of continuous covariates (e.g., k-means)', next: 'strat_check', recommended: true },
+      { text: 'No informative covariates — a single stratum', next: 'strat_check' }
     ]
   },
 
-  ss_ci_params: {
+  strat_check: {
     type: 'outcome', phase: 2,
-    title: 'Sample size via confidence interval (CRCF eq. 8)',
-    body: 'Apply the CRCF formula:\n\n  n ≥ σ² · z²α / E²\n\nwhere:\n• σ² = expected variance of SOC (from existing datasets or pre-sampling)\n• zα = 1.04 for 70% confidence (CRCF minimum); 1.65 for 90%\n• E = tolerable error (expected effect size × confidence level, or MDD)\n\nIf σ² is unknown, conduct a pilot sampling campaign (n ≥ 10–15) to estimate variance before finalising the design.',
-    next: 'ss_prior_variance'
+    title: 'Stratification requirements',
+    body: '• Changes in soil carbon stock are quantified separately for each stratum and then summed over the activity area: every stratum must be sampled (at least two parcels per stratum to estimate the variance).\n• The sampling design and strata shall remain the same between measurement and remeasurement.\n• Define strata as fixed classification rules (e.g., cluster centroids or layer combinations), so that parcels of operators joining later can be assigned to existing strata; each entry cohort then needs its own initial campaign.',
+    next: 'ss_variance'
   },
 
-  ss_mdd_explain: {
-    type: 'outcome', phase: 2,
-    title: 'Sample size via power analysis / MDD',
-    body: 'The Minimum Detectable Difference (MDD) approach determines the sample size needed to detect a meaningful SOC change with adequate statistical power:\n\n  MDD ≥ (S / √n) × (tα,v + tβ,v)\n\nwhere:\n• S = standard deviation of paired differences (t₀ vs t₁)\n• tα = Type I error threshold (α = 0.05 typical)\n• tβ = Type II error threshold (β = 0.10 for 90% power)\n\nIf the expected SOC increase is ~1 Mg C ha⁻¹ yr⁻¹, the total change over 5 years is ~5 Mg C ha⁻¹. Adjust n until MDD ≤ expected change.\n\nTime to detect: T ≥ MDD / expected SOC change rate.',
-    next: 'ss_prior_variance'
-  },
-
-  ss_prior_variance: {
-    type: 'question', phase: 2,
-    label: 'Phase 2 — Prior variance information',
-    question: 'Is prior information on SOC spatial variance (σ²) available for the project area?',
-    options: [
-      { text: 'No — no prior variance data', next: 'ss_pilot_needed' },
-      { text: 'Yes — from existing data or literature', next: 'spatial_support_q' }
-    ]
-  },
-
-  ss_pilot_needed: {
-    type: 'outcome', phase: 2,
-    title: 'Pilot sampling recommended',
-    body: 'Without prior variance estimates, a pilot sampling campaign is strongly recommended before finalising the design:\n\n① Collect n ≥ 10–15 samples using a simple grid or random design\n② Estimate the sample variance (σ²) from the pilot data\n③ Insert σ² into the CRCF formula or MDD equation to calculate the required n\n④ Adjust your sampling design accordingly\n\nAlternatively, use published σ² values from comparable pedo-climatic regions or national soil monitoring networks.',
-    next: 'spatial_support_q'
-  },
-
-  // Systematic sample size
-  ss_systematic_info: {
-    type: 'outcome', phase: 2,
-    title: 'Sample size — Systematic random sampling',
-    body: 'For systematic grid sampling, the grid spacing determines sample size. A common practical rule is 0.5 samples per hectare for initial assessment in arable lands.\n\nHowever, grid spacing should ideally be informed by the expected variogram range: spacing should not exceed half the range to capture spatial autocorrelation.\n\nNote: standard variance estimation is not straightforward for systematic designs. Conservative approaches assume SRS-equivalent variance, or use spatial autocovariance models.',
-    next: 'spatial_support_q'
-  },
-
-  // Stratified sample size
-  ss_stratified_n: {
-    type: 'question', phase: 2,
-    label: 'Phase 2 — Total sample size (stratified)',
-    question: 'How will you calculate the total sample size before allocating across strata?',
-    ref: 'See Chapter 7 (Estimating sample size). Sample size is calculated first, then distributed across strata.',
-    options: [
-      { text: 'Optimized sampling strategy (see Chapter 7)', next: 'ss_strat_alloc' },
-      { text: 'CRCF formula  (n ≥ σ² · z²α / E²)', next: 'ss_strat_mdd' }
-    ]
-  },
-
-  ss_strat_mdd: {
-    type: 'outcome', phase: 2,
-    title: 'Power analysis / MDD — Recommended approach ★',
-    body: 'These guidelines recommend the MDD approach for sample size calculation, as it explicitly minimises the risk of a Type II error — failing to detect a real SOC stock change due to insufficient statistical power.\n\nThe required total n is determined by setting the MDD equal to or smaller than the expected SOC stock change over the certification period. See Chapter 7 (Estimating sample size) for the full procedure and worked example.\n\n• Paired designs (static-synchronous): use the SD of paired differences between t₀ and t₁\n• Independent designs: use the SD of stratum means\n\nOnce total n is determined, proceed to allocate across strata.',
-    next: 'ss_strat_alloc'
-  },
-
-  ss_strat_alloc: {
-    type: 'question', phase: 2,
-    label: 'Phase 2 — Allocation method across strata',
-    question: 'Which method will you use to allocate samples across strata?',
-    note: 'CRCF does not mandate a specific allocation method. Neyman allocation minimises overall estimator variance and is recommended when within-stratum variance data are available.',
-    ref: 'See Chapter 5, Table 2 (Sampling allocation methods).',
-    options: [
-      { text: 'Equal allocation — same n per stratum', next: 'ss_alloc_equal' },
-      { text: 'Proportional allocation — n ∝ stratum area', next: 'ss_alloc_prop' },
-      { text: 'Neyman allocation — n ∝ stratum area × variance ★', next: 'ss_alloc_neyman', recommended: true },
-      { text: 'Cost-constrained optimal — minimise variance within budget', next: 'ss_alloc_cost' }
-    ]
-  },
-
-  ss_alloc_equal: {
-    type: 'outcome', phase: 2,
-    title: 'Equal allocation',
-    body: 'Assign the same number of samples to each stratum, regardless of stratum size or variability.\n\nSimple to implement; balanced sample count. May underrepresent large or highly variable strata. Suitable when strata are similar in size and variability.',
-    next: 'spatial_support_q'
-  },
-
-  ss_alloc_prop: {
-    type: 'outcome', phase: 2,
-    title: 'Proportional allocation',
-    body: 'Assign samples in proportion to the area of each stratum:\n\n Reflects the spatial representation of each stratum. Ignores differences in variability between strata. A practical default when within-stratum variance is unknown.',
-    next: 'spatial_support_q'
-  },
-
-  ss_alloc_neyman: {
-    type: 'outcome', phase: 2,
-    title: 'Neyman (optimal) allocation ★',
-    body: 'Allocate samples proportionally to both stratum area and within-stratum standard deviation.\n\n Minimises overall estimator variance for a fixed total sample size. Recommended by these guidelines when variance data are available.\n\nRequires prior knowledge of within-stratum variability — use local data, existing surveys, or published estimates from comparable pedo-climatic regions.',
-    next: 'spatial_support_q'
-  },
-
-  ss_alloc_cost: {
-    type: 'outcome', phase: 2,
-    title: 'Cost-constrained optimal allocation',
-    body: 'Minimises estimator variance subject to a fixed total sampling budget, accounting for per-sample costs (field + lab) in each stratum:\n\nMost efficient when sampling costs vary substantially across strata (e.g., access difficulty, remote fields). Requires cost estimates and within-stratum variance per stratum.',
-    next: 'spatial_support_q'
-  },
-
-  // Cluster sample size
-  ss_cluster_info: {
-    type: 'outcome', phase: 2,
-    title: 'Sample size — Cluster / two-stage designs',
-    body: 'For cluster and two-stage designs, sample size calculation involves two levels:\n\n① Number of primary sampling units (PSUs) to select (fields or zones)\n② Number of sampling points within each selected PSU\n\nThe CRCF formula or MDD approach can be applied at the PSU level using between-PSU variance. More PSUs with fewer points per PSU is generally more efficient than fewer PSUs with many points, when between-field variance dominates.\n\nEnsure sufficient PSUs to represent the full range of strata.',
-    next: 'spatial_support_q'
-  },
-
-  // ════════════════════════════════════════════════════════════════
-  // PHASE 3 — SPATIAL SUPPORT
-  // ════════════════════════════════════════════════════════════════
-
-  spatial_support_q: {
+  // ═════════════ PHASE 3 — SAMPLE SIZE & ALLOCATION ═════════════
+  ss_variance: {
     type: 'question', phase: 3,
-    label: 'Phase 3 — Spatial support',
-    question: 'What is the land use type (LUST) of the project area?',
-    note: 'The spatial support — the size, shape and geometry of the sampling unit — must be consistent between campaigns. Changing support between t₀ and t₁ invalidates temporal comparisons.',
-    ref: 'See Chapter 8 (Spatial support) for full guidance.',
+    label: 'Steps 1 and 3 — Sample size: prior information on variance',
+    question: 'Is prior information on the variance of SOC stocks (or of SOC stock changes) available for the activity area or comparable areas?',
+    note: 'The variance can be that of SOC stocks based on existing local datasets, or that of SOC stock changes if such data are available. Data on changes are rarely available before the first campaign, so the variance of stocks is usually used.',
+    ref: 'Chapter 5 (Sample size, allocation and parcel selection).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: within-parcel gradients increase the variance compared with treeless arable land; use values from comparable agroforestry systems or a pilot sample.' }
+    ],
     options: [
-      { text: 'Arable land (cropland)', next: 'spatial_arable' },
-      { text: 'Permanent grassland', next: 'spatial_grassland' },
-      { text: 'Agroforestry system', next: 'spatial_agroforestry' },
-      // { text: 'SOC stock mapping / model calibration', next: 'spatial_mapping_support' }
+      { text: 'Yes — local data, earlier campaigns or literature', next: 'ss_eq' },
+      { text: 'No — prior variance unknown', next: 'ss_pilot' }
     ]
   },
 
-  spatial_arable: {
+  ss_pilot: {
     type: 'outcome', phase: 3,
-    title: 'Spatial support — Arable land',
-    body: 'Recommended support: Circular plot or square pixel.\n\n• Circular plot: several sub-cores bulked within a circle. Efficient for field-level mean estimation. 15–20 sub-cores per plot recommended.\n• Pixel support (e.g., 10×10 m or 30×30 m): aligns ground observations with remote sensing data. 5–8 sub-cores per pixel (empirical evidence limited).\n\nFor model initialisation: pixel support aligned with the model simulation unit is preferred.\nFor measure-remeasure: circular plot with recorded GPS coordinates is the most practical choice.',
-    next: 'field_seasonality'
+    title: 'Pilot sample or comparable data',
+    body: 'Estimate the variance from a pilot sample (e.g., a small random sample in each provisional stratum) or from published values for comparable pedo-climatic conditions and land use. For groups of operators joining gradually, data from earlier campaigns become the prior information for later cohorts.',
+    next: 'ss_eq'
   },
 
-  spatial_grassland: {
+  ss_eq: {
     type: 'outcome', phase: 3,
-    title: 'Spatial support — Permanent grassland',
-    body: 'Recommended support: Circular plot.\n\n• Use circular plots with 15–20 bulked sub-cores to estimate field-level mean SOC stock.\n• Grasslands often have lower spatial variability than arable soils, which may allow slightly reduced sample sizes relative to arable land.\n• Avoid sampling immediately after grazing events or slurry applications.\n\nKey constraint: same support must be maintained at all re-certification audits.',
-    next: 'field_seasonality'
+    title: 'Sample size (calculated ex ante)',
+    body: 'n ≥ σ² · z²α / E²\n\n• σ² — variance of SOC stocks (or of SOC stock changes, if available). When the same locations are resampled, the variance of stocks is a conservative proxy for the variance of the change.\n• zα — 0.52 for a one-sided 70% confidence level (minimum required).\n• E — tolerable error ("expected effect size multiplied by the confidence level or the MDD"), set in relation to the expected SOC stock change rather than to the stock itself. Avoid a lenient E: in the Italian test case, E = 2.0 t C ha⁻¹ gave only about 3 samples per farm, whereas the expected change over five years was about 1.5 t C ha⁻¹; E should be set below the expected change over the certification period.\n\nAdd a margin (e.g., 10–20%) for locations lost over time. Once strata are defined, recalculate n with the within-stratum variances.',
+    extras: [
+      { when: { lust: 'arable' }, text: 'Arable test case: compare n with the empirical minimum of about 15–20 samples per farm (arable test cases) and use the larger value.' },
+      { when: { grass: 'permanent' }, text: 'Permanent grassland: expected changes are small relative to existing stocks and their variability — check the MDD against the length of the certification period before committing to Approach 2.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: no significant SOC gradient was found 2–5 years after establishment (Pardon et al., 2017); changes in young systems may be too small to detect within the first certification period(s).' },
+      { when: { purpose: 'verification' }, text: 'Verification sample: choose n to achieve a target uncertainty (e.g., a maximum acceptable width of the 90% confidence interval of the mean measured change). For process-based models, n may alternatively be set at 20% of the sample size calculated with this formula — but a small sample widens the interval and makes the verification criterion easier to meet without stronger evidence.' }
+    ],
+    next: 'ss_alloc'
   },
 
-  spatial_agroforestry: {
-    type: 'outcome', phase: 3,
-    title: 'Spatial support — Agroforestry systems',
-    body: 'Recommended support: Linear or radial transect.\n\n• Transects run perpendicular to tree rows (from tree row to inter-row), capturing the main SOC gradient driven by root activity, litter inputs, and management zones.\n• Radial transects may be used around individual trees.\n• Weight results by zone area to avoid area bias when averaging across management zones.\n• The optimal number of samples per transect depends on the width of influence zones and expected gradient length.',
-    next: 'field_seasonality'
+  ss_alloc: {
+    type: 'question', phase: 3,
+    label: 'Step 3 — Allocation of parcels among strata',
+    question: 'Which method will be used to allocate the parcels among strata?',
+    note: 'No allocation method is prescribed. Neyman allocation is recommended when variance data are available; proportional allocation is a practical default otherwise.',
+    ref: 'Chapter 5 (Sample size, allocation and parcel selection).',
+    options: [
+      { text: 'Neyman — proportional to stratum size × within-stratum SD', next: 'ss_parcels', recommended: true },
+      { text: 'Proportional — proportional to stratum area', next: 'ss_parcels' },
+      { text: 'Cost-constrained optimal — minimum variance for a fixed budget', next: 'ss_parcels' },
+      { text: 'Equal — same number of parcels per stratum', next: 'ss_parcels' }
+    ]
   },
 
-  // spatial_mapping_support: {
-  //   type: 'outcome', phase: 3,
-  //   title: 'Spatial support — Mapping / model calibration',
-  //   body: 'Recommended support: Point or pixel aligned with the model/map resolution.\n\n• Point support: individual cores used as geo-referenced observations for variogram estimation and kriging. Highest spatial precision; requires many points for reliable variogram.\n• Pixel support: sub-cores bulked within a pixel footprint. Ensures compatibility between ground data and satellite or model outputs (e.g., 10 m Sentinel-2, 100 m LUCAS).\n\nEnsure the minimum resolution of land cover and above-ground biomass ≥ 10 m, as required by CRCF.',
-  //   next: 'field_seasonality'
-  // },
+  ss_parcels: {
+    type: 'outcome', phase: 3,
+    title: 'Random selection of parcels (two-stage design)',
+    body: 'Parcels are selected at random within each stratum (with equal probability or with probability proportional to area), so that every parcel has a known, non-zero inclusion probability. Parcels are the primary sampling units and the locations within them the secondary units (stratified two-stage sampling).\n\nWith one location (or one composite) per parcel, the number of parcels equals n. With several locations per parcel, base the number of parcels on the variance between parcels, since locations within a parcel are not independent.',
+    next: { by: 'lust', map: { agroforestry: 'af_design' }, default: 'loc_within' }
+  },
 
-  // ════════════════════════════════════════════════════════════════
-  // PHASE 4 — FIELD COLLECTION & LAB ANALYSIS
-  // ════════════════════════════════════════════════════════════════
-
-  field_seasonality: {
+  // ═════════════ PHASE 4 — LOCATIONS & SPATIAL SUPPORT ═════════════
+  loc_within: {
     type: 'question', phase: 4,
-    label: 'Phase 4 — Field collection: timing',
-    question: 'Confirm your field sampling timing constraints.',
-    note: 'CRCF requires: sampling within the same season, at least 6 weeks after the last organic fertilisation event, and under the same soil and tillage conditions at measurement and remeasurement.',
-    ref: 'See Chapter 9 (Sample collection and analysis).',
+    label: 'Step 4 — Locations within the selected parcels',
+    question: 'How will sampling locations be selected within each selected parcel?',
+    note: 'Probability sampling keeps known inclusion probabilities and allows design-based estimation of the mean and its variance. Record the coordinates of every location for resampling.',
+    ref: 'Chapter 6 (Sampling designs within parcels).',
     options: [
-      { text: 'Conditions confirmed — proceed to depth and equipment', next: 'field_depth' }
+      { text: 'Compact geographical strata with random locations (≥ 2 per stratum)', next: 'loc_out_prob', recommended: true },
+      { text: 'Simple random sampling', next: 'loc_out_prob' },
+      { text: 'Spatially balanced design (LPM, GRTS)', next: 'loc_out_balanced' },
+      { text: 'Systematic grid with a random start', next: 'loc_out_grid' },
+      { text: 'Purposive design for model initialisation or mapping (cLHS, feature space coverage)', next: 'loc_out_purposive' }
     ]
+  },
+
+  loc_out_prob: {
+    type: 'outcome', phase: 4, recommended: true,
+    title: 'Probability sampling within parcels',
+    body: 'Simple random sampling and stratified random sampling with compact geographical strata provide unbiased estimates of the mean and of its variance (compact strata need at least two locations each). Compact strata improve spatial spread, which is useful when covariates are weakly informative.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_balanced: {
+    type: 'outcome', phase: 4,
+    title: 'Spatially balanced designs',
+    body: 'LPM and GRTS have known inclusion probabilities and give unbiased estimates of the mean, and they spread locations well in geographic or covariate space. Their sampling variance can only be approximated.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_grid: {
+    type: 'outcome', phase: 4,
+    title: 'Systematic sampling with a random start',
+    body: 'Gives unbiased estimates of the mean and good spatial coverage, but has no unbiased variance estimator: the variance must be approximated (e.g., by treating the sample as simple random, which is usually conservative).',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_purposive: {
+    type: 'outcome', phase: 4,
+    title: 'Purposive designs (cLHS, feature space coverage)',
+    body: 'Optimise coverage of geographic or covariate space. In the arable test cases, covariate-guided coverage designs (e.g., cLHS on bare-soil reflectance) represented the SOC distribution well with 15–20 samples per farm for model initialisation (Approach 1) when enough bare-soil observations were available. However, they have no known inclusion probabilities: the mean and its variance cannot be estimated design-based, and inference relies on a model.\n\nUse them for model initialisation or mapping, and justify the choice in the monitoring plan. For Approach 2 and for model verification, use probability designs. Avoid the Kennard–Stone algorithm, which inflated the variance in the test cases.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  sup_arable: {
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    type: 'outcome', phase: 4,
+    title: 'Spatial support — arable land',
+    body: 'Recommended support: a composite of several subsamples taken within a small plot of fixed size around each sampling location, typically matching the pixel of the satellite covariates (e.g., 10 m × 10 m for Sentinel-2; eight subsamples per plot in the Belgian test case). FAO (2019) recommends at least five cores per composite.\n\nAvoid a single composite per parcel taken along a diagonal or W pattern: it approximates the mean but compresses the variance of the observations (change-of-support effect), which is unsuitable for model initialisation.\n\nThe same support shall be kept in all campaigns.',
+    extras: [
+      { when: { lust: 'grassland' }, text: 'Mown-only grassland: animal-related variability is largely absent, so the arable recommendations apply.' }
+    ],
+    next: 'field_timing'
+  },
+
+  sup_grass: {
+    type: 'question', phase: 4,
+    label: 'Step 4 — Grassland management',
+    question: 'Are the selected grassland parcels grazed?',
+    note: 'Grazing creates two scales of heterogeneity: unpredictable small-scale patches (dung and urine) and predictable zones of animal concentration (gates, troughs, feeders, shade, tracks).',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    options: [
+      { text: 'Yes — grazed (or grazed and mown)', next: 'sup_grazed' },
+      { text: 'No — mown only', next: 'sup_arable' }
+    ]
+  },
+
+  sup_grazed: {
+    type: 'outcome', phase: 4,
+    title: 'Spatial support — grazed grassland',
+    body: 'Small-scale patches: use composite samples with a sufficient number of subsamples within a defined radius around each location (more than the FAO minimum of five may be needed). The compositing scheme (number of subsamples, pattern, area) is fixed at the start and kept identical.\n\nZones of animal concentration — choose one option and keep it in all campaigns:\n① delineate them as separate zones within the parcel, sampled and weighted by area share, with boundaries fixed even if troughs or feeders are moved;\n② document their limited extent and include them in the random selection without special treatment;\n③ exclude permanent non-grassland infrastructure (tracks, yards, hardstanding) from the activity area itself.\n\nExcluding these zones from sampling only, without excluding them from the activity area, biases the estimate. Parcels or parts managed differently (grazing vs mowing) are treated in the same way.',
+    next: 'field_timing'
+  },
+
+  af_design: {
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    type: 'outcome', phase: 4,
+    title: 'Step 4 — Within-parcel design in agroforestry',
+    body: 'The parcel remains the primary sampling unit; transects are secondary units located within each selected parcel. Sampling is structured by distance to the trees, using distance zones with known areas.',
+    next: { by: 'af', map: { orchard: 'af_orchard' }, default: 'af_alley' }
+  },
+
+  af_alley: {
+    type: 'outcome', phase: 4,
+    title: 'Alley cropping — transect design',
+    body: '• Transect origins: divide the tree row into compact segments and select one origin at random in each (or use a spatially balanced design), avoiding headlands, field edges and driving lanes.\n• Orientation: transects crossing the tree strip into both adjacent strips; with one-sided transects, equal shares of both orientations.\n• Zones: tree strip plus at least three zones per side (near the tree strip, intermediate, alley centre), from high to zero tree influence.\n• Positions: randomised within each zone (design-based inference), selected once in the initial campaign and then kept fixed. Fixed distances require model-based inference.\n• Sampling effort may be concentrated near the trees; weight each zone by its measured area share at the estimation stage.\n\nOmitting the tree strip underestimates SOC; omitting area weighting overestimates the tree influence (Minarsch et al., 2024).',
+    next: 'af_composite'
+  },
+
+  af_orchard: {
+    type: 'outcome', phase: 4,
+    title: 'Orchards with individual trees — radial design',
+    body: '• Trees: selected at random (or spatially balanced) within the parcel.\n• Transects: radiating from the trunk, with the orientation of the set of transects rotated at random for each tree, so that all locations in a ring can be selected.\n• Zones: defined relative to the crown (near the trunk, under the crown edge, between trees), including management zones such as tree row and grassed inter-row; boundaries defined once for the whole parcel (e.g., from a crown map) where zones of neighbouring trees overlap.\n• Positions: in ring-shaped zones, draw the radius with a density proportional to the distance from the trunk; in the area between trees, select positions uniformly at random.\n• Weight each zone by its measured area share.\n\nThe number of replicate trees needed to meet the accuracy requirements has not been quantified in the literature.',
+    next: 'af_composite'
+  },
+
+  af_composite: {
+    type: 'outcome', phase: 4,
+    title: 'Compositing and support in agroforestry',
+    body: '• Composite only subsamples from the same distance zone (e.g., same position on sub-transects around a tree; option C1 in Minarsch et al., 2024). Never composite across zones: bulk density differs between tree and crop strips and zone information is needed for weighting.\n• Within a parcel, subsamples from the same zone on different transects can be pooled into one composite per zone and depth. The variance is then estimated from the variation between parcels (at least two parcels per stratum).\n• Use equal-volume subsamples and equal numbers on each side of the tree strip.\n• Determine bulk density per zone. Keep the compositing scheme and support identical in all campaigns.\n• Transects and positions are defined predictively at the start, to cover the expected future extent of the tree influence.',
+    next: 'field_timing'
+  },
+
+  // ═════════════ PHASE 5 — FIELD & LABORATORY ═════════════
+  field_timing: {
+    type: 'outcome', phase: 5,
+    title: 'Step 5 — Timing and field protocol',
+    body: '• Depth: samples representative of 0–30 cm, or of the layer down to the bedrock in shallower soils; record actual sampled depths.\n• Comparability: same season, at least six weeks after the last organic fertilisation event, same type of equipment and, where possible, the same soil and tillage conditions at measurement and remeasurement.\n• Coordinates of every location recorded for resampling. Alternatively, the soil sampling methodology of the EU LUCAS soil survey (Annex V to Implementing Regulation (EU) 2022/996) may be applied.',
+    extras: [
+      { when: { approach: 'a2' }, text: 'Approach 2: samples within one year before or after the start of the activity period.' },
+      { when: { purpose: 'initialisation' }, text: 'Approach 1 initialisation: within 18 months before or after the start, covering the main strata (or data from the five years before the start).' },
+      { when: { purpose: 'verification' }, text: 'Approach 1 verification: within 18 months before or after the start, then at least every five years at the same locations.' },
+      { when: { lust: 'grassland' }, text: 'Grassland: interpret "same soil and tillage conditions" as the same season and a comparable phase of the grazing or mowing cycle; avoid waterlogging or extreme dryness. Remove living vegetation and litter consistently before sampling, and roots during sample preparation (fine roots passing 2 mm inflate SOC).' },
+      { when: { grass: 'conversion' }, text: 'Conversion from cropland: the tillage conditions of the initial campaign cannot be reproduced at remeasurement — document this.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: locations falling on tyre tracks may be shifted slightly beside the track only if this rule is defined in advance in the monitoring plan and applied consistently.' }
+    ],
+    next: 'field_depth'
   },
 
   field_depth: {
-    type: 'question', phase: 4,
-    label: 'Phase 4 — Sampling depth',
-    question: 'What is the minimum soil depth that will be sampled?',
-    note: 'CRCF minimum: 30 cm (or to bedrock if shallower). ESM correction is required if BD is remeasured and depths < 60 cm. ESM is NOT required if sampling reaches ≥ 60 cm or bedrock.',
+    type: 'question', phase: 5,
+    label: 'Steps 5–6 — Sampling depth and layers',
+    question: 'How will the soil profile be sampled?',
+    note: 'ESM is mandatory only where bulk density (BDfe) is remeasured, and not required where soils are sampled to at least 60 cm or to bedrock. Since the initial campaign cannot be repeated, decide now whether BDfe will be remeasured.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
+    extras: [
+      { when: { lust: ['grassland', 'agroforestry'] }, text: 'Under permanent cover or trees, SOC is concentrated near the surface, but net changes are sometimes detected more clearly below about 20 cm, because the uppermost layer responds most to weather and recent management. Assess changes over the full 0–30 cm layer.' },
+      { when: { grass: 'conversion' }, text: 'Conversion from cropland: SOC accumulates near the surface and bulk density changes after tillage stops — sample depth increments and measure bulk density already in the initial campaign.' }
+    ],
     options: [
-      { text: '30 cm (CRCF minimum) — ESM may be required', next: 'field_layers' },
-      { text: '60 cm or to bedrock — ESM not required', next: 'field_bd_method' }
+      { text: 'Depth increments covering 0–30 cm (≥ 3 layers) — allows ESM', next: 'field_layers', recommended: true },
+      { text: 'Single 0–30 cm layer — only if BDfe will not be remeasured', next: 'field_single' },
+      { text: 'To ≥ 60 cm or to bedrock — ESM not required', next: 'field_bd' }
     ]
   },
 
   field_layers: {
-    type: 'outcome', phase: 4,
-    title: 'Depth layers for ESM application',
-    body: 'When sampling to 30 cm, collect samples from at least three discrete, contiguous, and successive soil layers (e.g., 0–10, 10–20, 20–30 cm). This layered sampling provides the BD and SOC concentration profiles required to calculate Equivalent Soil Mass (ESM).\n\nESM corrects for temporal changes in BD due to soil management or compaction, enabling valid temporal comparisons. Document ESM calculations explicitly in the monitoring report.',
-    next: 'field_bd_method'
+    type: 'outcome', phase: 5,
+    title: 'Depth increments for ESM',
+    body: 'Collect at least three discrete, contiguous layers (e.g., 0–10, 10–20 and 20–30 cm; FAO, 2019, Recommendation 18) and determine bulk density per layer. The soil mass of the initial campaign is the reference. The SOC stock is still reported for 0–30 cm as the sum of the increments.\n\nESM increases field and laboratory costs. ESM methods and calculations shall be documented, and their errors accounted for with error propagation.',
+    next: 'field_bd'
   },
 
-  field_bd_method: {
-    type: 'question', phase: 4,
-    label: 'Phase 4 — Bulk density determination',
-    question: 'How will bulk density (BDfe) be determined?',
-    ref: 'See Chapter 9. CRCF allows using prior BDfe values at remeasurement; however, re-measuring BD improves accuracy.',
+  field_single: {
+    type: 'outcome', phase: 5,
+    title: 'Single 0–30 cm layer',
+    body: 'Acceptable where previously measured BDfe and Gv values are reused at re-certification audits, so that ESM is not required. Changes in bulk density (e.g., compaction, cessation of tillage) are then ignored, and switching to ESM later is not possible because the initial layer information is missing.',
+    next: 'field_bd'
+  },
+
+  field_bd: {
+    type: 'question', phase: 5,
+    label: 'Step 5 — Bulk density of the fine earth (BDfe)',
+    question: 'How will BDfe be determined?',
+    note: 'BDfe shall be determined following ISO 11272:2017, with documented steps for the fine earth fraction, or with alternative methods for which an ISO standard or a formal accreditation in a Member State is available, or with a validated pedotransfer function. BD should come from the same sample or within a few metres of the SOC location.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: determine bulk density per distance zone.' }
+    ],
     options: [
-      { text: 'Direct measurement — core sampling', next: 'lab_oc_method' },
-      { text: 'Excavation method — for stony soils', next: 'lab_oc_method' },
-      { text: 'Pedo-transfer function (PTF) — R² ≥ 0.6, n ≥ 200 measurements', next: 'field_ptf_note' }
+      { text: 'Core (cylinder) method', next: 'lab_oc' },
+      { text: 'Excavation method — stony soils', next: 'lab_oc' },
+      { text: 'Validated pedotransfer function', next: 'field_ptf' }
     ]
   },
 
-  field_ptf_note: {
-    type: 'outcome', phase: 4,
-    title: 'Pedo-transfer function for bulk density',
-    body: 'PTFs are recognized by CRCF as an alternative to direct BD measurement. Requirements:\n• Representative of the pedo-climatic conditions of the project area\n• Based on at least 200 direct measurements\n• R² ≥ 0.6\n\nNote: PTFs introduce greater variability and uncertainty in SOC stock estimates compared to direct measurements. If used, errors must be explicitly propagated in the uncertainty calculation.\n\nFor stony soils: apply gravel content correction to avoid overestimating BD and SOC stocks.',
-    next: 'lab_oc_method'
+  field_ptf: {
+    type: 'outcome', phase: 5,
+    title: 'Pedotransfer function (PTF)',
+    body: 'A PTF shall be representative of the pedo-climatic conditions, based on at least 300 direct measurements, with R² ≥ 0.6 and no bias (less than 5%); models and parameters shall be described and justified. PTFs generally add uncertainty compared with direct measurements, which must be propagated. For stony soils, correct for coarse fragments to avoid overestimating BD and SOC stocks.',
+    next: 'lab_oc'
   },
 
-  lab_oc_method: {
-    type: 'question', phase: 4,
-    label: 'Phase 4 — SOC content analysis method',
-    question: 'Which laboratory method will be used to determine SOC content?',
-    note: 'The same method must be used at measurement and remeasurement. Inorganic carbon must be excluded from all measurements.',
-    ref: 'See Chapter 9 (Measurement of SOC content).',
+  lab_oc: {
+    type: 'question', phase: 5,
+    label: 'Step 5 — Organic carbon analysis',
+    question: 'Which method will be used to determine organic carbon content (OC%)?',
+    note: 'Laboratories shall comply with ISO/IEC 17025:2017 and make quality control data available. Inorganic carbon shall be excluded, analytical errors reported, and laboratory methods shall remain the same and demonstrate consistency between measurement and remeasurement.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
     options: [
-      { text: 'Dry combustion with elemental analysis (ISO 10694:1995)', next: 'lab_soc_stock' },
-      { text: 'Near-infrared spectrometry (ISO 17184:2014)', next: 'lab_nir_note' },
-      { text: 'Alternative ISO-standard / nationally accredited method', next: 'lab_soc_stock' }
+      { text: 'Dry combustion with elemental analysis (EN ISO 15936)', next: 'lab_stock' },
+      { text: 'Temperature-dependent differentiation of total carbon (EN 17505:2023)', next: 'lab_stock' },
+      { text: 'Near-infrared spectrometry (EN ISO 17184:2014)', next: 'lab_stock' },
+      { text: 'Alternative method with an ISO standard or Member State accreditation', next: 'lab_stock' }
     ]
   },
 
-  lab_nir_note: {
-    type: 'outcome', phase: 4,
-    title: 'Near-infrared spectrometry (NIRS) for SOC',
-    body: 'NIRS is recognized by CRCF as an eligible method. Key considerations:\n\n• NIRS models must be calibrated and validated with reference samples from the specific pedo-climatic region\n• The proximal sensing technique must be considered compliant with CRCF criteria: transparency, scientific credibility, suitability, and minimum accuracy (mean bias ≤ PMU; R² > 0)\n• Inorganic carbon must be excluded (apply pre-treatment if necessary)\n• Analytical error must be reported and used in uncertainty propagation',
-    next: 'lab_soc_stock'
-  },
-
-  lab_soc_stock: {
-    type: 'outcome', phase: 4,
-    title: 'SOC stock calculation',
-    body: 'Calculate SOC stock using the CRCF / IPCC formula:\n\n  SOCstock = OC% × BDfe × depth × (1 − Gv)\n\nwhere:\n• OC% = organic carbon in fine earth fraction (< 2 mm)\n• BDfe = bulk density of fine earth (g cm⁻³)\n• depth = layer thickness (cm)\n• Gv = volumetric coarse fragment content (use default 2.6 g cm⁻³ to convert mass → volume)\n\nFor temporal comparisons at < 60 cm depth: apply ESM correction (FAO, 2019; Boivin et al., 2025).\nFor stony soils (Poeplau et al., 2017 approach): use total sample volume in BD denominator — eliminates need for the (1 − Gv) correction.\n\nDocument all calculations for audit traceability.',
+  lab_stock: {
+    type: 'outcome', phase: 5,
+    title: 'Step 6 — SOC stock calculation',
+    body: 'SOC stock = OC × BDfe × depth × (1 − Gv)\n\nOC in %, BDfe in g cm⁻³ and depth in cm give t C ha⁻¹ per layer; Gv is the volumetric coarse fragment content (default density 2.6 g cm⁻³ to convert mass to volume). Expressing BD relative to the total sample volume (Poeplau et al., 2017) is mathematically equivalent.\n\nFor temporal comparisons with remeasured BDfe, use ESM (FAO, 2019, Equation 10).',
     next: 'estim_design'
   },
 
-  // ════════════════════════════════════════════════════════════════
-  // PHASE 5 — ESTIMATION & UNCERTAINTY
-  // ════════════════════════════════════════════════════════════════
-
+  // ═════════════ PHASE 6 — ESTIMATION & UNCERTAINTY ═════════════
   estim_design: {
-    type: 'question', phase: 5,
-    label: 'Phase 5 — Estimation approach',
-    question: 'Will sampling positions be selected using probability (random) sampling?',
-    note: 'This determines whether design-based inference (unbiased estimators) or model-based prediction is valid.',
+    type: 'question', phase: 6,
+    label: 'Step 7 — Estimation',
+    question: 'Were the parcels and locations selected by probability sampling?',
+    ref: 'Chapter 9 (Estimation, SOC stock change and uncertainty).',
     options: [
-      { text: 'Yes — probability sampling will be used', next: 'estim_estimator' },
-      { text: 'No — purposive / non-probability sampling', next: 'estim_modelbased' }
+      { text: 'Yes — probability sampling', next: 'estim_pi', recommended: true },
+      { text: 'No — purposive design (mapping)', next: 'estim_model' }
     ]
   },
 
-  estim_estimator: {
-    type: 'outcome', phase: 5,
-    title: 'Design-based inference — Horvitz-Thompson estimator',
-    body: 'Use the Horvitz-Thompson (π) estimator to obtain unbiased estimates of mean SOC stock and its standard error:\n\n• SRS: unweighted sample mean\n• Stratified SRS: weighted sum of stratum means (weights = relative stratum area)\n• When model-assisted designs are used: regression, ratio, or post-stratified estimators\n\nThe standard error of the mean provides the sampling uncertainty component for the CRCF uncertainty deduction factor (UNC).',
-    next: 'unc_method'
+  estim_pi: {
+    type: 'outcome', phase: 6, recommended: true,
+    title: 'Design-based estimation (π estimator)',
+    body: '• Stratified simple random sampling: area-weighted sum of the stratum means.\n• Parcels and locations selected in two stages: use the stratified two-stage estimator, which accounts for parcel size.\n• Spatially balanced designs: π estimator for the mean, approximated variance.\n• Covariates known for the whole area: model-assisted estimators (regression, ratio, post-stratified) can increase precision.\n\nThe result is a mean SOC stock per stratum (or per domain with enough samples), not a value per parcel.',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: calculate SOC stocks per zone, aggregate to the parcel by area-weighted means (transects as clusters, or pooled per zone), then to strata.' }
+    ],
+    next: 'change_baseline'
   },
 
-  estim_modelbased: {
-    type: 'outcome', phase: 5,
-    title: 'Model-based spatial prediction',
-    body: 'Since positions will not be selected by probability sampling, design-based inference is not valid. Use model-based spatial prediction:\n\n• Machine learning (e.g., Random Forest) with ancillary covariates\n• Kriging (ordinary, regression, or KED) using the variogram\n\nMap quality must be validated with independent probability-sampled observations using design-based indices: ME, MAE, MSE, R², MEC.\n\nProceed to uncertainty quantification.',
-    next: 'unc_method'
+  estim_model: {
+    type: 'outcome', phase: 6,
+    title: 'Model-based estimation and mapping',
+    body: 'Use geostatistics or machine learning with the covariates. Validate maps with independent units, preferably an independent probability sample, which allows design-based estimation of map quality indices (ME, MAE, MSE, R², MEC). Document why a purposive design was used.',
+    next: 'change_baseline'
   },
 
-  unc_method: {
-    type: 'question', phase: 5,
-    label: 'Phase 5 — Uncertainty quantification',
-    question: 'Which uncertainty quantification method will you use?',
-    note: 'CRCF requires UNC ≥ 10%, or the estimated uncertainty if higher. UNC must account for model prediction error, measurement error, and sampling error.',
-    ref: 'See CRCF Delegated Act (2025), Section 2.5 — equations (11) and (12).',
-    options: [
-      { text: 'Model-based uncertainty (eq. 11): UNC = (SD∆x / ∆x) × tci', next: 'unc_model_detail' },
-      { text: 'Measurement-based uncertainty (eq. 12): UNC = (SE∆x / ∆x) × tci', next: 'unc_meas_detail' }
+  change_baseline: {
+    ref: 'Chapter 9 (Estimation, SOC stock change and uncertainty).',
+    type: 'outcome', phase: 6,
+    title: 'Step 8 — SOC stock change and baseline',
+    body: 'The change is calculated for each stratum as the difference between the stock at the end and at the start of the certification period, based on resampling of the same locations; the mean change per hectare is multiplied by the stratum area and the totals summed, then converted to CO₂ (× −44/12).',
+    extras: [
+      { when: { approach: 'a2' }, text: 'Approach 2 baseline: control plots managed as in the reference period (≥ 3 years), sampled with the same design, protocol and laboratory methods; or a baseline equal to zero. A zero baseline is simpler and conservative where stocks under the reference management are stable or declining.' },
+      { when: { approach: 'a1' }, text: 'Approach 1 baseline: modelled and adjusted at each re-certification audit for actual weather conditions.' },
+      { when: { grass: 'permanent' }, text: 'Permanent grassland: control plots are grassland parcels managed as in the reference period, comparable in soil, climate and management history.' },
+      { when: { grass: 'conversion' }, text: 'Conversion: control plots are cropland under the reference crop rotation.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: control plots managed as in the reference period (without trees). The alley centre is a defensible control only with small trees or wide alleys; gradients can extend ≥ 30 m from mature tree rows (Pardon et al., 2017).' }
+    ],
+    next: { by: 'approach', map: { a1: 'unc_a1' }, default: 'unc_a2' }
+  },
+
+  unc_a2: {
+    type: 'outcome', phase: 6,
+    title: 'Uncertainty deduction factor — Approach 2',
+    body: 'UNC = (SE / Δ) × t   (t for a one-sided 70% level; ≈ 0.52 for large samples); UNC shall be at least 8%.\n\n• SE combines sampling error and measurement error; with paired resampling, random laboratory error is already reflected in the differences. With control plots, combine SEs: √(SE²activity + SE²control).\n• Account for spatial autocorrelation where relevant; uncertainty may be cumulated over certification periods.\n• UNC is calculated at group level and applied to the difference between baseline and activity removals before GHGassociated are subtracted. A negative result is recorded as a crediting deficit.',
+    next: 'mon_a2'
+  },
+
+  unc_a1: {
+    type: 'outcome', phase: 6,
+    title: 'Uncertainty deduction factor — Approach 1',
+    body: 'UNC = (SD / Δ) × t   (t for a one-sided 70% level); UNC shall be at least 8%.\n\nSD of the mean modelled change from Monte Carlo simulation (parameters and inputs drawn from their uncertainty distributions, including measurement errors of input data) or from statistical validation against measurements (SD of modelled − measured).\n\nUNC is calculated at group level and applied before GHGassociated are subtracted.',
+    extras: [
+      { when: { init: 'map' }, text: 'Map-based initialisation: include the map prediction error as input uncertainty; it is spatially correlated and does not average out.' }
+    ],
+    next: 'mon_a1'
+  },
+
+  // ═════════════ PHASE 7 — REMEASUREMENT & VERIFICATION ═════════════
+  mon_a2: {
+    type: 'approach', phase: 7,
+    title: 'Step 9 — Remeasurement (Approach 2)',
+    body: 'All locations established at the start are resampled at the end of each certification period, with the same design, strata, support, equipment, protocol and laboratory methods, in the same season and at least six weeks after organic fertilisation.\n\nLocations are relocated with GNSS and resampled within a small tolerance (a few metres), avoiding previous holes. The monitoring plan describes procedures for exclusions and replacements (hence the margin in Step 1).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: positions may be added later, but the original ones are retained, and new positions only quantify changes from the campaign in which they were first sampled.' },
+      { when: { lust: 'grassland' }, text: 'Grassland: ploughing for renewal or reseeding should be recorded and assessed as a potential reversal in the monitoring report.' }
     ]
   },
 
-  unc_model_detail: {
-    type: 'outcome', phase: 5,
-    title: 'Model-based UNC (CRCF eq. 11)',
-    body: 'UNC = (SD∆x / ∆x) × tci\n\nwhere:\n• SD∆x = standard deviation of the mean modelled carbon stock change\n• ∆x = mean estimated stock change\n• tci = t-value for one-sided t-distribution:\n  — tci at 70% for SOC stock changes\n  — tci at 90% for biomass carbon stock changes\n\nModel prediction error: quantify using statistical validation against ground-truth measurements (SD of modelled – observed) OR Monte Carlo simulation (SD of the probability distribution).\n\nInput data uncertainty: draw from distributions defined by measured means and their measurement errors.\n\nMinimum UNC = 10% (apply if computed UNC < 0.10).',
-    next: 'unc_n2o'
+  mon_a1: {
+    ref: 'Chapter 10 (Remeasurement and verification).',
+    type: 'approach', phase: 7,
+    title: 'Step 9 — Verification (Approach 1)',
+    body: 'Verification data: within 18 months before or after the start, then at least every five years, resampling the same locations with the same approach — or qualifying monitoring network data. Verification is conducted at group level, using the same model within similar pedo-climatic conditions.\n\nThe model is verified when the median of the simulated changes falls within the 90% confidence interval of the measured changes. The rules do not specify how this interval is constructed; these Guidelines interpret it as the two-sided 90% CI of the mean measured change, to be documented in the monitoring plan. Set a maximum acceptable width of this interval to size the verification sample.\n\nThe verification results shall be taken into account to quantify model uncertainty for future periods — by updating the model prediction error that enters UNC, or by recalibrating or improving the model (changes between model versions documented and traceable). UNC is still calculated each period and is at least 8%.'
   },
-
-  unc_meas_detail: {
-    type: 'outcome', phase: 5,
-    title: 'Measurement-based UNC (CRCF eq. 12)',
-    body: 'UNC = (SE∆x / ∆x) × tci\n\nwhere:\n• SE∆x = standard error of the mean measured carbon stock change\n• ∆x = mean estimated stock change\n• tci at 70% for SOC stock changes; 90% for biomass\n\nSampling error (SE): standard error of the mean, from:\n① Repeated sampling of some fields, OR\n② Local SOC variability from existing sources\n\nMeasurement error: from ISO-accredited laboratory QC data (interlaboratory trials, reference materials, calibration records — ISO/IEC 17025:2017).\n\nWhen using BEFs for biomass: propagate uncertainty in line with 2006 IPCC Guidelines on combining uncertainties.\n\nMinimum UNC = 10%.',
-    next: 'unc_n2o'
-  },
-
-  // unc_n2o: {
-  //   type: 'question', phase: 5,
-  //   label: 'Phase 5 — N₂O emissions uncertainty',
-  //   question: 'Does the activity include quantification of N₂O emissions from managed soils (ASE)?',
-  //   options: [
-  //     { text: 'No — only SOC stock changes', next: 'quant_approach' },
-  //     { text: 'Yes — N₂O emissions are quantified', next: 'unc_n2o_detail' }
-  //   ]
-  // },
-
-  // unc_n2o_detail: {
-  //   type: 'outcome', phase: 5,
-  //   title: 'N₂O uncertainty (CRCF eq. 13)',
-  //   body: 'UNC_ASE = (SD∆N₂O / ∆N₂O) × tci (at 70%)\n\nwhere:\n• SD∆N₂O = standard deviation of the mean modelled N₂O soil emission reduction\n• ∆N₂O = mean estimated N₂O soil emission reduction\n\nIf emission factors (Tier 1 or Tier 2) are used to quantify N₂O emissions: UNC_ASE = 10% (flat rate applies).\n\nProceed to select the quantification approach for temporal monitoring.',
-  //   next: 'quant_approach'
-  // },
 
   // ════════════════════════════════════════════════════════════════
-  // PHASE 6 — QUANTIFICATION APPROACH (temporal monitoring)
+  // ORGANIC SOILS — REWETTING AND RESTORATION OF PEATLANDS
   // ════════════════════════════════════════════════════════════════
-
-  quant_approach: {
-    type: 'question', phase: 6,
-    label: 'Phase 6 — Quantification approach (temporal monitoring)',
-    question: 'Which approach will be used to quantify SOC stock changes over the activity period?',
-    note: 'Both approaches require the initial SOC assessment (t₀) completed above. The same approach must be used consistently for both baseline and activity scenario. The approach also determines re-sampling requirements.',
-    ref: 'See Chapter 1, Table 1 and Introduction (Quantification approaches under CRCF).',
+  org_eligibility: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Eligibility (organic soils)',
+    question: 'Confirm the eligibility requirements of the rewetting activity.',
+    note: '• No water table artificially lowered with new drainage systems after 1 January 2023.\n• No peat extraction in the activity area.\n• Mineral soils may be included only if the changes in emissions on those soils are accounted for.\n• The activity raises the water table; it may be combined with re-establishing peat-forming vegetation (which requires detailed vegetation mapping, not covered here) or paludiculture.',
+    ref: 'Chapter 11 (Managed peatlands).',
     options: [
-      { text: 'Approach 1 — Model-based estimation', next: 'outcome_approach1' },
-      { text: 'Approach 2 — Measure-remeasure', next: 'approach2_prior' }
+      { text: 'Requirements confirmed', next: 'org_approach' }
     ]
   },
 
-  outcome_approach1: {
-    type: 'approach', phase: 6,
-    title: 'Approach 1 — Model-based estimation',
-    body: 'Use a calibrated and validated process-based (e.g., RothC, DayCent, CANDY) or data-driven model to estimate SOC stock changes. The model must meet CRCF criteria for transparency, scientific credibility, suitability, and minimum accuracy (mean bias ≤ PMU; R² > 0).\n\nModel initialisation: use SOC stocks measured at t₀ following the sampling rules above.\n\nRe-sampling requirement (CRCF): at least every 5 years, resample the original locations at the same spatial support and with the same laboratory methods for model verification. Results shall be incorporated into the uncertainty quantification for future certification periods.\n\nAlternative: data from regional/national monitoring networks (e.g., Living Labs, flux tower networks) with comparable sampling density may substitute for field re-sampling.'
-  },
-
-  // Approach 2 space-time designs
-  approach2_prior: {
-    type: 'question', phase: 6,
-    label: 'Phase 6 — Approach 2: prior positions',
-    question: 'Are prior sampling positions (t₀) available with recorded GPS coordinates?',
+  org_approach: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Quantification approach (organic soils)',
+    question: 'How will the net soil emission reduction benefit be quantified?',
+    note: 'SOC in organic soils is quantified with models (Approach 1) or proxies (Approach 3), not by repeated measurement of SOC stocks. Water table depth (WTD) is the key field variable in both cases.',
+    ref: 'Chapter 11 (Managed peatlands).',
     options: [
-      { text: 'No — first monitoring event', next: 'outcome_independent_sync' },
-      { text: 'Yes — t₀ positions are georeferenced', next: 'approach2_all_prior' }
+      { text: 'Approach 3 — Proxies', next: 'org_proxy', set: { approach: 'a3' }, recommended: true },
+      { text: 'Approach 1 — Models', next: 'org_a1', set: { approach: 'a1' } }
     ]
   },
 
-  approach2_all_prior: {
-    type: 'question', phase: 6,
-    label: 'Phase 6 — Approach 2: revisit all positions?',
-    question: 'Do you want to revisit all previous sampling positions at this monitoring event?',
-    note: 'Revisiting all positions (static-synchronous) maximises statistical power for change detection but requires accurate georeferencing. Note: concerns about fraud risk may favour hybrid designs.',
+  org_a1: {
+    type: 'outcome', phase: 1,
+    title: 'Approach 1 — Models for organic soils',
+    body: 'Models shall meet the model criteria (transparency, scientific credibility for rewetting and restoration, suitability, accuracy). WTD is a key model input, so the peat depth survey, stratification and WTD monitoring designs that follow remain relevant.',
+    next: 'org_peatdepth'
+  },
+
+  org_proxy: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Proxy',
+    question: 'Which proxy will be used?',
+    note: 'Vegetation shall be preferred; land use may be the main proxy only in the absence of vegetation cover. Where a vegetation type is not sufficiently similar to those in the model, regressions between mean annual WTD and GHG fluxes from the same region may be used.',
+    ref: 'Chapter 11 (Managed peatlands).',
     options: [
-      { text: 'No — only a subset will be revisited', next: 'approach2_fixed' },
-      { text: 'Yes — all positions revisited', next: 'outcome_static_sync' }
+      { text: 'Water table depth (WTD)', next: 'org_model', set: { proxy: 'wtd' } },
+      { text: 'Vegetation types', next: 'org_veg', set: { proxy: 'veg' } },
+      { text: 'Land use (no vegetation cover)', next: 'org_model', set: { proxy: 'lu' } }
     ]
   },
 
-  approach2_fixed: {
-    type: 'question', phase: 6,
-    label: 'Phase 6 — Approach 2: fixed panel?',
-    question: 'Do you want to maintain a fixed core set of sampling positions across all monitoring events?',
+  org_veg: {
+    type: 'outcome', phase: 1,
+    title: 'Vegetation as proxy',
+    body: 'The activity area shall be mapped at least at 1:10,000 scale every five years, with vegetation types distinguished by indicator species of WTD or by the share of shunt species. Detailed vegetation mapping is not covered by this tool. WTD monitoring remains useful to support the plausibility of the absence of a methane peak and to check the vegetation–WTD relationship.',
+    next: 'org_model'
+  },
+
+  org_model: {
+    type: 'outcome', phase: 1,
+    title: 'Proxy model requirements',
+    body: '• The model shall be considered compliant by the Commission and based on a meta-analysis of published data including at least CO₂ and CH₄.\n• Year-round GHG measurements on at least 100 sites representing at least 10 combinations of WTD and vegetation, where feasible in the region of the activity area. Otherwise, a model from another region with similar peat types, vegetation and climate, extrapolated with year-round measurements on at least 10 local sites (≥ 5 combinations).\n• Emission factors: mean of measured annual emissions per class (vegetation types, WTD classes, land use types), or the regression line for continuous WTD.\n\nSuch models are derived from large regional or national datasets, not at project level: check that a compliant model exists for your region. Map the WTD characteristic the model uses — usually the annual mean WTD.',
+    next: 'org_peatdepth'
+  },
+
+  org_peatdepth: {
+    type: 'outcome', phase: 2,
+    title: 'Delineation and peat depth survey',
+    body: '• Delineate the organic soil area from soil or peat maps, refined with land use and LiDAR-derived microtopography, and verified in the field.\n• Peat depth measurements in a systematic or randomly stratified raster or along transects, with appropriate cover and spacing; guided by a high-resolution DEM where relevant height differences occur (e.g., former extraction sites). Cores up to a maximum depth of 50 cm, following standard protocols justified in the activity plan.\n• Peat depletion time = peat depth / depletion rate (1.0 cm yr⁻¹ for bogs, 1.5 cm yr⁻¹ for fens, unless justified). The activity period lasts 10 years minimum and at most 30 years or the peat depletion time, whichever is smaller.\n• Stratify the activity area on comparable peat depths and depletion times before the start of the activity period.\n\nPeat depth also bounds the effective WTD where the water table falls below the peat (Koch et al., 2023).',
+    next: 'org_strat'
+  },
+
+  org_strat: {
+    type: 'outcome', phase: 2,
+    title: 'Stratification for WTD monitoring',
+    body: 'The collection of proxy information shall be stratified to represent differences in relief, vegetation composition and structure, WTD and peat depth (grid, geostatistical, wall-to-wall or combined).\n\nSuggested layers: peat depth and depletion time; peatland type (bog/fen); water level management units; LiDAR-derived microtopography; distance to ditches, drains, bunds and peat dams; vegetation; land use and cropping history (e.g., LPIS).\n\nStratify even if the proxy model does not distinguish peat types or land uses: applying the model per stratum and aggregating by area accounts for the non-linear WTD–emission relationship.',
+    next: 'org_rs'
+  },
+
+  org_rs: {
+    type: 'question', phase: 3,
+    label: 'Phase 3 — Remote sensing covariates',
+    question: 'Can remote sensing covariates (e.g., Sentinel-1 SAR, Sentinel-2) be used for WTD in the activity area?',
+    note: 'Remote sensing reproduced temporal WTD dynamics better than spatial differences, with site-specific and season-dependent relationships (temporal ρ around 0.4–0.5). In narrow fields between ditches, few pure pixels remain at 10–20 m resolution.',
+    ref: 'Chapter 11 (Managed peatlands).',
     options: [
-      { text: 'No — positions change at each event', next: 'outcome_rotating' },
-      { text: 'Yes — retain a permanent core panel ★', next: 'outcome_supplemented', recommended: true }
+      { text: 'Yes — fields large enough, covariates informative', next: 'org_mapping' },
+      { text: 'No — narrow fields or uninformative signals', next: 'org_design_based' }
     ]
   },
 
-  outcome_independent_sync: {
+  org_mapping: {
+    type: 'question', phase: 3,
+    label: 'Phase 3 — WTD mapping approach',
+    question: 'Which mapping approach will be used?',
+    note: 'The two approaches are complementary: design-based estimates can serve as benchmarks to validate model-based maps.',
+    options: [
+      { text: 'Design-based mapping per mapping unit (distribution of WTD)', next: 'org_design_based', recommended: true },
+      { text: 'Model-based raster mapping with remote sensing and ancillary data', next: 'org_raster' }
+    ]
+  },
+
+  org_design_based: {
+    type: 'outcome', phase: 3, recommended: true,
+    title: 'Design-based mapping by probability sampling',
+    body: 'Following Knotters et al. (2022):\n• Strata: primary (e.g., peat depth, peatland type, water management units), compact geographic sub-strata, and distance zones from ditches (e.g., < 25 m and ≥ 25 m).\n• At least two boreholes selected at random per stratum (or fields first, then locations, where access is difficult).\n• Boreholes measured at well-timed moments together with permanent loggers; the WTD characteristic (e.g., annual mean) is predicted by regression; censored observations handled explicitly; uncertainty by bootstrap.\n• Output per mapping unit: distribution of WTD, e.g., areal shares of WTD classes — directly usable with class-based emission factors.\n\nA design that does not depend on satellite imagery: suitable for narrow fields. Limitations: assumes synchronous seasonal extremes (fast-reacting shallow groundwater); pre-rewetting series cannot represent the new regime.',
+    next: 'org_network'
+  },
+
+  org_raster: {
+    type: 'outcome', phase: 3,
+    title: 'Model-based raster mapping',
+    body: '• Calibration locations covering the range of covariates (microtopography, vegetation, peat depth, distance to water management structures): purposive or feature space coverage designs.\n• Combine SAR and optical data where possible; filter scenes affected by heavy rainfall, flooding or frozen soil.\n• Validation: leave-location-out cross-validation at minimum; an independent probability sample is preferable (design-based map quality indices).\n• Resolution is not accuracy: high-resolution maps may not be reliable within fields.',
+    next: 'org_network'
+  },
+
+  org_network: {
+    type: 'outcome', phase: 4,
+    title: 'Monitoring network and spatial support',
+    body: '• Combine a few permanent loggers (covering the main strata and seasonal dynamics) with a larger number of temporary locations (well-timed boreholes or calibration points).\n• WTD measured or modelled at least twice per month where feasible; short records can be extended with time-series models (e.g., Menyanthes).\n• Density from the precision required per mapping unit rather than a fixed number per hectare.\n• Support: point piezometers vs areal maps or pixels — average several dip wells within a short distance where WTD varies within the footprint; keep the support identical over time.\n• Record the coordinates of all locations for resampling.',
+    next: 'org_char'
+  },
+
+  org_char: {
+    type: 'outcome', phase: 5,
+    title: 'WTD characteristic and methane peak',
+    body: '• Derive the WTD characteristic required by the proxy model (usually the annual mean WTD); convert seasonal maps (e.g., summer) to that characteristic.\n• A single mean WTD per parcel does not capture within-parcel variation and is insufficient for maps or class-based emission factors.\n• During the first five years, the absence of a methane peak shall be plausible based on monitored vegetation and WTD; otherwise 10 t CO₂-eq ha⁻¹ yr⁻¹ is deducted.',
+    next: { by: 'approach', map: { a1: 'org_unc_a1' }, default: 'org_emis' }
+  },
+
+  org_emis: {
     type: 'outcome', phase: 6,
-    title: 'Independent synchronous design',
-    body: 'When no prior positions exist, an entirely new sampling design is created for each monitoring period using the same design rules as for t₀. Positions are independent between t₀ and t₁, which avoids concerns about fraud but requires larger sample sizes to achieve equivalent statistical power.\n\nThe design must be statistically consistent across periods to allow valid change detection.',
-    next: 'approach2_prob'
+    title: 'Emissions and uncertainty (Approach 3)',
+    body: 'Apply the proxy-specific emission factors per stratum or mapping unit (class shares × class factors, or the regression at each location) and aggregate by area, rather than applying the model to the mean WTD of the activity area.\n\nA default uncertainty deduction factor of 10% applies when proxies are used for CO₂ and CH₄ emissions from organic soils.',
+    next: 'org_final'
   },
 
-  outcome_static_sync: {
+  org_unc_a1: {
     type: 'outcome', phase: 6,
-    title: 'Static-synchronous design',
-    body: 'All t₀ positions are revisited at each monitoring event. Maximises statistical power for change detection by eliminating between-measurement spatial variability.\n\nRequires: accurate GPS coordinates for all positions; same spatial support, equipment, and laboratory methods.\n\nNote: soil sampling is destructive — in practice, samples are taken within a few centimetres of the original location. This design is sometimes avoided due to fraud risk concerns in certification contexts.',
-    next: 'approach2_prob'
+    title: 'Emissions and uncertainty (Approach 1)',
+    body: 'Run the model per stratum or mapping unit with the monitored WTD and aggregate by area. UNC is calculated from the SD of the mean modelled change (one-sided 70% t-value) and shall be at least 8%.',
+    next: 'org_final'
   },
 
-  outcome_rotating: {
-    type: 'outcome', phase: 6,
-    title: 'Rotating panel design',
-    body: 'No positions are permanently fixed. A proportion of positions is replaced at each monitoring event, with no position retained across all surveys.\n\nProvides greater flexibility in spatial coverage and avoids accumulation of positional error over time. However, statistical inference is more complex and may require model-based approaches for change estimation.',
-    next: 'approach2_prob'
-  },
-
-  outcome_supplemented: {
-    type: 'outcome', phase: 6,
-    title: 'Supplemented panel design ★',
-    body: 'A core set of permanent positions is retained at every monitoring event, supplemented by newly selected positions at each survey.\n\nRecommended: combines the statistical power of repeated measures (permanent panel) with the spatial representativeness of fresh samples (swarming locations). Improves accuracy of current mean estimates and reduces variance when the target variable is temporally autocorrelated.',
-    recommended: true,
-    next: 'approach2_prob'
-  },
-
-  approach2_prob: {
-    type: 'question', phase: 6,
-    label: 'Phase 6 — Inference validity check',
-    question: 'Were the sampling positions at t₀ selected using random (probability) sampling?',
-    note: 'This determines whether design-based inference (valid for unbiased change estimates) or model-based prediction is appropriate for the t₁ monitoring data.',
-    options: [
-      { text: 'No — non-probability / purposive sampling at t₀', next: 'outcome_mapping_t1' },
-      { text: 'Yes — probability sampling at t₀', next: 'outcome_mean_t1' }
-    ]
-  },
-
-  outcome_mapping_t1: {
-    type: 'approach', phase: 6,
-    title: 'Outcome — Mapping of SOC stock (t₁)',
-    body: 'Since t₀ positions were not selected using probability sampling, design-based inference is not valid for change detection. Proceed with model-based spatial prediction (machine learning or kriging) to produce a continuous SOC stock map at t₁.\n\nChange detection: compute pixel-wise or stratum-wise differences between t₀ and t₁ maps, and propagate prediction uncertainties accordingly.\n\nMap validation at t₁ requires independent probability-sampled observations.'
-  },
-
-  outcome_mean_t1: {
-    type: 'approach', phase: 6,
-    title: 'Outcome — Spatial mean estimate of SOC stock (t₁)',
-    body: 'Since t₀ positions were selected using probability sampling, design-based inference is valid at t₁.\n\nUse the Horvitz-Thompson (π) estimator to compute the spatial mean SOC stock (and standard error) for each field or stratum at t₁.\n\nChange detection: ∆SOC = SOC_t1 − SOC_t0. Apply the CRCF uncertainty formula (eq. 11 or 12) to quantify UNC on the change estimate.\n\nThis estimate feeds directly into CRCF equations (1) and (2) for the temporary net carbon removal benefit or net soil emission reduction benefit.'
+  org_final: {
+    type: 'approach', phase: 7,
+    title: 'Monitoring plan (organic soils)',
+    body: 'The monitoring plan shall include:\n• the stratification, sampling and mapping design, with justification of site selection, field procedures, equipment, and procedures for exclusions and replacements;\n• a demonstration that the design is appropriate and sufficient to assess GHG fluxes over the certification period;\n• the expected minimum relevant GHG flux change to be detected;\n• the expected variability in GHG fluxes.\n\nRecommended in addition: the WTD characteristic mapped and its consistency with the proxy model. After rewetting, establish new reference logger series. Where vegetation is the proxy, remap at 1:10,000 every five years.'
   }
-
 };
 
-// ─── PHASE LABELS ─────────────────────────────────────────────────────────────
-const phaseNodes = {
-  1: ['start','map_','mean_','outcome_grid','outcome_clhs','outcome_infill',
-      'outcome_mapping_method','outcome_ml_map','outcome_kriging_map',
-      'outcome_simple_random','outcome_systematic','outcome_stratified_random',
-      'outcome_two_stage','outcome_cluster_random'],
-  2: ['ss_'],
-  3: ['spatial_'],
-  4: ['field_','lab_','esm_'],
-  5: ['estim_','unc_'],
-  6: ['quant_','approach2_','outcome_approach','outcome_independent',
-      'outcome_static','outcome_rotating','outcome_supplemented',
-      'outcome_mean_t1','outcome_mapping_t1']
-};
-
-function getPhaseForNode(nodeId) {
-  for (const [phase, prefixes] of Object.entries(phaseNodes)) {
-    for (const p of prefixes) {
-      if (nodeId.startsWith(p)) return parseInt(phase);
-    }
-  }
-  return 1;
-}
-
-function updatePhaseTracker(currentNodeId) {
-  const currentPhase = getPhaseForNode(currentNodeId);
-  for (let i = 1; i <= 6; i++) {
-    const el = document.getElementById('phase' + i);
-    el.classList.remove('active', 'done');
-    if (i < currentPhase) el.classList.add('done');
-    else if (i === currentPhase) el.classList.add('active');
-  }
-}
-
-// ─── STATE ────────────────────────────────────────────────────────────────────
+// ─── CONTEXT (choices that shape later steps) ────────────────────────────────
+let ctx = {};
 let history = [];
-const totalSteps = 22;
+const totalSteps = 20;
 
-function go(nodeId, choiceText) {
-  if (choiceText !== undefined) {
-    const prevId = history.length > 0 ? history[history.length - 1].nodeId : 'start';
-    const prevNode = nodes[prevId];
-    history.push({ nodeId: prevId, label: prevNode.label || prevNode.title || prevId, choiceText });
+function matches(when) {
+  if (!when) return true;
+  return Object.entries(when).every(([k, v]) => Array.isArray(v) ? v.includes(ctx[k]) : ctx[k] === v);
+}
+function resolveNext(next) {
+  if (!next) return null;
+  if (typeof next === 'string') return next;
+  const v = ctx[next.by];
+  return (next.map && next.map[v]) || next.default;
+}
+function extrasFor(node) {
+  return (node.extras || []).filter(e => matches(e.when)).map(e => e.text);
+}
+
+// ─── PHASES ──────────────────────────────────────────────────────────────────
+function updatePhaseTracker(nodeId) {
+  const current = (nodes[nodeId] && nodes[nodeId].phase) || 1;
+  for (let i = 1; i <= 7; i++) {
+    const e = document.getElementById('phase' + i);
+    if (!e) continue;
+    e.classList.remove('active', 'done');
+    if (i < current) e.classList.add('done');
+    else if (i === current) e.classList.add('active');
   }
-  render(nodeId);
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function choose(nodeId, choiceText, opt) {
+  const node = nodes[nodeId];
+  history.push({ nodeId, label: node.label || node.title || nodeId, choiceText, ctxBefore: { ...ctx } });
+  if (opt && opt.set) Object.assign(ctx, opt.set);
+  const next = opt ? resolveNext(opt.next) : resolveNext(node.next);
+  render(next);
 }
 
 function goBack(index) {
-  if (index === 0) { history = []; render('start'); return; }
-  const targetNodeId = history[index - 1].nodeId;
-  const targetNode = nodes[targetNodeId];
-  const choice = history[index - 1];
+  // index = position in history (1-based) of the breadcrumb clicked: re-take that choice
+  const entry = history[index - 1];
+  if (!entry) { restart(); return; }
+  ctx = { ...entry.ctxBefore };
   history = history.slice(0, index - 1);
-  if (targetNode.type === 'multiselect') {
-    history.push({ nodeId: targetNodeId, label: targetNode.label || targetNodeId, choiceText: choice.choiceText });
-    render(targetNode.next);
-  } else {
-    const opt = targetNode.options ? targetNode.options.find(o => o.text === choice.choiceText) : null;
-    if (opt) {
-      history.push({ nodeId: targetNodeId, label: targetNode.label || targetNodeId, choiceText: choice.choiceText });
-      render(opt.next);
-    } else {
-      history = []; render('start');
-    }
+  const node = nodes[entry.nodeId];
+  if (node.type === 'question') {
+    const opt = node.options.find(o => o.text === entry.choiceText);
+    if (opt) { choose(entry.nodeId, entry.choiceText, opt); return; }
+    render(entry.nodeId); return;
   }
+  choose(entry.nodeId, entry.choiceText, null);
 }
 
-function restart() { history = []; render('start'); }
+function restart() { history = []; ctx = {}; render('start'); }
 
-// ─── DOM HELPERS ──────────────────────────────────────────────────────────────
+// ─── DOM HELPERS ─────────────────────────────────────────────────────────────
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
 }
-
 function makeRestartBtn() {
   const bar = el('div', 'restart-bar');
+  const back = el('button', 'btn-restart', '← Back');
+  back.addEventListener('click', () => {
+    if (!history.length) return;
+    const last = history.pop();
+    ctx = { ...last.ctxBefore };
+    render(last.nodeId);
+  });
   const btn = el('button', 'btn-restart', '↺ Restart from the beginning');
   btn.addEventListener('click', restart);
+  if (history.length) bar.appendChild(back);
   bar.appendChild(btn);
   return bar;
 }
+function textBlock(cls, text) {
+  const d = el('div', cls);
+  d.textContent = text;
+  return d;
+}
 
-// ─── RENDER ───────────────────────────────────────────────────────────────────
+// ─── RENDER ──────────────────────────────────────────────────────────────────
 function render(nodeId) {
   const node = nodes[nodeId];
   if (!node) { console.error('Node not found:', nodeId); return; }
-
   updatePhaseTracker(nodeId);
-
-  // Progress
   document.getElementById('progressFill').style.width = Math.min(95, (history.length / totalSteps) * 100) + '%';
 
-  // Breadcrumb
   const bc = document.getElementById('breadcrumb');
   bc.innerHTML = '';
   history.forEach((h, i) => {
@@ -933,96 +902,41 @@ function render(nodeId) {
   const container = document.getElementById('treeContent');
   container.innerHTML = '';
 
-  // ── QUESTION ──
   if (node.type === 'question') {
     const card = el('div', 'step-card');
-    if (node.label) {
-      const labelDiv = el('div', 'step-label');
-      labelDiv.textContent = node.label;
-      card.appendChild(labelDiv);
-    }
+    if (node.label) card.appendChild(el('div', 'step-label', node.label));
     card.appendChild(el('div', 'step-question', node.question));
-    if (node.note) card.appendChild(el('div', 'step-note', node.note));
-    if (node.ref) card.appendChild(el('div', 'step-ref', '📖 ' + node.ref));
-
-    const btnGroup = el('div', 'btn-group');
-    node.options.forEach(opt => {
-      const btn = el('button', 'btn btn-option' + (opt.recommended ? ' recommended' : ''), opt.text);
-      btn.addEventListener('click', () => go(opt.next, opt.text));
-      btnGroup.appendChild(btn);
+    if (node.note) card.appendChild(textBlock('step-note', node.note));
+    extrasFor(node).forEach(t => card.appendChild(textBlock('step-note step-extra', t)));
+    if (node.ref) card.appendChild(textBlock('step-ref', '📖 ' + node.ref));
+    const g = el('div', 'btn-group');
+    node.options.filter(o => matches(o.when)).forEach(opt => {
+      const b = el('button', 'btn btn-option' + (opt.recommended ? ' recommended' : ''), opt.text);
+      b.addEventListener('click', () => choose(nodeId, opt.text, opt));
+      g.appendChild(b);
     });
-    card.appendChild(btnGroup);
-    container.appendChild(card);
-    if (history.length > 0) container.appendChild(makeRestartBtn());
-
-  // ── MULTISELECT ──
-  } else if (node.type === 'multiselect') {
-    const card = el('div', 'step-card');
-    if (node.label) {
-      const labelDiv = el('div', 'step-label');
-      labelDiv.textContent = node.label;
-      card.appendChild(labelDiv);
-    }
-    card.appendChild(el('div', 'step-question', node.question));
-    if (node.note) card.appendChild(el('div', 'step-note', node.note));
-    if (node.ref) card.appendChild(el('div', 'step-ref', '📖 ' + node.ref));
-
-    const chipGroup = el('div', 'chip-group');
-    const selected = new Set();
-
-    node.options.forEach(opt => {
-      const chip = el('div', 'chip', opt.text);
-      chip.addEventListener('click', () => {
-        if (selected.has(opt.text)) { selected.delete(opt.text); chip.classList.remove('selected'); }
-        else { selected.add(opt.text); chip.classList.add('selected'); }
-        confirmBtn.disabled = selected.size === 0;
-      });
-      chipGroup.appendChild(chip);
-    });
-    card.appendChild(chipGroup);
-    card.appendChild(el('div', 'chip-hint', 'Click to select, click again to deselect. Select all that apply.'));
-
-    const confirmBtn = el('button', 'btn btn-confirm', 'Confirm selection →');
-    confirmBtn.disabled = true;
-    confirmBtn.addEventListener('click', () => {
-      const choiceText = Array.from(selected).join(', ');
-      go(node.next, choiceText);
-    });
-    card.appendChild(confirmBtn);
-    container.appendChild(card);
-    if (history.length > 0) container.appendChild(makeRestartBtn());
-
-  // ── OUTCOME (intermediate) ──
-  } else if (node.type === 'outcome') {
-    const card = el('div', 'outcome-card');
-    card.appendChild(el('span', 'outcome-tag', node.recommended ? 'Recommended' : 'Result'));
-    card.appendChild(el('div', 'outcome-title', node.title));
-    const body = el('div', 'outcome-body');
-    body.innerHTML = node.body.replace(/\n/g, '<br>');
-    card.appendChild(body);
-
-    if (node.next) {
-      const btnGroup = el('div', 'btn-group');
-      btnGroup.style.marginTop = '18px';
-      const btn = el('button', 'btn btn-yes', 'Continue →');
-      btn.addEventListener('click', () => go(node.next, '→ ' + node.title));
-      btnGroup.appendChild(btn);
-      card.appendChild(btnGroup);
-    }
+    card.appendChild(g);
     container.appendChild(card);
     container.appendChild(makeRestartBtn());
 
-  // ── APPROACH (final) ──
-  } else if (node.type === 'approach') {
-    const card = el('div', 'outcome-card final');
-    card.appendChild(el('span', 'outcome-tag', 'Final outcome'));
+  } else if (node.type === 'outcome' || node.type === 'approach') {
+    const final = node.type === 'approach';
+    const card = el('div', 'outcome-card' + (final ? ' final' : ''));
+    card.appendChild(el('span', 'outcome-tag', final ? 'Final outcome' : (node.recommended ? 'Recommended' : 'Result')));
     card.appendChild(el('div', 'outcome-title', node.title));
-    const body = el('div', 'outcome-body');
-    body.innerHTML = node.body.replace(/\n/g, '<br>');
-    card.appendChild(body);
+    card.appendChild(textBlock('outcome-body', node.body));
+    extrasFor(node).forEach(t => card.appendChild(textBlock('outcome-body outcome-extra', t)));
+    if (node.ref) card.appendChild(textBlock('outcome-ref', '📖 ' + node.ref));
+    if (node.next) {
+      const g = el('div', 'btn-group'); g.style.marginTop = '18px';
+      const b = el('button', 'btn btn-yes', 'Continue →');
+      b.addEventListener('click', () => choose(nodeId, '→ ' + node.title, null));
+      g.appendChild(b); card.appendChild(g);
+    }
     container.appendChild(card);
     container.appendChild(makeRestartBtn());
   }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 render('start');
