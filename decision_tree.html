@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Soil Sampling Decision Tree</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --panel: #ffffff;
+    --border: #d6d0c4;
+    --text: #2c2c2c;
+    --text-light: #6b6560;
+    --outcome: #4a7c59;
+    --outcome-light: #e8f2eb;
+    --recommended: #3a6b4a;
+    --btn-yes: #4a7c59;
+    --btn-hover-yes: #3a5e45;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+    --font: 'Georgia', 'Times New Roman', serif;
+    --font-ui: 'Segoe UI', system-ui, sans-serif;
+    --phase-color: #5a6e3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-ui); background: var(--bg); color: var(--text); min-height: 100vh; }
+  .tree-wrapper { max-width: 800px; margin: 0 auto; padding: 24px 20px 48px; }
+  .tree-header {
+    text-align: center; margin-bottom: 20px; padding: 20px 24px 18px;
+    background: #2c4a35; border-radius: var(--radius); color: white;
+  }
+  .tree-header h1 { font-family: var(--font); font-size: 1.1rem; font-weight: normal; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.5; }
+  .tree-header p { font-size: 0.8rem; opacity: 0.72; margin-top: 6px; }
+
+  /* PHASE TRACKER */
+  .phase-tracker {
+    display: flex; gap: 0; margin-bottom: 20px; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); background: white;
+  }
+  .phase-item {
+    flex: 1; padding: 7px 4px; text-align: center; font-size: 0.62rem;
+    font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--text-light); border-right: 1px solid var(--border);
+    line-height: 1.3; transition: all 0.25s;
+  }
+  .phase-item:last-child { border-right: none; }
+  .phase-item.active { background: #2c4a35; color: white; }
+  .phase-item.done { background: var(--outcome-light); color: var(--outcome); }
+  .phase-num { display: block; font-size: 0.7rem; font-weight: 700; margin-bottom: 2px; }
+
+  /* BREADCRUMB */
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 18px; min-height: 28px; }
+  .breadcrumb-item { font-size: 0.72rem; color: var(--text-light); background: white; border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; cursor: pointer; transition: all 0.15s; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .breadcrumb-item:hover { background: var(--outcome-light); border-color: var(--outcome); color: var(--outcome); }
+  .breadcrumb-sep { font-size: 0.75rem; color: var(--border); }
+
+  /* PROGRESS */
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 16px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--outcome); border-radius: 2px; transition: width 0.3s ease; }
+
+  /* STEP CARD */
+  .step-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 28px 22px; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .step-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .phase-badge { background: #2c4a35; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.6rem; letter-spacing: 0.08em; }
+  .step-question { font-family: var(--font); font-size: 1.05rem; line-height: 1.6; color: var(--text); margin-bottom: 16px; }
+  .step-note { font-size: 0.8rem; color: var(--text-light); background: #f5f3ef; border-left: 3px solid #d4a800; padding: 8px 12px; border-radius: 0 6px 6px 0; margin-bottom: 16px; line-height: 1.5; }
+  .step-ref { font-size: 0.75rem; color: var(--text-light); background: #f0f4f8; border-left: 3px solid #7ba7bc; padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 16px; line-height: 1.5; }
+
+  /* BUTTONS */
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { flex: 1; min-width: 130px; padding: 11px 16px; border: none; border-radius: 7px; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.15s; text-align: center; line-height: 1.4; }
+  .btn-yes { background: var(--btn-yes); color: white; }
+  .btn-yes:hover { background: var(--btn-hover-yes); transform: translateY(-1px); }
+  .btn-confirm { background: #2c4a35; color: white; margin-top: 14px; flex: none; padding: 11px 28px; }
+  .btn-confirm:hover { background: #1e3326; transform: translateY(-1px); }
+  .btn-confirm:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+  .btn-option { background: white; color: var(--text); border: 1.5px solid var(--border); flex: 0 1 auto; }
+  .btn-option:hover { border-color: var(--outcome); background: var(--outcome-light); color: var(--outcome); transform: translateY(-1px); }
+  .btn-option.recommended { border-color: var(--recommended); background: var(--outcome-light); color: var(--recommended); }
+  .btn-option.recommended::after { content: ' ★'; font-size: 0.75em; opacity: 0.8; }
+
+  /* MULTISELECT CHIPS */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+  .chip { padding: 8px 14px; border-radius: 24px; border: 1.5px solid var(--border); background: white; color: var(--text); font-size: 0.85rem; cursor: pointer; transition: all 0.15s; user-select: none; }
+  .chip:hover { border-color: var(--outcome); background: var(--outcome-light); }
+  .chip.selected { background: var(--outcome); border-color: var(--outcome); color: white; font-weight: 500; }
+  .chip-hint { font-size: 0.75rem; color: var(--text-light); margin-top: 10px; }
+
+  /* OUTCOME */
+  .outcome-card { background: var(--outcome-light); border: 1.5px solid var(--outcome); border-radius: var(--radius); padding: 22px 26px; animation: fadeIn 0.22s ease; }
+  .outcome-card.approach { background: #2c4a35; border-color: #2c4a35; color: white; }
+  .outcome-card.final { background: #1e3326; border-color: #1e3326; color: white; }
+  .outcome-title { font-family: var(--font); font-size: 1.05rem; font-weight: normal; margin-bottom: 10px; color: var(--outcome); }
+  .outcome-card.approach .outcome-title, .outcome-card.final .outcome-title { color: #a8d5b5; }
+  .outcome-body { font-size: 0.875rem; line-height: 1.68; color: var(--text); }
+  .outcome-card.approach .outcome-body, .outcome-card.final .outcome-body { color: #d4ead9; }
+  .outcome-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: var(--outcome); color: white; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .outcome-card.approach .outcome-tag { background: rgba(255,255,255,0.18); }
+  .outcome-card.final .outcome-tag { background: rgba(255,255,255,0.25); }
+
+  /* SUMMARY BOX (final outcome) */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .summary-item { background: rgba(255,255,255,0.1); border-radius: 6px; padding: 10px 12px; }
+  .summary-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .summary-value { font-size: 0.82rem; color: white; line-height: 1.4; }
+
+  /* RESTART */
+  .restart-bar { margin-top: 14px; text-align: center; }
+  .btn-restart { background: transparent; border: 1.5px solid var(--border); color: var(--text-light); padding: 8px 22px; border-radius: 6px; font-family: var(--font-ui); font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
+  .btn-restart:hover { border-color: var(--text-light); color: var(--text); }
+
+  /* LEGEND */
+  .legend { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-light); justify-content: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend-dot.rec { background: var(--recommended); }
+  .legend-dot.out { background: var(--outcome); }
+  .legend-star { font-size: 11px; color: var(--recommended); }
+
+  .step-note, .step-ref, .outcome-body { white-space: pre-line; }
+  .step-extra { border-left-color: #4a7c59; background: #eef5f0; }
+  .outcome-extra { margin-top: 10px; padding: 8px 12px; background: rgba(255,255,255,0.55); border-radius: 6px; border-left: 3px solid var(--outcome); }
+  .outcome-card.final .outcome-extra { background: rgba(255,255,255,0.10); border-left-color: #a8d5b5; }
+  .outcome-ref { font-size: 0.75rem; margin-top: 10px; opacity: 0.8; }
+  .restart-bar { display: flex; gap: 10px; justify-content: center; }
+  .phase-item { font-size: 0.58rem; }
+</style>
+</head>
+<body>
+<div class="tree-wrapper">
+  <div class="tree-header">
+    <h1>Smart Soil Sampling for Carbon Farming<br>at Project Level</h1>
+    <p>Follow the questions to design your soil sampling strategy</p>
+  </div>
+
+  <div class="phase-tracker" id="phaseTracker">
+    <div class="phase-item" id="phase1"><span class="phase-num">①</span>Scope &amp; approach</div>
+    <div class="phase-item" id="phase2"><span class="phase-num">②</span>Stratification</div>
+    <div class="phase-item" id="phase3"><span class="phase-num">③</span>Sample size &amp; design</div>
+    <div class="phase-item" id="phase4"><span class="phase-num">④</span>Locations &amp; support</div>
+    <div class="phase-item" id="phase5"><span class="phase-num">⑤</span>Field &amp; lab</div>
+    <div class="phase-item" id="phase6"><span class="phase-num">⑥</span>Estimation &amp; uncertainty</div>
+    <div class="phase-item" id="phase7"><span class="phase-num">⑦</span>Monitoring &amp; verification</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div id="treeContent"></div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-star">★</span> Recommended approach</div>
+    <div class="legend-item"><div class="legend-dot out"></div> Intermediate outcome</div>
+    <div class="legend-item"><div class="legend-dot rec"></div> Final outcome</div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════════════════
+// SSS DECISION TREE — node definitions (v2)
+// Node fields: type, phase, label, question, note, ref, options[{text,next,set,when,recommended}],
+// title, body, next, extras[{when:{key:value|[values]}, text}]
+// next may be a node id or {by:'ctxKey', map:{value:nodeId}, default:nodeId}
+// ════════════════════════════════════════════════════════════════════════
+const nodes = {
+
+  // ═════════════ PHASE 1 — SCOPE & QUANTIFICATION APPROACH ═════════════
+  start: {
+    type: 'question', phase: 1,
+    label: 'Start — Soil type of the activity area',
+    question: 'Is the activity area on mineral soils or on organic soils (peatlands and other organic soils)?',
+    note: 'Organic soils are defined according to the 2006 IPCC Guidelines or national definitions accepted under GHG inventory reporting; all other soils are mineral soils. National definitions differ (e.g., minimum thickness of the organic layer), so check the definition applied before delineating the activity area.',
+    ref: 'Chapter 2 (Introduction); Chapter 11 (Managed peatlands).',
+    options: [
+      { text: 'Mineral soils — arable land, grassland, agroforestry (SOC stock change)', next: 'min_lust', set: { soil: 'mineral' } },
+      { text: 'Organic soils — rewetting and restoration of peatlands (water table depth mapping)', next: 'org_eligibility', set: { soil: 'organic' } }
+    ]
+  },
+
+  // ── MINERAL SOILS ──
+  min_lust: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Land use and soil type (LUST)',
+    question: 'Which land use applies to the activity area?',
+    note: 'Steps 1–3 (sample size, stratification, allocation and parcel selection) are common to all mineral-soil LUSTs. The LUST mainly changes the covariates available for stratification, the within-parcel design and spatial support (Step 4), field protocols and the baseline.',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    options: [
+      { text: 'Arable land', next: 'min_approach', set: { lust: 'arable' } },
+      { text: 'Grassland', next: 'min_grass_practice', set: { lust: 'grassland' } },
+      { text: 'Agroforestry (alley cropping or orchards)', next: 'min_af_config', set: { lust: 'agroforestry' } }
+    ]
+  },
+
+  min_grass_practice: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Grassland practice',
+    question: 'Which grassland practice is implemented?',
+    note: 'Both practices shall not take place on land where permanent grassland was converted to cropland after 1 January 2023. Where the activity includes conversion of cropland to grassland, operators may not convert permanent grassland to cropland in the area under their operational control (minimum sustainability requirement).',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    options: [
+      { text: 'Conversion of cropland to grassland', next: 'min_approach', set: { grass: 'conversion' } },
+      { text: 'Improved management of permanent grassland (e.g., rotational grazing, mixed swards)', next: 'min_approach', set: { grass: 'permanent' } }
+    ]
+  },
+
+  min_af_config: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Agroforestry configuration',
+    question: 'What is the spatial configuration of the trees within the parcels?',
+    note: 'Agroforestry practices are listed for their carbon removals in living biomass, which are outside the scope of this tool. SOC stock changes in the activity area follow the rules for mineral soils. The geometry of the tree component, not the crop type, determines the direction of the SOC gradients. Woody elements between parcels (e.g., hedgerows) are not addressed.',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    options: [
+      { text: 'Alley cropping — tree strips alternating with crop or grass strips', next: 'min_approach', set: { af: 'alley' } },
+      { text: 'Orchard with continuous rows and touching crowns (treated as alley cropping)', next: 'min_approach', set: { af: 'alley' } },
+      { text: 'Orchard with individual, widely spaced trees (radial gradients)', next: 'min_approach', set: { af: 'orchard' } }
+    ]
+  },
+
+  min_approach: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Quantification approach',
+    question: 'Which approach will be used to quantify SOC stock changes?',
+    note: 'Choose the approach first: it determines the purpose of sampling, the timing of the campaigns, the baseline, verification and the uncertainty deduction factor (UNC). SOC in mineral soils can be quantified with models (Approach 1) or measurements (Approach 2).',
+    ref: 'Chapter 2 (Introduction — quantification approaches).',
+    options: [
+      { text: 'Approach 2 — Measurements (measure–remeasure)', next: 'strat_cov', set: { approach: 'a2', purpose: 'quantification' } },
+      { text: 'Approach 1 — Models (initialisation and verification by sampling)', next: 'a1_init', set: { approach: 'a1' } }
+    ]
+  },
+
+  a1_init: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Approach 1: model initialisation',
+    question: 'How will the model be initialised?',
+    note: 'Initialisation samples shall, as a general rule, be taken within 18 months before or after the start of the activity period and cover the main strata of the activity area, following the same sampling rules as Approach 2; SOC stock information from samples taken in the five years before the start may also be used. Alternatively, a validated regional or national SOC stock map may be used.',
+    ref: 'Chapter 2 (Introduction) and Chapter 10 (Remeasurement and verification).',
+    options: [
+      { text: 'Soil samples (initialisation sampling)', next: 'strat_cov', set: { init: 'samples', purpose: 'initialisation' } },
+      { text: 'Validated SOC stock map (no initialisation sampling)', next: 'a1_map', set: { init: 'map' } }
+    ]
+  },
+
+  a1_map: {
+    type: 'outcome', phase: 1,
+    title: 'Approach 1 — Initialisation with a validated SOC stock map',
+    body: 'The map replaces the initialisation sampling, but not the verification. Measured soil data for model verification remain mandatory:\n• verification samples within 18 months before or after the start of the activity period, then at least every five years, resampling the same locations; or\n• data from qualifying regional or national monitoring networks.\n\nThe prediction error of the map should be included as input uncertainty when quantifying UNC. Since map errors are spatially correlated, they do not average out over the activity area as independent sampling errors do: map-based initialisation may lower sampling costs but increase UNC.',
+    next: 'a1_verif_source'
+  },
+
+  a1_verif_source: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Approach 1: source of verification data',
+    question: 'Which data will be used for model verification?',
+    note: 'Monitoring network data qualify only if the networks include data on crop and soil management, are based on samples taken with at least the same sampling density and temporal resolution, cover similar land management practices, and are located within the region of the activity area.',
+    ref: 'Chapter 10 (Remeasurement and verification).',
+    options: [
+      { text: 'Own verification sampling (design the verification sample)', next: 'strat_cov', set: { purpose: 'verification' } },
+      { text: 'Regional or national monitoring network data', next: 'a1_network', set: { purpose: 'network' } }
+    ]
+  },
+
+  a1_network: {
+    type: 'outcome', phase: 1,
+    title: 'Verification with monitoring network data',
+    body: 'No own sampling design is needed. Document in the monitoring plan how the network meets these conditions (management data, sampling density, temporal resolution, similar practices, location within the region). Verification is conducted at the level of the group of operators using the same model within similar pedo-climatic conditions.',
+    next: 'unc_a1'
+  },
+
+  // ═════════════ PHASE 2 — STRATIFICATION (MINERAL SOILS) ═════════════
+  strat_cov: {
+    type: 'question', phase: 2,
+    label: 'Step 2 — Covariates for stratification',
+    question: 'Are at least about 20 valid bare-soil Sentinel-2 observations available for the parcels (e.g., multi-year bare-soil composites)?',
+    note: 'Bare-soil reflectance was the most informative covariate in the arable test cases. Where bare-soil observations were scarce (Belgian case), the advantage of covariate-guided designs over simple random sampling largely disappeared.',
+    ref: 'Chapter 4 (Data requirements and stratification).',
+    extras: [
+      { when: { grass: 'permanent' }, text: 'Permanent grassland rarely has bare-soil periods: answer "No" and use covariates that remain informative under permanent cover.' },
+      { when: { grass: 'conversion' }, text: 'For conversion of cropland to grassland, the parcels are still arable at the start, so bare-soil composites can be used for the initial stratification.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: stratification of the activity area uses the same general layers as arable land; the trees matter only for the within-parcel design (Step 4).' }
+    ],
+    options: [
+      { text: 'Yes — bare-soil composites available', next: 'strat_rs', set: { bare: 'yes' }, when: { grass: [undefined, 'conversion'] } },
+      { text: 'No — limited or no bare-soil observations', next: 'strat_alt', set: { bare: 'no' } }
+    ]
+  },
+
+  strat_rs: {
+    type: 'outcome', phase: 2,
+    title: 'Suggested covariates — bare-soil reflectance',
+    body: 'Suggested layers: Sentinel-2 bare-soil bands and indices from multi-year composites, combined with soil maps, DEM derivatives and management history. In the arable test cases, these covariates were informative for SOC, SOC stock, total N, clay and CEC, but much less for pH and CaCO₃.\n\nThe final choice of covariates depends on the project context and expert knowledge; test their explanatory power for SOC stock where data allow.',
+    next: 'strat_method'
+  },
+
+  strat_alt: {
+    type: 'outcome', phase: 2,
+    title: 'Suggested covariates — without bare-soil reflectance',
+    body: 'Suggested layers (Chapter 3):\n• existing soil maps and legacy soil data;\n• DEM derivatives (slope, wetness indices such as TWI);\n• long-term vegetation index time series as proxies for productivity;\n• proximal sensing or yield maps, where available;\n• management history (e.g., from LPIS records).\n\nThese covariates can support stratification, but they may not be informative enough for covariate-guided selection of locations within strata (Step 4).\n\nThe final choice of covariates depends on the project context and expert knowledge.',
+    extras: [
+      { when: { lust: 'grassland' }, text: 'Grassland: management history is especially relevant — time since the last ploughing or reseeding, grazing or mowing regime, stocking density and fertilisation history (partly available from LPIS, which also documents permanent grassland status).' }
+    ],
+    next: 'strat_method'
+  },
+
+  strat_method: {
+    type: 'question', phase: 2,
+    label: 'Step 2 — Delineation of strata',
+    question: 'How will the strata be delineated?',
+    note: 'Strata group parcels with comparable biophysical and management conditions (climate, soil type, management history). Their number is limited by the sample size, since each stratum needs at least two parcels (Step 3). Clustering validity indices (e.g., the Silhouette coefficient) can help to choose the number of strata.',
+    ref: 'Chapter 4 (Data requirements and stratification).',
+    options: [
+      { text: 'Overlay of categorical layers (e.g., soil type × management history)', next: 'strat_check' },
+      { text: 'Clustering of continuous covariates (e.g., k-means)', next: 'strat_check', recommended: true },
+      { text: 'No informative covariates — a single stratum', next: 'strat_check' }
+    ]
+  },
+
+  strat_check: {
+    type: 'outcome', phase: 2,
+    title: 'Stratification requirements',
+    body: '• Changes in soil carbon stock are quantified separately for each stratum and then summed over the activity area: every stratum must be sampled (at least two parcels per stratum to estimate the variance).\n• The sampling design and strata shall remain the same between measurement and remeasurement.\n• Define strata as fixed classification rules (e.g., cluster centroids or layer combinations), so that parcels of operators joining later can be assigned to existing strata; each entry cohort then needs its own initial campaign.',
+    next: 'ss_variance'
+  },
+
+  // ═════════════ PHASE 3 — SAMPLE SIZE & ALLOCATION ═════════════
+  ss_variance: {
+    type: 'question', phase: 3,
+    label: 'Steps 1 and 3 — Sample size: prior information on variance',
+    question: 'Is prior information on the variance of SOC stocks (or of SOC stock changes) available for the activity area or comparable areas?',
+    note: 'The variance can be that of SOC stocks based on existing local datasets, or that of SOC stock changes if such data are available. Data on changes are rarely available before the first campaign, so the variance of stocks is usually used.',
+    ref: 'Chapter 5 (Sample size, allocation and parcel selection).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: within-parcel gradients increase the variance compared with treeless arable land; use values from comparable agroforestry systems or a pilot sample.' }
+    ],
+    options: [
+      { text: 'Yes — local data, earlier campaigns or literature', next: 'ss_eq' },
+      { text: 'No — prior variance unknown', next: 'ss_pilot' }
+    ]
+  },
+
+  ss_pilot: {
+    type: 'outcome', phase: 3,
+    title: 'Pilot sample or comparable data',
+    body: 'Estimate the variance from a pilot sample (e.g., a small random sample in each provisional stratum) or from published values for comparable pedo-climatic conditions and land use. For groups of operators joining gradually, data from earlier campaigns become the prior information for later cohorts.',
+    next: 'ss_eq'
+  },
+
+  ss_eq: {
+    type: 'outcome', phase: 3,
+    title: 'Sample size (calculated ex ante)',
+    body: 'n ≥ σ² · z²α / E²\n\n• σ² — variance of SOC stocks (or of SOC stock changes, if available). When the same locations are resampled, the variance of stocks is a conservative proxy for the variance of the change.\n• zα — 0.52 for a one-sided 70% confidence level (minimum required).\n• E — tolerable error ("expected effect size multiplied by the confidence level or the MDD"), set in relation to the expected SOC stock change rather than to the stock itself. Avoid a lenient E: in the Italian test case, E = 2.0 t C ha⁻¹ gave only about 3 samples per farm, whereas the expected change over five years was about 1.5 t C ha⁻¹; E should be set below the expected change over the certification period.\n\nAdd a margin (e.g., 10–20%) for locations lost over time. Once strata are defined, recalculate n with the within-stratum variances.',
+    extras: [
+      { when: { lust: 'arable' }, text: 'Arable test case: compare n with the empirical minimum of about 15–20 samples per farm (arable test cases) and use the larger value.' },
+      { when: { grass: 'permanent' }, text: 'Permanent grassland: expected changes are small relative to existing stocks and their variability — check the MDD against the length of the certification period before committing to Approach 2.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: no significant SOC gradient was found 2–5 years after establishment (Pardon et al., 2017); changes in young systems may be too small to detect within the first certification period(s).' },
+      { when: { purpose: 'verification' }, text: 'Verification sample: choose n to achieve a target uncertainty (e.g., a maximum acceptable width of the 90% confidence interval of the mean measured change). For process-based models, n may alternatively be set at 20% of the sample size calculated with this formula — but a small sample widens the interval and makes the verification criterion easier to meet without stronger evidence.' }
+    ],
+    next: 'ss_alloc'
+  },
+
+  ss_alloc: {
+    type: 'question', phase: 3,
+    label: 'Step 3 — Allocation of parcels among strata',
+    question: 'Which method will be used to allocate the parcels among strata?',
+    note: 'No allocation method is prescribed. Neyman allocation is recommended when variance data are available; proportional allocation is a practical default otherwise.',
+    ref: 'Chapter 5 (Sample size, allocation and parcel selection).',
+    options: [
+      { text: 'Neyman — proportional to stratum size × within-stratum SD', next: 'ss_parcels', recommended: true },
+      { text: 'Proportional — proportional to stratum area', next: 'ss_parcels' },
+      { text: 'Cost-constrained optimal — minimum variance for a fixed budget', next: 'ss_parcels' },
+      { text: 'Equal — same number of parcels per stratum', next: 'ss_parcels' }
+    ]
+  },
+
+  ss_parcels: {
+    type: 'outcome', phase: 3,
+    title: 'Random selection of parcels (two-stage design)',
+    body: 'Parcels are selected at random within each stratum (with equal probability or with probability proportional to area), so that every parcel has a known, non-zero inclusion probability. Parcels are the primary sampling units and the locations within them the secondary units (stratified two-stage sampling).\n\nWith one location (or one composite) per parcel, the number of parcels equals n. With several locations per parcel, base the number of parcels on the variance between parcels, since locations within a parcel are not independent.',
+    next: { by: 'lust', map: { agroforestry: 'af_design' }, default: 'loc_within' }
+  },
+
+  // ═════════════ PHASE 4 — LOCATIONS & SPATIAL SUPPORT ═════════════
+  loc_within: {
+    type: 'question', phase: 4,
+    label: 'Step 4 — Locations within the selected parcels',
+    question: 'How will sampling locations be selected within each selected parcel?',
+    note: 'Probability sampling keeps known inclusion probabilities and allows design-based estimation of the mean and its variance. Record the coordinates of every location for resampling.',
+    ref: 'Chapter 6 (Sampling designs within parcels).',
+    options: [
+      { text: 'Compact geographical strata with random locations (≥ 2 per stratum)', next: 'loc_out_prob', recommended: true },
+      { text: 'Simple random sampling', next: 'loc_out_prob' },
+      { text: 'Spatially balanced design (LPM, GRTS)', next: 'loc_out_balanced' },
+      { text: 'Systematic grid with a random start', next: 'loc_out_grid' },
+      { text: 'Purposive design for model initialisation or mapping (cLHS, feature space coverage)', next: 'loc_out_purposive' }
+    ]
+  },
+
+  loc_out_prob: {
+    type: 'outcome', phase: 4, recommended: true,
+    title: 'Probability sampling within parcels',
+    body: 'Simple random sampling and stratified random sampling with compact geographical strata provide unbiased estimates of the mean and of its variance (compact strata need at least two locations each). Compact strata improve spatial spread, which is useful when covariates are weakly informative.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_balanced: {
+    type: 'outcome', phase: 4,
+    title: 'Spatially balanced designs',
+    body: 'LPM and GRTS have known inclusion probabilities and give unbiased estimates of the mean, and they spread locations well in geographic or covariate space. Their sampling variance can only be approximated.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_grid: {
+    type: 'outcome', phase: 4,
+    title: 'Systematic sampling with a random start',
+    body: 'Gives unbiased estimates of the mean and good spatial coverage, but has no unbiased variance estimator: the variance must be approximated (e.g., by treating the sample as simple random, which is usually conservative).',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  loc_out_purposive: {
+    type: 'outcome', phase: 4,
+    title: 'Purposive designs (cLHS, feature space coverage)',
+    body: 'Optimise coverage of geographic or covariate space. In the arable test cases, covariate-guided coverage designs (e.g., cLHS on bare-soil reflectance) represented the SOC distribution well with 15–20 samples per farm for model initialisation (Approach 1) when enough bare-soil observations were available. However, they have no known inclusion probabilities: the mean and its variance cannot be estimated design-based, and inference relies on a model.\n\nUse them for model initialisation or mapping, and justify the choice in the monitoring plan. For Approach 2 and for model verification, use probability designs. Avoid the Kennard–Stone algorithm, which inflated the variance in the test cases.',
+    next: { by: 'lust', map: { grassland: 'sup_grass' }, default: 'sup_arable' }
+  },
+
+  sup_arable: {
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    type: 'outcome', phase: 4,
+    title: 'Spatial support — arable land',
+    body: 'Recommended support: a composite of several subsamples taken within a small plot of fixed size around each sampling location, typically matching the pixel of the satellite covariates (e.g., 10 m × 10 m for Sentinel-2; eight subsamples per plot in the Belgian test case). FAO (2019) recommends at least five cores per composite.\n\nAvoid a single composite per parcel taken along a diagonal or W pattern: it approximates the mean but compresses the variance of the observations (change-of-support effect), which is unsuitable for model initialisation.\n\nThe same support shall be kept in all campaigns.',
+    extras: [
+      { when: { lust: 'grassland' }, text: 'Mown-only grassland: animal-related variability is largely absent, so the arable recommendations apply.' }
+    ],
+    next: 'field_timing'
+  },
+
+  sup_grass: {
+    type: 'question', phase: 4,
+    label: 'Step 4 — Grassland management',
+    question: 'Are the selected grassland parcels grazed?',
+    note: 'Grazing creates two scales of heterogeneity: unpredictable small-scale patches (dung and urine) and predictable zones of animal concentration (gates, troughs, feeders, shade, tracks).',
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    options: [
+      { text: 'Yes — grazed (or grazed and mown)', next: 'sup_grazed' },
+      { text: 'No — mown only', next: 'sup_arable' }
+    ]
+  },
+
+  sup_grazed: {
+    type: 'outcome', phase: 4,
+    title: 'Spatial support — grazed grassland',
+    body: 'Small-scale patches: use composite samples with a sufficient number of subsamples within a defined radius around each location (more than the FAO minimum of five may be needed). The compositing scheme (number of subsamples, pattern, area) is fixed at the start and kept identical.\n\nZones of animal concentration — choose one option and keep it in all campaigns:\n① delineate them as separate zones within the parcel, sampled and weighted by area share, with boundaries fixed even if troughs or feeders are moved;\n② document their limited extent and include them in the random selection without special treatment;\n③ exclude permanent non-grassland infrastructure (tracks, yards, hardstanding) from the activity area itself.\n\nExcluding these zones from sampling only, without excluding them from the activity area, biases the estimate. Parcels or parts managed differently (grazing vs mowing) are treated in the same way.',
+    next: 'field_timing'
+  },
+
+  af_design: {
+    ref: 'Chapter 7 (Spatial support and land-use-specific designs).',
+    type: 'outcome', phase: 4,
+    title: 'Step 4 — Within-parcel design in agroforestry',
+    body: 'The parcel remains the primary sampling unit; transects are secondary units located within each selected parcel. Sampling is structured by distance to the trees, using distance zones with known areas.',
+    next: { by: 'af', map: { orchard: 'af_orchard' }, default: 'af_alley' }
+  },
+
+  af_alley: {
+    type: 'outcome', phase: 4,
+    title: 'Alley cropping — transect design',
+    body: '• Transect origins: divide the tree row into compact segments and select one origin at random in each (or use a spatially balanced design), avoiding headlands, field edges and driving lanes.\n• Orientation: transects crossing the tree strip into both adjacent strips; with one-sided transects, equal shares of both orientations.\n• Zones: tree strip plus at least three zones per side (near the tree strip, intermediate, alley centre), from high to zero tree influence.\n• Positions: randomised within each zone (design-based inference), selected once in the initial campaign and then kept fixed. Fixed distances require model-based inference.\n• Sampling effort may be concentrated near the trees; weight each zone by its measured area share at the estimation stage.\n\nOmitting the tree strip underestimates SOC; omitting area weighting overestimates the tree influence (Minarsch et al., 2024).',
+    next: 'af_composite'
+  },
+
+  af_orchard: {
+    type: 'outcome', phase: 4,
+    title: 'Orchards with individual trees — radial design',
+    body: '• Trees: selected at random (or spatially balanced) within the parcel.\n• Transects: radiating from the trunk, with the orientation of the set of transects rotated at random for each tree, so that all locations in a ring can be selected.\n• Zones: defined relative to the crown (near the trunk, under the crown edge, between trees), including management zones such as tree row and grassed inter-row; boundaries defined once for the whole parcel (e.g., from a crown map) where zones of neighbouring trees overlap.\n• Positions: in ring-shaped zones, draw the radius with a density proportional to the distance from the trunk; in the area between trees, select positions uniformly at random.\n• Weight each zone by its measured area share.\n\nThe number of replicate trees needed to meet the accuracy requirements has not been quantified in the literature.',
+    next: 'af_composite'
+  },
+
+  af_composite: {
+    type: 'outcome', phase: 4,
+    title: 'Compositing and support in agroforestry',
+    body: '• Composite only subsamples from the same distance zone (e.g., same position on sub-transects around a tree; option C1 in Minarsch et al., 2024). Never composite across zones: bulk density differs between tree and crop strips and zone information is needed for weighting.\n• Within a parcel, subsamples from the same zone on different transects can be pooled into one composite per zone and depth. The variance is then estimated from the variation between parcels (at least two parcels per stratum).\n• Use equal-volume subsamples and equal numbers on each side of the tree strip.\n• Determine bulk density per zone. Keep the compositing scheme and support identical in all campaigns.\n• Transects and positions are defined predictively at the start, to cover the expected future extent of the tree influence.',
+    next: 'field_timing'
+  },
+
+  // ═════════════ PHASE 5 — FIELD & LABORATORY ═════════════
+  field_timing: {
+    type: 'outcome', phase: 5,
+    title: 'Step 5 — Timing and field protocol',
+    body: '• Depth: samples representative of 0–30 cm, or of the layer down to the bedrock in shallower soils; record actual sampled depths.\n• Comparability: same season, at least six weeks after the last organic fertilisation event, same type of equipment and, where possible, the same soil and tillage conditions at measurement and remeasurement.\n• Coordinates of every location recorded for resampling. Alternatively, the soil sampling methodology of the EU LUCAS soil survey (Annex V to Implementing Regulation (EU) 2022/996) may be applied.',
+    extras: [
+      { when: { approach: 'a2' }, text: 'Approach 2: samples within one year before or after the start of the activity period.' },
+      { when: { purpose: 'initialisation' }, text: 'Approach 1 initialisation: within 18 months before or after the start, covering the main strata (or data from the five years before the start).' },
+      { when: { purpose: 'verification' }, text: 'Approach 1 verification: within 18 months before or after the start, then at least every five years at the same locations.' },
+      { when: { lust: 'grassland' }, text: 'Grassland: interpret "same soil and tillage conditions" as the same season and a comparable phase of the grazing or mowing cycle; avoid waterlogging or extreme dryness. Remove living vegetation and litter consistently before sampling, and roots during sample preparation (fine roots passing 2 mm inflate SOC).' },
+      { when: { grass: 'conversion' }, text: 'Conversion from cropland: the tillage conditions of the initial campaign cannot be reproduced at remeasurement — document this.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: locations falling on tyre tracks may be shifted slightly beside the track only if this rule is defined in advance in the monitoring plan and applied consistently.' }
+    ],
+    next: 'field_depth'
+  },
+
+  field_depth: {
+    type: 'question', phase: 5,
+    label: 'Steps 5–6 — Sampling depth and layers',
+    question: 'How will the soil profile be sampled?',
+    note: 'ESM is mandatory only where bulk density (BDfe) is remeasured, and not required where soils are sampled to at least 60 cm or to bedrock. Since the initial campaign cannot be repeated, decide now whether BDfe will be remeasured.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
+    extras: [
+      { when: { lust: ['grassland', 'agroforestry'] }, text: 'Under permanent cover or trees, SOC is concentrated near the surface, but net changes are sometimes detected more clearly below about 20 cm, because the uppermost layer responds most to weather and recent management. Assess changes over the full 0–30 cm layer.' },
+      { when: { grass: 'conversion' }, text: 'Conversion from cropland: SOC accumulates near the surface and bulk density changes after tillage stops — sample depth increments and measure bulk density already in the initial campaign.' }
+    ],
+    options: [
+      { text: 'Depth increments covering 0–30 cm (≥ 3 layers) — allows ESM', next: 'field_layers', recommended: true },
+      { text: 'Single 0–30 cm layer — only if BDfe will not be remeasured', next: 'field_single' },
+      { text: 'To ≥ 60 cm or to bedrock — ESM not required', next: 'field_bd' }
+    ]
+  },
+
+  field_layers: {
+    type: 'outcome', phase: 5,
+    title: 'Depth increments for ESM',
+    body: 'Collect at least three discrete, contiguous layers (e.g., 0–10, 10–20 and 20–30 cm; FAO, 2019, Recommendation 18) and determine bulk density per layer. The soil mass of the initial campaign is the reference. The SOC stock is still reported for 0–30 cm as the sum of the increments.\n\nESM increases field and laboratory costs. ESM methods and calculations shall be documented, and their errors accounted for with error propagation.',
+    next: 'field_bd'
+  },
+
+  field_single: {
+    type: 'outcome', phase: 5,
+    title: 'Single 0–30 cm layer',
+    body: 'Acceptable where previously measured BDfe and Gv values are reused at re-certification audits, so that ESM is not required. Changes in bulk density (e.g., compaction, cessation of tillage) are then ignored, and switching to ESM later is not possible because the initial layer information is missing.',
+    next: 'field_bd'
+  },
+
+  field_bd: {
+    type: 'question', phase: 5,
+    label: 'Step 5 — Bulk density of the fine earth (BDfe)',
+    question: 'How will BDfe be determined?',
+    note: 'BDfe shall be determined following ISO 11272:2017, with documented steps for the fine earth fraction, or with alternative methods for which an ISO standard or a formal accreditation in a Member State is available, or with a validated pedotransfer function. BD should come from the same sample or within a few metres of the SOC location.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: determine bulk density per distance zone.' }
+    ],
+    options: [
+      { text: 'Core (cylinder) method', next: 'lab_oc' },
+      { text: 'Excavation method — stony soils', next: 'lab_oc' },
+      { text: 'Validated pedotransfer function', next: 'field_ptf' }
+    ]
+  },
+
+  field_ptf: {
+    type: 'outcome', phase: 5,
+    title: 'Pedotransfer function (PTF)',
+    body: 'A PTF shall be representative of the pedo-climatic conditions, based on at least 300 direct measurements, with R² ≥ 0.6 and no bias (less than 5%); models and parameters shall be described and justified. PTFs generally add uncertainty compared with direct measurements, which must be propagated. For stony soils, correct for coarse fragments to avoid overestimating BD and SOC stocks.',
+    next: 'lab_oc'
+  },
+
+  lab_oc: {
+    type: 'question', phase: 5,
+    label: 'Step 5 — Organic carbon analysis',
+    question: 'Which method will be used to determine organic carbon content (OC%)?',
+    note: 'Laboratories shall comply with ISO/IEC 17025:2017 and make quality control data available. Inorganic carbon shall be excluded, analytical errors reported, and laboratory methods shall remain the same and demonstrate consistency between measurement and remeasurement.',
+    ref: 'Chapter 8 (Sample collection, laboratory analysis and SOC stock).',
+    options: [
+      { text: 'Dry combustion with elemental analysis (EN ISO 15936)', next: 'lab_stock' },
+      { text: 'Temperature-dependent differentiation of total carbon (EN 17505:2023)', next: 'lab_stock' },
+      { text: 'Near-infrared spectrometry (EN ISO 17184:2014)', next: 'lab_stock' },
+      { text: 'Alternative method with an ISO standard or Member State accreditation', next: 'lab_stock' }
+    ]
+  },
+
+  lab_stock: {
+    type: 'outcome', phase: 5,
+    title: 'Step 6 — SOC stock calculation',
+    body: 'SOC stock = OC × BDfe × depth × (1 − Gv)\n\nOC in %, BDfe in g cm⁻³ and depth in cm give t C ha⁻¹ per layer; Gv is the volumetric coarse fragment content (default density 2.6 g cm⁻³ to convert mass to volume). Expressing BD relative to the total sample volume (Poeplau et al., 2017) is mathematically equivalent.\n\nFor temporal comparisons with remeasured BDfe, use ESM (FAO, 2019, Equation 10).',
+    next: 'estim_design'
+  },
+
+  // ═════════════ PHASE 6 — ESTIMATION & UNCERTAINTY ═════════════
+  estim_design: {
+    type: 'question', phase: 6,
+    label: 'Step 7 — Estimation',
+    question: 'Were the parcels and locations selected by probability sampling?',
+    ref: 'Chapter 9 (Estimation, SOC stock change and uncertainty).',
+    options: [
+      { text: 'Yes — probability sampling', next: 'estim_pi', recommended: true },
+      { text: 'No — purposive design (mapping)', next: 'estim_model' }
+    ]
+  },
+
+  estim_pi: {
+    type: 'outcome', phase: 6, recommended: true,
+    title: 'Design-based estimation (π estimator)',
+    body: '• Stratified simple random sampling: area-weighted sum of the stratum means.\n• Parcels and locations selected in two stages: use the stratified two-stage estimator, which accounts for parcel size.\n• Spatially balanced designs: π estimator for the mean, approximated variance.\n• Covariates known for the whole area: model-assisted estimators (regression, ratio, post-stratified) can increase precision.\n\nThe result is a mean SOC stock per stratum (or per domain with enough samples), not a value per parcel.',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: calculate SOC stocks per zone, aggregate to the parcel by area-weighted means (transects as clusters, or pooled per zone), then to strata.' }
+    ],
+    next: 'change_baseline'
+  },
+
+  estim_model: {
+    type: 'outcome', phase: 6,
+    title: 'Model-based estimation and mapping',
+    body: 'Use geostatistics or machine learning with the covariates. Validate maps with independent units, preferably an independent probability sample, which allows design-based estimation of map quality indices (ME, MAE, MSE, R², MEC). Document why a purposive design was used.',
+    next: 'change_baseline'
+  },
+
+  change_baseline: {
+    ref: 'Chapter 9 (Estimation, SOC stock change and uncertainty).',
+    type: 'outcome', phase: 6,
+    title: 'Step 8 — SOC stock change and baseline',
+    body: 'The change is calculated for each stratum as the difference between the stock at the end and at the start of the certification period, based on resampling of the same locations; the mean change per hectare is multiplied by the stratum area and the totals summed, then converted to CO₂ (× −44/12).',
+    extras: [
+      { when: { approach: 'a2' }, text: 'Approach 2 baseline: control plots managed as in the reference period (≥ 3 years), sampled with the same design, protocol and laboratory methods; or a baseline equal to zero. A zero baseline is simpler and conservative where stocks under the reference management are stable or declining.' },
+      { when: { approach: 'a1' }, text: 'Approach 1 baseline: modelled and adjusted at each re-certification audit for actual weather conditions.' },
+      { when: { grass: 'permanent' }, text: 'Permanent grassland: control plots are grassland parcels managed as in the reference period, comparable in soil, climate and management history.' },
+      { when: { grass: 'conversion' }, text: 'Conversion: control plots are cropland under the reference crop rotation.' },
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: control plots managed as in the reference period (without trees). The alley centre is a defensible control only with small trees or wide alleys; gradients can extend ≥ 30 m from mature tree rows (Pardon et al., 2017).' }
+    ],
+    next: { by: 'approach', map: { a1: 'unc_a1' }, default: 'unc_a2' }
+  },
+
+  unc_a2: {
+    type: 'outcome', phase: 6,
+    title: 'Uncertainty deduction factor — Approach 2',
+    body: 'UNC = (SE / Δ) × t   (t for a one-sided 70% level; ≈ 0.52 for large samples); UNC shall be at least 8%.\n\n• SE combines sampling error and measurement error; with paired resampling, random laboratory error is already reflected in the differences. With control plots, combine SEs: √(SE²activity + SE²control).\n• Account for spatial autocorrelation where relevant; uncertainty may be cumulated over certification periods.\n• UNC is calculated at group level and applied to the difference between baseline and activity removals before GHGassociated are subtracted. A negative result is recorded as a crediting deficit.',
+    next: 'mon_a2'
+  },
+
+  unc_a1: {
+    type: 'outcome', phase: 6,
+    title: 'Uncertainty deduction factor — Approach 1',
+    body: 'UNC = (SD / Δ) × t   (t for a one-sided 70% level); UNC shall be at least 8%.\n\nSD of the mean modelled change from Monte Carlo simulation (parameters and inputs drawn from their uncertainty distributions, including measurement errors of input data) or from statistical validation against measurements (SD of modelled − measured).\n\nUNC is calculated at group level and applied before GHGassociated are subtracted.',
+    extras: [
+      { when: { init: 'map' }, text: 'Map-based initialisation: include the map prediction error as input uncertainty; it is spatially correlated and does not average out.' }
+    ],
+    next: 'mon_a1'
+  },
+
+  // ═════════════ PHASE 7 — REMEASUREMENT & VERIFICATION ═════════════
+  mon_a2: {
+    type: 'approach', phase: 7,
+    title: 'Step 9 — Remeasurement (Approach 2)',
+    body: 'All locations established at the start are resampled at the end of each certification period, with the same design, strata, support, equipment, protocol and laboratory methods, in the same season and at least six weeks after organic fertilisation.\n\nLocations are relocated with GNSS and resampled within a small tolerance (a few metres), avoiding previous holes. The monitoring plan describes procedures for exclusions and replacements (hence the margin in Step 1).',
+    extras: [
+      { when: { lust: 'agroforestry' }, text: 'Agroforestry: positions may be added later, but the original ones are retained, and new positions only quantify changes from the campaign in which they were first sampled.' },
+      { when: { lust: 'grassland' }, text: 'Grassland: ploughing for renewal or reseeding should be recorded and assessed as a potential reversal in the monitoring report.' }
+    ]
+  },
+
+  mon_a1: {
+    ref: 'Chapter 10 (Remeasurement and verification).',
+    type: 'approach', phase: 7,
+    title: 'Step 9 — Verification (Approach 1)',
+    body: 'Verification data: within 18 months before or after the start, then at least every five years, resampling the same locations with the same approach — or qualifying monitoring network data. Verification is conducted at group level, using the same model within similar pedo-climatic conditions.\n\nThe model is verified when the median of the simulated changes falls within the 90% confidence interval of the measured changes. The rules do not specify how this interval is constructed; these Guidelines interpret it as the two-sided 90% CI of the mean measured change, to be documented in the monitoring plan. Set a maximum acceptable width of this interval to size the verification sample.\n\nThe verification results shall be taken into account to quantify model uncertainty for future periods — by updating the model prediction error that enters UNC, or by recalibrating or improving the model (changes between model versions documented and traceable). UNC is still calculated each period and is at least 8%.'
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ORGANIC SOILS — REWETTING AND RESTORATION OF PEATLANDS
+  // ════════════════════════════════════════════════════════════════
+  org_eligibility: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Eligibility (organic soils)',
+    question: 'Confirm the eligibility requirements of the rewetting activity.',
+    note: '• No water table artificially lowered with new drainage systems after 1 January 2023.\n• No peat extraction in the activity area.\n• Mineral soils may be included only if the changes in emissions on those soils are accounted for.\n• The activity raises the water table; it may be combined with re-establishing peat-forming vegetation (which requires detailed vegetation mapping, not covered here) or paludiculture.',
+    ref: 'Chapter 11 (Managed peatlands).',
+    options: [
+      { text: 'Requirements confirmed', next: 'org_approach' }
+    ]
+  },
+
+  org_approach: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Quantification approach (organic soils)',
+    question: 'How will the net soil emission reduction benefit be quantified?',
+    note: 'SOC in organic soils is quantified with models (Approach 1) or proxies (Approach 3), not by repeated measurement of SOC stocks. Water table depth (WTD) is the key field variable in both cases.',
+    ref: 'Chapter 11 (Managed peatlands).',
+    options: [
+      { text: 'Approach 3 — Proxies', next: 'org_proxy', set: { approach: 'a3' }, recommended: true },
+      { text: 'Approach 1 — Models', next: 'org_a1', set: { approach: 'a1' } }
+    ]
+  },
+
+  org_a1: {
+    type: 'outcome', phase: 1,
+    title: 'Approach 1 — Models for organic soils',
+    body: 'Models shall meet the model criteria (transparency, scientific credibility for rewetting and restoration, suitability, accuracy). WTD is a key model input, so the peat depth survey, stratification and WTD monitoring designs that follow remain relevant.',
+    next: 'org_peatdepth'
+  },
+
+  org_proxy: {
+    type: 'question', phase: 1,
+    label: 'Phase 1 — Proxy',
+    question: 'Which proxy will be used?',
+    note: 'Vegetation shall be preferred; land use may be the main proxy only in the absence of vegetation cover. Where a vegetation type is not sufficiently similar to those in the model, regressions between mean annual WTD and GHG fluxes from the same region may be used.',
+    ref: 'Chapter 11 (Managed peatlands).',
+    options: [
+      { text: 'Water table depth (WTD)', next: 'org_model', set: { proxy: 'wtd' } },
+      { text: 'Vegetation types', next: 'org_veg', set: { proxy: 'veg' } },
+      { text: 'Land use (no vegetation cover)', next: 'org_model', set: { proxy: 'lu' } }
+    ]
+  },
+
+  org_veg: {
+    type: 'outcome', phase: 1,
+    title: 'Vegetation as proxy',
+    body: 'The activity area shall be mapped at least at 1:10,000 scale every five years, with vegetation types distinguished by indicator species of WTD or by the share of shunt species. Detailed vegetation mapping is not covered by this tool. WTD monitoring remains useful to support the plausibility of the absence of a methane peak and to check the vegetation–WTD relationship.',
+    next: 'org_model'
+  },
+
+  org_model: {
+    type: 'outcome', phase: 1,
+    title: 'Proxy model requirements',
+    body: '• The model shall be considered compliant by the Commission and based on a meta-analysis of published data including at least CO₂ and CH₄.\n• Year-round GHG measurements on at least 100 sites representing at least 10 combinations of WTD and vegetation, where feasible in the region of the activity area. Otherwise, a model from another region with similar peat types, vegetation and climate, extrapolated with year-round measurements on at least 10 local sites (≥ 5 combinations).\n• Emission factors: mean of measured annual emissions per class (vegetation types, WTD classes, land use types), or the regression line for continuous WTD.\n\nSuch models are derived from large regional or national datasets, not at project level: check that a compliant model exists for your region. Map the WTD characteristic the model uses — usually the annual mean WTD.',
+    next: 'org_peatdepth'
+  },
+
+  org_peatdepth: {
+    type: 'outcome', phase: 2,
+    title: 'Delineation and peat depth survey',
+    body: '• Delineate the organic soil area from soil or peat maps, refined with land use and LiDAR-derived microtopography, and verified in the field.\n• Peat depth measurements in a systematic or randomly stratified raster or along transects, with appropriate cover and spacing; guided by a high-resolution DEM where relevant height differences occur (e.g., former extraction sites). Cores up to a maximum depth of 50 cm, following standard protocols justified in the activity plan.\n• Peat depletion time = peat depth / depletion rate (1.0 cm yr⁻¹ for bogs, 1.5 cm yr⁻¹ for fens, unless justified). The activity period lasts 10 years minimum and at most 30 years or the peat depletion time, whichever is smaller.\n• Stratify the activity area on comparable peat depths and depletion times before the start of the activity period.\n\nPeat depth also bounds the effective WTD where the water table falls below the peat (Koch et al., 2023).',
+    next: 'org_strat'
+  },
+
+  org_strat: {
+    type: 'outcome', phase: 2,
+    title: 'Stratification for WTD monitoring',
+    body: 'The collection of proxy information shall be stratified to represent differences in relief, vegetation composition and structure, WTD and peat depth (grid, geostatistical, wall-to-wall or combined).\n\nSuggested layers: peat depth and depletion time; peatland type (bog/fen); water level management units; LiDAR-derived microtopography; distance to ditches, drains, bunds and peat dams; vegetation; land use and cropping history (e.g., LPIS).\n\nStratify even if the proxy model does not distinguish peat types or land uses: applying the model per stratum and aggregating by area accounts for the non-linear WTD–emission relationship.',
+    next: 'org_rs'
+  },
+
+  org_rs: {
+    type: 'question', phase: 3,
+    label: 'Phase 3 — Remote sensing covariates',
+    question: 'Can remote sensing covariates (e.g., Sentinel-1 SAR, Sentinel-2) be used for WTD in the activity area?',
+    note: 'Remote sensing reproduced temporal WTD dynamics better than spatial differences, with site-specific and season-dependent relationships (temporal ρ around 0.4–0.5). In narrow fields between ditches, few pure pixels remain at 10–20 m resolution.',
+    ref: 'Chapter 11 (Managed peatlands).',
+    options: [
+      { text: 'Yes — fields large enough, covariates informative', next: 'org_mapping' },
+      { text: 'No — narrow fields or uninformative signals', next: 'org_design_based' }
+    ]
+  },
+
+  org_mapping: {
+    type: 'question', phase: 3,
+    label: 'Phase 3 — WTD mapping approach',
+    question: 'Which mapping approach will be used?',
+    note: 'The two approaches are complementary: design-based estimates can serve as benchmarks to validate model-based maps.',
+    options: [
+      { text: 'Design-based mapping per mapping unit (distribution of WTD)', next: 'org_design_based', recommended: true },
+      { text: 'Model-based raster mapping with remote sensing and ancillary data', next: 'org_raster' }
+    ]
+  },
+
+  org_design_based: {
+    type: 'outcome', phase: 3, recommended: true,
+    title: 'Design-based mapping by probability sampling',
+    body: 'Following Knotters et al. (2022):\n• Strata: primary (e.g., peat depth, peatland type, water management units), compact geographic sub-strata, and distance zones from ditches (e.g., < 25 m and ≥ 25 m).\n• At least two boreholes selected at random per stratum (or fields first, then locations, where access is difficult).\n• Boreholes measured at well-timed moments together with permanent loggers; the WTD characteristic (e.g., annual mean) is predicted by regression; censored observations handled explicitly; uncertainty by bootstrap.\n• Output per mapping unit: distribution of WTD, e.g., areal shares of WTD classes — directly usable with class-based emission factors.\n\nA design that does not depend on satellite imagery: suitable for narrow fields. Limitations: assumes synchronous seasonal extremes (fast-reacting shallow groundwater); pre-rewetting series cannot represent the new regime.',
+    next: 'org_network'
+  },
+
+  org_raster: {
+    type: 'outcome', phase: 3,
+    title: 'Model-based raster mapping',
+    body: '• Calibration locations covering the range of covariates (microtopography, vegetation, peat depth, distance to water management structures): purposive or feature space coverage designs.\n• Combine SAR and optical data where possible; filter scenes affected by heavy rainfall, flooding or frozen soil.\n• Validation: leave-location-out cross-validation at minimum; an independent probability sample is preferable (design-based map quality indices).\n• Resolution is not accuracy: high-resolution maps may not be reliable within fields.',
+    next: 'org_network'
+  },
+
+  org_network: {
+    type: 'outcome', phase: 4,
+    title: 'Monitoring network and spatial support',
+    body: '• Combine a few permanent loggers (covering the main strata and seasonal dynamics) with a larger number of temporary locations (well-timed boreholes or calibration points).\n• WTD measured or modelled at least twice per month where feasible; short records can be extended with time-series models (e.g., Menyanthes).\n• Density from the precision required per mapping unit rather than a fixed number per hectare.\n• Support: point piezometers vs areal maps or pixels — average several dip wells within a short distance where WTD varies within the footprint; keep the support identical over time.\n• Record the coordinates of all locations for resampling.',
+    next: 'org_char'
+  },
+
+  org_char: {
+    type: 'outcome', phase: 5,
+    title: 'WTD characteristic and methane peak',
+    body: '• Derive the WTD characteristic required by the proxy model (usually the annual mean WTD); convert seasonal maps (e.g., summer) to that characteristic.\n• A single mean WTD per parcel does not capture within-parcel variation and is insufficient for maps or class-based emission factors.\n• During the first five years, the absence of a methane peak shall be plausible based on monitored vegetation and WTD; otherwise 10 t CO₂-eq ha⁻¹ yr⁻¹ is deducted.',
+    next: { by: 'approach', map: { a1: 'org_unc_a1' }, default: 'org_emis' }
+  },
+
+  org_emis: {
+    type: 'outcome', phase: 6,
+    title: 'Emissions and uncertainty (Approach 3)',
+    body: 'Apply the proxy-specific emission factors per stratum or mapping unit (class shares × class factors, or the regression at each location) and aggregate by area, rather than applying the model to the mean WTD of the activity area.\n\nA default uncertainty deduction factor of 10% applies when proxies are used for CO₂ and CH₄ emissions from organic soils.',
+    next: 'org_final'
+  },
+
+  org_unc_a1: {
+    type: 'outcome', phase: 6,
+    title: 'Emissions and uncertainty (Approach 1)',
+    body: 'Run the model per stratum or mapping unit with the monitored WTD and aggregate by area. UNC is calculated from the SD of the mean modelled change (one-sided 70% t-value) and shall be at least 8%.',
+    next: 'org_final'
+  },
+
+  org_final: {
+    type: 'approach', phase: 7,
+    title: 'Monitoring plan (organic soils)',
+    body: 'The monitoring plan shall include:\n• the stratification, sampling and mapping design, with justification of site selection, field procedures, equipment, and procedures for exclusions and replacements;\n• a demonstration that the design is appropriate and sufficient to assess GHG fluxes over the certification period;\n• the expected minimum relevant GHG flux change to be detected;\n• the expected variability in GHG fluxes.\n\nRecommended in addition: the WTD characteristic mapped and its consistency with the proxy model. After rewetting, establish new reference logger series. Where vegetation is the proxy, remap at 1:10,000 every five years.'
+  }
+};
+
+// ─── CONTEXT (choices that shape later steps) ────────────────────────────────
+let ctx = {};
+let history = [];
+const totalSteps = 20;
+
+function matches(when) {
+  if (!when) return true;
+  return Object.entries(when).every(([k, v]) => Array.isArray(v) ? v.includes(ctx[k]) : ctx[k] === v);
+}
+function resolveNext(next) {
+  if (!next) return null;
+  if (typeof next === 'string') return next;
+  const v = ctx[next.by];
+  return (next.map && next.map[v]) || next.default;
+}
+function extrasFor(node) {
+  return (node.extras || []).filter(e => matches(e.when)).map(e => e.text);
+}
+
+// ─── PHASES ──────────────────────────────────────────────────────────────────
+function updatePhaseTracker(nodeId) {
+  const current = (nodes[nodeId] && nodes[nodeId].phase) || 1;
+  for (let i = 1; i <= 7; i++) {
+    const e = document.getElementById('phase' + i);
+    if (!e) continue;
+    e.classList.remove('active', 'done');
+    if (i < current) e.classList.add('done');
+    else if (i === current) e.classList.add('active');
+  }
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function choose(nodeId, choiceText, opt) {
+  const node = nodes[nodeId];
+  history.push({ nodeId, label: node.label || node.title || nodeId, choiceText, ctxBefore: { ...ctx } });
+  if (opt && opt.set) Object.assign(ctx, opt.set);
+  const next = opt ? resolveNext(opt.next) : resolveNext(node.next);
+  render(next);
+}
+
+function goBack(index) {
+  // index = position in history (1-based) of the breadcrumb clicked: re-take that choice
+  const entry = history[index - 1];
+  if (!entry) { restart(); return; }
+  ctx = { ...entry.ctxBefore };
+  history = history.slice(0, index - 1);
+  const node = nodes[entry.nodeId];
+  if (node.type === 'question') {
+    const opt = node.options.find(o => o.text === entry.choiceText);
+    if (opt) { choose(entry.nodeId, entry.choiceText, opt); return; }
+    render(entry.nodeId); return;
+  }
+  choose(entry.nodeId, entry.choiceText, null);
+}
+
+function restart() { history = []; ctx = {}; render('start'); }
+
+// ─── DOM HELPERS ─────────────────────────────────────────────────────────────
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function makeRestartBtn() {
+  const bar = el('div', 'restart-bar');
+  const back = el('button', 'btn-restart', '← Back');
+  back.addEventListener('click', () => {
+    if (!history.length) return;
+    const last = history.pop();
+    ctx = { ...last.ctxBefore };
+    render(last.nodeId);
+  });
+  const btn = el('button', 'btn-restart', '↺ Restart from the beginning');
+  btn.addEventListener('click', restart);
+  if (history.length) bar.appendChild(back);
+  bar.appendChild(btn);
+  return bar;
+}
+function textBlock(cls, text) {
+  const d = el('div', cls);
+  d.textContent = text;
+  return d;
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function render(nodeId) {
+  const node = nodes[nodeId];
+  if (!node) { console.error('Node not found:', nodeId); return; }
+  updatePhaseTracker(nodeId);
+  document.getElementById('progressFill').style.width = Math.min(95, (history.length / totalSteps) * 100) + '%';
+
+  const bc = document.getElementById('breadcrumb');
+  bc.innerHTML = '';
+  history.forEach((h, i) => {
+    const item = el('span', 'breadcrumb-item');
+    item.textContent = h.choiceText.length > 32 ? h.choiceText.slice(0, 30) + '…' : h.choiceText;
+    item.title = h.choiceText;
+    item.addEventListener('click', () => goBack(i + 1));
+    bc.appendChild(item);
+    if (i < history.length - 1) bc.appendChild(el('span', 'breadcrumb-sep', '›'));
+  });
+
+  const container = document.getElementById('treeContent');
+  container.innerHTML = '';
+
+  if (node.type === 'question') {
+    const card = el('div', 'step-card');
+    if (node.label) card.appendChild(el('div', 'step-label', node.label));
+    card.appendChild(el('div', 'step-question', node.question));
+    if (node.note) card.appendChild(textBlock('step-note', node.note));
+    extrasFor(node).forEach(t => card.appendChild(textBlock('step-note step-extra', t)));
+    if (node.ref) card.appendChild(textBlock('step-ref', '📖 ' + node.ref));
+    const g = el('div', 'btn-group');
+    node.options.filter(o => matches(o.when)).forEach(opt => {
+      const b = el('button', 'btn btn-option' + (opt.recommended ? ' recommended' : ''), opt.text);
+      b.addEventListener('click', () => choose(nodeId, opt.text, opt));
+      g.appendChild(b);
+    });
+    card.appendChild(g);
+    container.appendChild(card);
+    container.appendChild(makeRestartBtn());
+
+  } else if (node.type === 'outcome' || node.type === 'approach') {
+    const final = node.type === 'approach';
+    const card = el('div', 'outcome-card' + (final ? ' final' : ''));
+    card.appendChild(el('span', 'outcome-tag', final ? 'Final outcome' : (node.recommended ? 'Recommended' : 'Result')));
+    card.appendChild(el('div', 'outcome-title', node.title));
+    card.appendChild(textBlock('outcome-body', node.body));
+    extrasFor(node).forEach(t => card.appendChild(textBlock('outcome-body outcome-extra', t)));
+    if (node.ref) card.appendChild(textBlock('outcome-ref', '📖 ' + node.ref));
+    if (node.next) {
+      const g = el('div', 'btn-group'); g.style.marginTop = '18px';
+      const b = el('button', 'btn btn-yes', 'Continue →');
+      b.addEventListener('click', () => choose(nodeId, '→ ' + node.title, null));
+      g.appendChild(b); card.appendChild(g);
+    }
+    container.appendChild(card);
+    container.appendChild(makeRestartBtn());
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render('start');
+</script>
+</body>
+</html>

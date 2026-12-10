@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Managed peatlands – Smart soil sampling decision tool for carbon farming at project level</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./09-remeasurement-and-verification.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-77e4623f3b7b2f5844b007cddb073e4c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-managed-peatlands.html">Organic soils</a></li><li class="breadcrumb-item"><a href="./10-managed-peatlands.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Managed peatlands</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Smart soil sampling decision tool for carbon farming at project level</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-how-to-use-the-decision-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How to use the decision tree?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Mineral soils</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-data-and-stratification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data requirements and stratification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-sample-size-and-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sample size, allocation and parcel selection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-sampling-designs-within-parcels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Sampling designs within parcels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-spatial-support.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial support and land-use-specific designs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-sample-collection-and-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sample collection, laboratory analysis and SOC stock</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-estimation-change-and-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estimation, SOC stock change and uncertainty</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-remeasurement-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Remeasurement and verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Organic soils</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-managed-peatlands.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Managed peatlands</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-peat-specifics" id="toc-sec-peat-specifics" class="nav-link active" data-scroll-target="#sec-peat-specifics"><span class="header-section-number">11.1</span> Why peatlands require a different sampling logic</a></li>
+  <li><a href="#sec-peat-requirements" id="toc-sec-peat-requirements" class="nav-link" data-scroll-target="#sec-peat-requirements"><span class="header-section-number">11.2</span> Requirements relevant to sampling and mapping</a></li>
+  <li><a href="#sec-wtd-mapping" id="toc-sec-wtd-mapping" class="nav-link" data-scroll-target="#sec-wtd-mapping"><span class="header-section-number">11.3</span> Approaches to mapping water table depth</a>
+  <ul class="collapse">
+  <li><a href="#sec-wtd-model" id="toc-sec-wtd-model" class="nav-link" data-scroll-target="#sec-wtd-model"><span class="header-section-number">11.3.1</span> Model-based raster mapping with remote sensing and ancillary data</a></li>
+  <li><a href="#sec-wtd-design" id="toc-sec-wtd-design" class="nav-link" data-scroll-target="#sec-wtd-design"><span class="header-section-number">11.3.2</span> Design-based mapping by probability sampling</a></li>
+  </ul></li>
+  <li><a href="#sec-wtd-networks" id="toc-sec-wtd-networks" class="nav-link" data-scroll-target="#sec-wtd-networks"><span class="header-section-number">11.4</span> Designing WTD monitoring networks</a>
+  <ul class="collapse">
+  <li><a href="#sec-peat-strata" id="toc-sec-peat-strata" class="nav-link" data-scroll-target="#sec-peat-strata"><span class="header-section-number">11.4.1</span> Stratification</a></li>
+  <li><a href="#sec-peat-locations" id="toc-sec-peat-locations" class="nav-link" data-scroll-target="#sec-peat-locations"><span class="header-section-number">11.4.2</span> Monitoring locations, support and timing</a></li>
+  <li><a href="#sec-peat-monitoring-plan" id="toc-sec-peat-monitoring-plan" class="nav-link" data-scroll-target="#sec-peat-monitoring-plan"><span class="header-section-number">11.4.3</span> Monitoring plan</a></li>
+  </ul></li>
+  <li><a href="#sec-peat-summary" id="toc-sec-peat-summary" class="nav-link" data-scroll-target="#sec-peat-summary"><span class="header-section-number">11.5</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-managed-peatlands.html">Organic soils</a></li><li class="breadcrumb-item"><a href="./10-managed-peatlands.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Managed peatlands</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-peatlands" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Managed peatlands</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-peat-specifics" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-peat-specifics"><span class="header-section-number">11.1</span> Why peatlands require a different sampling logic</h2>
+<p>Managed peatlands differ fundamentally from the mineral soils addressed in the previous chapters. The rewetting and restoration of peatlands and other organic soils aims to raise the water table, and the resulting net soil emission reduction is quantified through models (Approach 1) or proxies (Approach 3), rather than through repeated measurement of SOC stocks. Eligible proxy models correlate vegetation types, water table depth (WTD) or land use with GHG fluxes; vegetation is the preferred proxy, and land use may be used as the main proxy only in the absence of vegetation cover.</p>
+<p>This chapter focuses on WTD, the key variable to be monitored in the field: it is a proxy in its own right, it controls vegetation development, it supports the plausibility of the absence of a methane peak, and it is a key input for models under Approach 1. Where rewetting leads to a shallow WTD, the target may also include the re-establishment of peat-forming vegetation, which requires detailed vegetation mapping and is not addressed here. The objective at project level is to produce spatially explicit information on WTD across the activity area, i.e., maps, that can be combined with proxy-specific emission factors. This has several consequences for sampling design:</p>
+<ul>
+<li>WTD is a dynamic variable, so its characterisation requires time series rather than one-off measurements.</li>
+<li>Most of the spatial variation of WTD occurs at short distances, driven by microtopography, distance to ditches and water management structures, and peat properties (<a href="./references.html">Knotters et al., 2022</a>; <a href="./references.html">Koch et al., 2023</a>), both in small, internally variable peatlands and in large, continuous ones.</li>
+<li>Hydraulic conductivity varies strongly between and within peatland types and is a major source of uncertainty in WTD predictions; dry peat can also become hydrophobic, which affects its hydrological behaviour and the interpretation of remote sensing signals.</li>
+<li>In some regions, the peat layer is covered by, or mixed with, mineral soil of variable thickness, which complicates the use of generalised proxies. Such soils can emit as much CO₂ as true peat soils (<a href="./references.html">Tiemeyer et al., 2016</a>), but whether they qualify as organic soils depends on the definition applied (<a href="./references.html">Pierce et al., 2026</a>).</li>
+<li>The relationship between WTD and GHG emissions is non-linear, so applying an emission factor to the mean WTD of a mapping unit generally differs from averaging the emissions over the distribution of WTD within that unit (<a href="./references.html">Koch et al., 2023</a>). The spatial distribution of WTD is therefore more informative than its mean alone.</li>
+</ul>
+<p>The design questions addressed in this chapter are: which mapping approach is appropriate, given the intended use of the map and the available data; where monitoring locations should be placed and how many are needed; how point measurements relate to the support of the map and of remote sensing data; and how map accuracy should be assessed.</p>
+</section>
+<section id="sec-peat-requirements" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-peat-requirements"><span class="header-section-number">11.2</span> Requirements relevant to sampling and mapping</h2>
+<p><strong>Peatland delineation.</strong> Organic soils are defined according to the 2006 IPCC Guidelines or national definitions accepted under GHG inventory reporting (<a href="./references.html">IPCC, 2006</a>). Mineral soils may be included in the activity area only if the changes in emissions on those soils as a result of the activity are accounted for.</p>
+<p><strong>Peat depth and activity period.</strong> The activity area shall be stratified on the basis of comparable peat depths and peat depletion times before the beginning of the activity period, since the maximum duration of the activity period depends on the peat depletion time. The peat depletion time is the period over which the peat layer would disappear in the absence of the activity, calculated from the peat depth and a depletion rate of 1.0 cm per year for bogs and 1.5 cm per year for fens, unless a different rate is justified. The activity period is at least 10 years and at most the shorter of 30 years and the peat depletion time. Peat depth measurements shall be taken in a systematic or randomly stratified raster or along transects, with appropriate cover and spacing; where relevant surface height differences occur, such as on former peat extraction sites, the measurement points shall be guided by a high-resolution DEM. Peat depth shall be cored up to a maximum depth of 50 cm, following standard scientific protocols justified in the activity plan. Since the maximum activity period is 30 years, peat layers deeper than about 45 cm do not shorten it at the default depletion rates, which explains why deeper coring is not required. Peat depth also matters for WTD mapping, since it sets the lower boundary of the effective WTD where the water table falls below the peat layer (<a href="./references.html">Koch et al., 2023</a>).</p>
+<p><strong>Collection of proxy information.</strong> The collection of proxy information shall be stratified to represent the relevant differences in relief, vegetation composition and structure, WTD and peat depth in the activity area. It may use a grid, a geostatistical approach, wall-to-wall mapping or a combination of these, and the coordinates of field sampling locations shall be recorded to support resampling.</p>
+<p><strong>Frequency.</strong> Where vegetation is used as a proxy, the activity area shall be mapped at a scale of at least 1:10,000 every five years. Where WTD is used as a proxy, it shall be measured or modelled at least twice per month, where feasible. The possibility of modelling WTD opens the way to combining a limited number of continuously monitored locations with spatial models.</p>
+<p><strong>Emission factors.</strong> Where vegetation types, WTD classes or land-use types are used as proxies, the emission factor is the mean of the respective measured annual emission values. Where WTD is used as a continuous variable, the emission factor is derived from the regression line between WTD and GHG fluxes. The WTD map must therefore deliver either the areal share of each WTD class or continuous WTD values, in the form required by the selected proxy model.</p>
+<p><strong>Proxy models.</strong> The proxy model linking WTD or vegetation to GHG fluxes shall be recognised as compliant. It shall be based on a meta-analysis of published data including at least CO₂ and CH₄ emissions, and on year-round GHG measurements on at least 100 sites representing at least 10 combinations of WTD and vegetation, where feasible in the region of the activity area. Where a model from another region is used, year-round measurements on at least 10 local sites representing at least 5 combinations are required. This requirement concerns the emission model, not the WTD map, but both must use the same WTD characteristic.</p>
+<p><strong>Methane peak.</strong> During the first five years of the activity, the absence of a methane emission peak shall be plausible based on monitored vegetation and WTD; otherwise, 10 t CO₂-eq ha⁻¹ yr⁻¹ is deducted. WTD monitoring therefore also serves to demonstrate this plausibility.</p>
+<p><strong>Uncertainty.</strong> When proxies are used to quantify CO₂ and CH₄ emissions from organic soils, a default uncertainty deduction factor of 10% applies.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>MARVIC recommendations on proxy models
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Proxy models meeting the requirement of 100 sites can in practice only be derived from large regional or national datasets, not at project level (e.g., the German inventory methodology for organic soils, based on more than 250 annual GHG balances; <a href="./references.html">Tiemeyer et al., 2020</a>), and few regions currently have datasets of this size. For a project, check that a model recognised as compliant exists for the region of the activity area and, where a model from another region is used, that year-round GHG measurements on at least 10 local sites are available or planned.</li>
+<li>Response functions can be similar across regions (e.g., Danish and German CO₂ functions differed by about 1% on average; <a href="./references.html">Koch et al., 2023</a>), which supports using a model from another region with local measurements. However, the CO₂ response to WTD can also be strongly site-specific and depends on WTD dynamics, not only on the annual mean (<a href="./references.html">Tiemeyer et al., 2016</a>).</li>
+<li>The choice of proxy model can strongly influence the results, since many models link GHG fluxes to the annual mean WTD across land uses and peat types. Stratification by peat type or land use improves WTD estimates even if it cannot be carried into the proxy model, and applying the proxy model per stratum before aggregating by area accounts for the non-linearity of the WTD–emission relationship.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-wtd-mapping" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-wtd-mapping"><span class="header-section-number">11.3</span> Approaches to mapping water table depth</h2>
+<p>Two broad approaches can be distinguished. They differ in the type of map they produce and in the role of models, and therefore in how monitoring locations should be selected. Model-based raster mapping uses the purposive and model-based logic of mapping (<a href="./05-sampling-designs-within-parcels.html#sec-purposive-designs">Chapter 5</a>), whereas design-based mapping applies probability sampling (<a href="./05-sampling-designs-within-parcels.html#sec-probability-designs">Chapter 5</a>) within each mapping unit.</p>
+<section id="sec-wtd-model" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="sec-wtd-model"><span class="header-section-number">11.3.1</span> Model-based raster mapping with remote sensing and ancillary data</h3>
+<p>Model-based approaches predict WTD at unsampled locations from covariates, producing high-resolution raster maps. Studies estimating WTD with remote sensing (<a href="#tbl-wtd-studies" class="quarto-xref">Table&nbsp;<span>11.1</span></a>) calibrated their models against in-situ WTD measurements from wells or automatic loggers, with networks ranging from fewer than ten to more than 250 locations and measurement frequencies from hourly to daily. Most relied on C-band SAR (Sentinel-1), sometimes combined with optical data (Sentinel-2, Landsat); others used L-band SAR or hyperspectral imagery. Earlier studies used correlation analysis or linear regression, more recent ones machine learning such as random forest and gradient boosting. Ancillary variables included surface topography, peat depth, meteorological data, distance to bunds and peat dams (<a href="./references.html">Reddin et al., 2025</a>), and distance to ditches and water bodies and cropping history as an indicator of field wetness (<a href="./references.html">Koch et al., 2023</a>).</p>
+<div id="tbl-wtd-studies" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[17,17,16,24,15,11]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wtd-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Studies estimating WTD in peatlands with remote sensing.
+</figcaption>
+<div aria-describedby="tbl-wtd-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 16%">
+<col style="width: 24%">
+<col style="width: 15%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Site(s)</th>
+<th>In-situ WTD data</th>
+<th>Remote sensing and other covariates</th>
+<th>Method</th>
+<th>WTD map</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./references.html">Kalacska et al.&nbsp;(2018)</a></td>
+<td>Bog, Canada</td>
+<td>Continuous logger at one location</td>
+<td>Airborne SWIR hyperspectral (NDWI<sub>1240</sub>)</td>
+<td>Linear regression</td>
+<td>Yes (1 m)</td>
+</tr>
+<tr class="even">
+<td><a href="./references.html">Bechtold et al.&nbsp;(2018)</a></td>
+<td>17 peatland complexes, Germany</td>
+<td>179 wells</td>
+<td>ENVISAT ASAR C-band</td>
+<td>Correlation</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="./references.html">Asmuß et al.&nbsp;(2019)</a></td>
+<td>Grasslands on organic soils, Germany</td>
+<td>60 wells</td>
+<td>Sentinel-1 C-band</td>
+<td>Correlation</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="./references.html">Burdun et al.&nbsp;(2020)</a></td>
+<td>Two bogs, Estonia</td>
+<td>8 wells</td>
+<td>Landsat (surface temperature, vegetation indices), MODIS</td>
+<td>Trapezoid models</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="./references.html">Lees et al.&nbsp;(2021)</a></td>
+<td>Restored peatlands and blanket bogs, UK</td>
+<td>13 time series (dipwell clusters and single dipwells)</td>
+<td>Sentinel-1 C-band</td>
+<td>Correlation</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="./references.html">Räsänen et al.&nbsp;(2022)</a></td>
+<td>50 restored and undrained peatlands, Finland</td>
+<td>Continuous multi-year series</td>
+<td>Sentinel-1, Sentinel-2, Landsat</td>
+<td>Random forest</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><a href="./references.html">Toca et al.&nbsp;(2023)</a></td>
+<td>Near-natural and restored sites, UK</td>
+<td>11 stations</td>
+<td>Sentinel-1 C-band</td>
+<td>Linear regression, random forest</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="./references.html">Isoaho et al.&nbsp;(2024)</a></td>
+<td>Six peatlands, Finland</td>
+<td>268 measurements</td>
+<td>Sentinel-1, Sentinel-2, Landsat</td>
+<td>Random forest</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><a href="./references.html">Sterratt et al.&nbsp;(2024)</a></td>
+<td>Raised bog, UK</td>
+<td>26 loggers</td>
+<td>ALOS-2 PALSAR-2 L-band</td>
+<td>Random forest, relaxed lasso</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><a href="./references.html">Reddin et al.&nbsp;(2025)</a></td>
+<td>Rewetted peatlands, Ireland</td>
+<td>&gt; 45 piezometers (hourly)</td>
+<td>Sentinel-1, Sentinel-2, meteorology, distance to bunds and peat dams, peat depth</td>
+<td>Random forest, gradient boosting</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These studies highlight several limitations relevant to sampling design:</p>
+<ul>
+<li>Temporal correlations between radar backscatter and WTD were typically moderate, around 0.4–0.5 (<a href="./references.html">Asmuß et al., 2019</a>).</li>
+<li>Relationships were highly site-specific and season-dependent. Both very shallow and deep water tables were difficult to detect, and pre-restoration WTD in well-drained sites may not be estimable from remote sensing (<a href="./references.html">Isoaho et al., 2024</a>).</li>
+<li>Rainfall, flooding and frozen soil introduced noise that had to be filtered.</li>
+<li>Several studies found that remote sensing reproduced temporal WTD dynamics reasonably well but could not reliably detect spatial differences (<a href="./references.html">Lees et al., 2021</a>; <a href="./references.html">Sterratt et al., 2024</a>).</li>
+<li>Only three studies explicitly produced spatial WTD maps, and combining SAR and optical data gave the best performance (<a href="./references.html">Isoaho et al., 2024</a>; <a href="./references.html">Reddin et al., 2025</a>).</li>
+<li>In narrow fields, such as those between ditches in Dutch polders, few pure pixels remain at the resolution of Sentinel-1 and Sentinel-2, which limits the use of remote sensing covariates.</li>
+</ul>
+<p>At national scale, <a href="./references.html">Koch et al.&nbsp;(2023)</a> mapped WTD for Danish peatlands at 10 m resolution with gradient boosting, using about 24,500 WTD observations and covariates on topography, distance to water bodies and ditches, land use and field wetness.</p>
+<p>For sampling design, these findings imply two things. First, monitoring locations should cover the range of conditions (covariate or feature space) over which the model will be applied, including the full range of microtopography, vegetation, peat depth and distance to water management structures; purposive or feature space coverage designs are appropriate for this purpose. Second, map accuracy cannot be inferred from model fit alone. Leave-location-out cross-validation is the minimum needed to avoid the inflation of accuracy by spatial autocorrelation (<a href="./references.html">Sterratt et al., 2024</a>); validation with an independent probability sample, which allows design-based estimation of map quality indices (<a href="./08-estimation-change-and-uncertainty.html#sec-mapping">Chapter 8</a>), is preferable.</p>
+</section>
+<section id="sec-wtd-design" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="sec-wtd-design"><span class="header-section-number">11.3.2</span> Design-based mapping by probability sampling</h3>
+<p><a href="./references.html">Knotters et al.&nbsp;(2022)</a> proposed an alternative for areas where most WTD variation occurs at short distances within fields between ditches, which cannot be mapped with geostatistical or physical models at reasonable cost or with acceptable accuracy. Instead of predicting WTD for each raster cell, the method estimates the spatial cumulative distribution function of WTD characteristics within predefined mapping units. The result is a choropleth map showing, for each unit, summary statistics such as the median, the interquartile range, the probability of exceeding a critical depth, or the areal share of each WTD class. Although the authors focused on seasonal characteristics (mean highest and mean lowest WTD), the method applies equally to the annual mean WTD used by most proxy models.</p>
+<p>In their application to 1,945 km² of polders and wetlands in Friesland (the Netherlands), the design combined three levels of stratification:</p>
+<ul>
+<li><strong>primary strata:</strong> 26 units of homogeneous drainage conditions, from a soil map clustered by drainage properties combined with water level management units;</li>
+<li><strong>secondary strata:</strong> compact geographical strata within each primary stratum (k-means), to improve spatial coverage;</li>
+<li><strong>tertiary strata:</strong> areas closer than 25 m to ditches and areas at 25 m or more.</li>
+</ul>
+<p>Two locations were selected at random in each tertiary stratum, giving 296 boreholes. WTD characteristics at the boreholes were derived from measurements at “well-timed moments”, taken simultaneously with 41 observation wells with long time series, through a regression between the WTD characteristic in the wells and the WTD observed at those moments (<a href="./references.html">te Riele and Brus, 1991</a>). Censored observations, where the water table was below the borehole, were handled with non-parametric regression and Kaplan–Meier estimation, and uncertainty from both the regression and the sampling was quantified with 10,000 bootstrap realisations.</p>
+<p>Several features make this approach relevant:</p>
+<ul>
+<li>Uncertainty is quantified without relying on unverifiable model assumptions, so the maps can serve as benchmarks for validating model-based maps.</li>
+<li>The output (distribution functions or areal shares of WTD classes per mapping unit) can be combined directly with class-based emission factors and accounts for the non-linearity of the WTD–emission relationship.</li>
+<li>Map resolution is set by mapping units relevant to water management rather than by an arbitrary raster resolution, which prevents high resolution from being mistaken for high accuracy. Resolution should always be balanced against accuracy, and uncertainty integrated in the map itself, for instance as probabilities of exceedance.</li>
+<li>For poorly accessible areas, a two-stage variant selects fields at random within primary strata and then locations at random within the selected fields, the same structure as the stratified two-stage design for mineral soils (<a href="./04-sample-size-and-allocation.html#sec-parcels">Chapter 4</a>).</li>
+</ul>
+<p>The approach also has limitations. The well-timed method assumes that the water table reaches its seasonal extremes at the same moment across the area, which is reasonable for fast-reacting, shallow groundwater systems such as polders and wetlands. The reference time series must not be affected by changes in water management: after rewetting, the hydrological regime changes, so series recorded before the activity cannot characterise WTD during the activity, and new reference series must be established. Finally, the method was developed for regional mapping units; at project scale, mapping units must be defined within the activity area, for instance by combining peat depth classes, peatland type, water management units and distance to ditches or structures.</p>
+</section>
+</section>
+<section id="sec-wtd-networks" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-wtd-networks"><span class="header-section-number">11.4</span> Designing WTD monitoring networks</h2>
+<section id="sec-peat-strata" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="sec-peat-strata"><span class="header-section-number">11.4.1</span> Stratification</h3>
+<p>Both mapping approaches benefit from stratifying the activity area on variables that explain WTD variation, such as:</p>
+<ul>
+<li>peat depth, which is also required to set the activity period;</li>
+<li>peatland type (e.g., bogs versus fens, which also determines the default depletion rate);</li>
+<li>water level management units;</li>
+<li>LiDAR-derived microtopography;</li>
+<li>distance to ditches, drains, bunds and peat dams;</li>
+<li>vegetation;</li>
+<li>land use and cropping history.</li>
+</ul>
+<p>At project level, these layers can usually be derived from LiDAR data, ditch network maps, water board information and LPIS records. Distance to ditches was an effective tertiary stratification variable in <a href="./references.html">Knotters et al.&nbsp;(2022)</a>, and distance to water bodies and ditches were the most important covariates for WTD in Danish lowland soils (<a href="./references.html">Koch et al., 2023</a>).</p>
+</section>
+<section id="sec-peat-locations" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="sec-peat-locations"><span class="header-section-number">11.4.2</span> Monitoring locations, support and timing</h3>
+<p><strong>Permanent and temporary locations.</strong> Continuous monitoring with automatic loggers satisfies the frequency requirement but is costly to install and maintain. Combining a limited number of permanent loggers, which cover the main strata and capture the seasonal dynamics, with a larger number of temporary locations, which provide the spatial detail, is the most efficient strategy. Temporary locations can be boreholes measured at well-timed moments (<a href="#sec-wtd-design" class="quarto-xref"><span>Section 11.3.2</span></a>) or calibration points for remote sensing models (<a href="#sec-wtd-model" class="quarto-xref"><span>Section 11.3.1</span></a>).</p>
+<p><strong>Spatial support.</strong> Piezometers measure WTD at a point, whereas maps and remote sensing pixels represent areas. Buffers of 25–50 m around monitoring sites have been used to link in-situ measurements to remote sensing data (<a href="./references.html">Lees et al., 2021</a>; <a href="./references.html">Räsänen et al., 2022</a>; <a href="./references.html">Toca et al., 2023</a>; <a href="./references.html">Sterratt et al., 2024</a>). Where WTD varies within such a footprint, averaging several dip wells within a short distance improves representativeness (<a href="./references.html">Lees et al., 2021</a>). The support of the in-situ observations should be consistent with the resolution of the covariates and of the map, and kept identical over time.</p>
+<p><strong>Temporal design.</strong> WTD shall be measured or modelled at least twice per month where feasible. Sensitivity analyses of the emission model can help determine the temporal resolution it requires. Remote sensing scenes affected by heavy rainfall, flooding or frozen soil should be excluded.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>MARVIC recommendations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Delineate the peatland first.</strong> Start from national soil or peatland maps, refine with land-use information and LiDAR-derived microtopography, and verify in the field through the peat depth measurements required to stratify the activity area.</li>
+<li><strong>Peat depth and microtopography are essential.</strong> Obtain peat depth before deploying instruments.</li>
+<li><strong>Designs without remote sensing are possible.</strong> Since most stratification layers do not depend on satellite imagery, a design can be built where narrow fields leave too few suitable pixels: define strata from water level management units, microtopography, peat maps and land use, and select locations at random within distance zones from ditches, following the same logic as distance zones from tree rows in agroforestry (<a href="./06-spatial-support.html#sec-agroforestry">Chapter 6</a>).</li>
+<li><strong>Density of locations.</strong> A density of two piezometers per hectare was discussed, but given the spatial variability of peatlands the appropriate density is expected to be higher. It should be derived from the precision required per mapping unit rather than fixed per area.</li>
+<li><strong>Annual characteristics.</strong> Annual WTD characteristics, such as the annual mean WTD used by most proxy models, can be derived from a few permanent sites capturing seasonal fluctuations combined with spatial information from temporary locations. A single mean WTD per parcel, even from several observations, does not capture within-parcel variation and is not sufficient where the objective is a map or where emissions are derived from class-based emission factors.</li>
+<li><strong>Aggregation.</strong> Apply continuous proxy models per stratum or mapping unit before aggregation, rather than to the mean WTD of the activity area, and make sure the WTD characteristic mapped is the one used by the proxy model.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-peat-monitoring-plan" class="level3" data-number="11.4.3">
+<h3 data-number="11.4.3" class="anchored" data-anchor-id="sec-peat-monitoring-plan"><span class="header-section-number">11.4.3</span> Monitoring plan</h3>
+<p>The coordinates of all monitoring locations shall be recorded, and the monitoring plan shall describe:</p>
+<ul>
+<li>the stratification, sampling and mapping design, including the justification of sample site selection, field procedures and equipment used;</li>
+<li>a demonstration that this design is appropriate and sufficient to assess GHG fluxes for the activity area over the certification period;</li>
+<li>the procedures for dealing with exclusions and replacements;</li>
+<li>the expected minimum relevant GHG flux change over the certification period and the expected variability in GHG fluxes.</li>
+</ul>
+<p>In addition, these Guidelines recommend documenting the WTD characteristic mapped and its consistency with the proxy model.</p>
+</section>
+</section>
+<section id="sec-peat-summary" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-peat-summary"><span class="header-section-number">11.5</span> Summary</h2>
+<p>Managed peatlands require a different sampling logic from mineral soils: the target variable is WTD rather than SOC stock, its characterisation requires time series, and the objective is a map rather than a mean per stratum. Model-based raster mapping requires monitoring locations covering the feature space and independent validation; design-based mapping estimates the distribution of WTD within mapping units with model-free uncertainty. The two are complementary: design-based estimates can benchmark model-based maps, and both benefit from a network combining a few permanent loggers with a larger number of temporary locations. Remote sensing captures temporal WTD dynamics better than spatial differences and its performance is site-specific, so spatially explicit WTD information at project scale still depends strongly on in-situ data and on stratification by microtopography, peat depth, peatland type, water management and distance to drainage structures.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./09-remeasurement-and-verification.html" class="pagination-link" aria-label="Remeasurement and verification">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Remeasurement and verification</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

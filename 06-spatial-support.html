@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Spatial support and land-use-specific designs – Smart soil sampling decision tool for carbon farming at project level</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./07-sample-collection-and-analysis.html" rel="next">
+<link href="./05-sampling-designs-within-parcels.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-77e4623f3b7b2f5844b007cddb073e4c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-data-and-stratification.html">Mineral soils</a></li><li class="breadcrumb-item"><a href="./06-spatial-support.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial support and land-use-specific designs</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Smart soil sampling decision tool for carbon farming at project level</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-how-to-use-the-decision-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How to use the decision tree?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Mineral soils</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-data-and-stratification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data requirements and stratification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-sample-size-and-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sample size, allocation and parcel selection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-sampling-designs-within-parcels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Sampling designs within parcels</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-spatial-support.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial support and land-use-specific designs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-sample-collection-and-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sample collection, laboratory analysis and SOC stock</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-estimation-change-and-uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Estimation, SOC stock change and uncertainty</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-remeasurement-and-verification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Remeasurement and verification</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Organic soils</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-managed-peatlands.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Managed peatlands</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-support-concept" id="toc-sec-support-concept" class="nav-link active" data-scroll-target="#sec-support-concept"><span class="header-section-number">7.1</span> Concept</a></li>
+  <li><a href="#sec-support-types" id="toc-sec-support-types" class="nav-link" data-scroll-target="#sec-support-types"><span class="header-section-number">7.2</span> Types of spatial support</a></li>
+  <li><a href="#sec-arable" id="toc-sec-arable" class="nav-link" data-scroll-target="#sec-arable"><span class="header-section-number">7.3</span> Arable land</a></li>
+  <li><a href="#sec-grassland" id="toc-sec-grassland" class="nav-link" data-scroll-target="#sec-grassland"><span class="header-section-number">7.4</span> Grassland</a></li>
+  <li><a href="#sec-agroforestry" id="toc-sec-agroforestry" class="nav-link" data-scroll-target="#sec-agroforestry"><span class="header-section-number">7.5</span> Agroforestry</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-data-and-stratification.html">Mineral soils</a></li><li class="breadcrumb-item"><a href="./06-spatial-support.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial support and land-use-specific designs</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-support" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial support and land-use-specific designs</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This chapter covers the second part of Step 4 of the reference workflow: the spatial support of each observation and how sampling within parcels is adapted to arable land, grassland and agroforestry.</p>
+<section id="sec-support-concept" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-support-concept"><span class="header-section-number">7.1</span> Concept</h2>
+<p>Spatial support defines the physical size, shape and orientation of the unit from which a soil measurement is made. It ranges from a point support (e.g., a single soil core) to a block or areal support (e.g., a pixel or a parcel) (<a href="./references.html">de Gruijter et al., 2006</a>; <a href="./references.html">Brus, 2022</a>). In practice, the support represents the area that each SOC stock observation represents. The value of a block support is usually approximated by a <strong>composite sample</strong> of several cores taken within it. No number of subsamples is prescribed for composite samples; at least five cores per composite is a common recommendation (<a href="./references.html">FAO, 2019</a>), and more may be needed in grazed parcels.</p>
+<p>Changing the support changes the variance and the shape of the distribution of the observations (the <strong>change-of-support effect</strong>), but not the population mean of an additive variable such as SOC stock: larger supports smooth short-range variability but reduce spatial detail (<a href="./references.html">Webster and Oliver, 2007</a>). Composite samples are therefore suitable for estimating means, but not for characterising the variability between locations.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The same spatial support (geometry, area, number and pattern of subsamples) must be defined in the initial campaign, documented in the monitoring plan and kept identical in all subsequent campaigns. Otherwise, differences between campaigns may reflect the change of support rather than a change in SOC stock.</p>
+</div>
+</div>
+</section>
+<section id="sec-support-types" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-support-types"><span class="header-section-number">7.2</span> Types of spatial support</h2>
+<p><a href="#fig-support" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> illustrates the most common supports.</p>
+<ul>
+<li><strong>Point support:</strong> a single core. Highest spatial detail; suitable for calibration of proximal or remote sensing data and for geostatistics, but individual values are strongly affected by short-range variability.</li>
+<li><strong>Circular plot:</strong> several subsamples bulked within a fixed radius around each location. Cost-effective for estimating means while reducing the influence of short-range variability (e.g., excreta patches in grazed grassland).</li>
+<li><strong>Square or pixel support:</strong> subsamples bulked within a square aligned with the resolution of remote sensing data (e.g., 10 × 10 m for Sentinel-2). Ensures consistency between observations and pixel-based covariates or maps.</li>
+<li><strong>Transect support:</strong> sampling positions along a line crossing a known gradient (e.g., from a tree row into the alley). Explicitly accounts for structured heterogeneity, but requires area weighting of the positions.</li>
+</ul>
+<div id="fig-support" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-support-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/spatial_support_types.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-support-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Types of spatial support for SOC stock sampling.
+</figcaption>
+</figure>
+</div>
+<p>Record all elements that define the support (geometry, area, number and pattern of subsamples, depth increments) to ensure reproducibility and verification.</p>
+</section>
+<section id="sec-arable" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-arable"><span class="header-section-number">7.3</span> Arable land</h2>
+<p>On arable land, tillage homogenises the topsoil and periodic bare-soil periods allow covariate-guided designs (<a href="./05-sampling-designs-within-parcels.html">Chapter 6</a>). A pixel support aligned with the covariates used for the design (e.g., a 10 × 10 m plot with several subsamples) links each observation to the pixel on which locations were selected.</p>
+<p>A common practice is to take one composite sample per parcel along a diagonal, W-shape or similar pattern. Such a composite approximates the parcel mean, but it provides a single value per parcel. It can be used with a two-stage design in which parcels are the primary units and the variance is estimated from the variation between parcels within each stratum (at least two parcels per stratum), but it cannot characterise the variability within parcels.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Evidence from MARVIC test cases
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>In the Belgian test case, each sampling location was a 10 × 10 m plot with eight subsamples, matching the Sentinel-2 pixel used for the design.</li>
+<li>Whole-parcel composites taken along diagonals approximated the mean SOC but compressed the spread of the values (ratio of standard deviations of 0.78–0.87 for SOC and 0.38 for pH compared with point samples). Such composites are therefore not suitable where the distribution of SOC must be represented, for example for model initialisation or verification.</li>
+<li>The number of locations required was similar for the 0–10, 10–30 and 0–30 cm layers.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-grassland" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-grassland"><span class="header-section-number">7.4</span> Grassland</h2>
+<p>Grassland is addressed through two practices with different implications for sampling: <strong>conversion of cropland to grassland</strong> and <strong>improved management of permanent grassland</strong>. For conversion, parcels are still arable at the start of the activity, so the arable recommendations apply at the initial campaign. For permanent grassland, soils have not been tilled for years, show a pronounced vertical SOC gradient and are permanently covered.</p>
+<p>Grazing creates two scales of heterogeneity within parcels:</p>
+<ul>
+<li><strong>Small-scale variability</strong> from dung and urine patches is not spatially predictable and is best handled through the spatial support: composite samples of enough subsamples within a defined radius around each location reduce the influence of individual patches.</li>
+<li><strong>Spatially structured zones</strong> where animals concentrate (gates, troughs, feeders, shade and tracks) are predictable and can be mapped. Excluding them from sampling while keeping them in the activity area would bias the estimate.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>MARVIC recommendations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Define the compositing scheme (number of subsamples, pattern and radius) in the initial campaign and keep it identical in all campaigns.</li>
+<li>Treat zones of animal concentration in one of three ways: (1) delineate them as separate zones within the parcel, sampled and weighted by their area share (as for distance zones in agroforestry), with boundaries fixed at the start of the activity even if troughs or feeders are later moved; (2) document their limited extent in the monitoring plan and include them in the random selection without specific treatment; or (3) exclude permanent infrastructure that is not grassland (e.g., farm tracks, yards or hardstanding around troughs) from the activity area itself, consistently in all campaigns. Do not exclude zones from sampling only.</li>
+<li>Where parts of a parcel are grazed and others mown, or managed differently, treat them as separate management zones in the same way. Parcels that are only mown can follow the arable recommendations for spatial support.</li>
+<li>Sample in depth increments covering 0–30 cm (e.g., 0–10, 10–20 and 20–30 cm) to characterise the vertical gradient (<a href="./07-sample-collection-and-analysis.html">Chapter 8</a>).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-agroforestry" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-agroforestry"><span class="header-section-number">7.5</span> Agroforestry</h2>
+<p>This section addresses SOC in the two most common in-field configurations: <strong>alley cropping systems</strong>, with tree strips alternating with arable or grassland strips, and <strong>orchards with individual, widely spaced trees</strong>. Trees create gradients in SOC that decline with distance from the trees: perpendicular to the strips in alley cropping, and radial around each trunk in orchards. These gradients are not random in space and generally not linear with distance, so simple random selection within each component (tree strip and alley), even when weighted by area, does not capture them efficiently; sampling should be structured by distance to the trees (Minarsch et al., 2025). The geometry of the tree component, not the crop type, determines which design applies: orchards planted in continuous rows with touching crowns behave like alley cropping.</p>
+<p>The stratification, allocation and random selection of parcels follow the general workflow; what changes is the design within parcels (<a href="#fig-af-transects" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
+<div id="fig-af-transects" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-af-transects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/agroforestry-transect-designs.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-af-transects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Examples of transect designs for SOC sampling in agroforestry parcels. (a) Alley cropping: the tree row is divided into segments of equal length, one transect origin is selected at random within each segment, and the transect runs perpendicular to the tree row across the distance zones (tree strip, near the tree strip, intermediate, alley centre); within each zone, the sampling position is randomised along the transect. (b) Orchard with individual trees: trees are selected at random, and sampling positions are placed along transects radiating from the trunk across zones defined relative to the crown.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-af-design" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-af-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Within-parcel sampling design for alley cropping systems, adapted from <a href="./references.html">Minarsch et al.&nbsp;(2024)</a>.
+</figcaption>
+<div aria-describedby="tbl-af-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 26%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Design choice</th>
+<th>Risk if not addressed</th>
+<th>Recommended approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transect location</td>
+<td>Non-representative transects; loss of the probability design</td>
+<td>Select transect origins at random or in a spatially balanced way within the parcel, avoiding headlands, field edges and driving lanes</td>
+</tr>
+<tr class="even">
+<td>Transect orientation</td>
+<td>Over- or underrepresentation of one side of the tree strip</td>
+<td>Transects crossing the tree strip into both adjacent strips, with at least four replicate transects per system; if one-sided, equal shares of both orientations</td>
+</tr>
+<tr class="odd">
+<td>Position along the tree row</td>
+<td>Bias if transects start only next to a tree or only between trees</td>
+<td>Random origins sample both positions in proportion to their occurrence; with few transects, select one origin at random within each segment of the row</td>
+</tr>
+<tr class="even">
+<td>Alley (arable or grassland strip)</td>
+<td>Bias if only near-tree or only centre positions are sampled</td>
+<td>At least three zones per side (e.g., close to the tree strip, about one quarter and half of the strip width); positions randomised within each zone</td>
+</tr>
+<tr class="odd">
+<td>Tree strip</td>
+<td>Underestimation of SOC if omitted</td>
+<td>At least one position per transect inside the tree strip; for multi-row strips, alternate centre and edge positions</td>
+</tr>
+<tr class="even">
+<td>Depth</td>
+<td>Underestimation of deeper tree inputs</td>
+<td>0–30 cm as required; where feasible, extend to ≥ 60 cm</td>
+</tr>
+<tr class="odd">
+<td>Area weighting</td>
+<td>Overestimation of tree influence</td>
+<td>Weight each zone by its measured area share when aggregating</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>MARVIC recommendations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Probability design within parcels.</strong> Transect origins are selected at random, and the distance classes along each transect define zones with known areas (e.g., tree strip, transition zone, alley centre). Treating these zones as strata, with positions randomised within each zone, keeps the design-based inference. Sampling at fixed distances from the trees, as is common in research, requires a model of SOC as a function of distance (model-based inference).</li>
+<li><strong>Transects as clusters.</strong> Positions along the same transect are correlated. Where the variance is estimated within a parcel, at least two transects per parcel are needed; where it is estimated from the variation between parcels, transects of the same parcel can be pooled.</li>
+<li><strong>Effort and weighting.</strong> The number of positions per zone can reflect its expected heterogeneity (SOC changes most steeply close to the trees), while area weighting is applied at the estimation stage (<a href="./references.html">Minarsch et al., 2025</a>).</li>
+<li><strong>Orchards with individual trees.</strong> Select trees at random and place positions along transects radiating from the trunk, with the orientation of the set of transects rotated at random for each tree, or on concentric rings, covering the area both under and outside the crown; measure the area share of each zone. For design-based inference within ring-shaped zones, draw the radius with a probability density proportional to the distance from the trunk, so that all locations in the ring are equally likely. Management zones typical of orchards, such as the tree row and the grassed inter-row, should be reflected in the zone definition. The number of trees needed has not been quantified for SOC and remains to be tested.</li>
+<li><strong>Compositing.</strong> Composite samples should only combine subsamples from the same zone, for example from the same position on different transects. Pooling the same zone across the transects of a parcel gives one composite per zone and depth; the variance is then estimated between parcels. Combining zones into one composite is not recommended. Subsamples should have equal volume, with an equal number on each side of the tree strip.</li>
+<li><strong>Predictive placement.</strong> Since tree influence grows over time, transects and positions should be laid out at the start of the activity to cover the expected future extent of the gradient, and then kept fixed. No significant SOC gradient was found 2–5 years after establishment, while near mature tree rows (15–47 years) SOC increased by 5.3 t C ha⁻¹ on average in the 0–23 cm layer within 30 m of the trees (<a href="./references.html">Pardon et al., 2017</a>).</li>
+<li><strong>Tyre tracks.</strong> Locations falling on tyre tracks may be shifted slightly beside the track, if this rule is defined in advance in the monitoring plan and applied in all campaigns.</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./05-sampling-designs-within-parcels.html" class="pagination-link" aria-label="Sampling designs within parcels">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Sampling designs within parcels</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07-sample-collection-and-analysis.html" class="pagination-link" aria-label="Sample collection, laboratory analysis and SOC stock">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sample collection, laboratory analysis and SOC stock</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

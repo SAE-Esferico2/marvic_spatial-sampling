@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="680"
+   viewBox="0 0 680 520"
+   font-family="'Segoe UI', Arial, sans-serif"
+   version="1.1"
+   id="svg176"
+   sodipodi:docname="spatial_support_types.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs180" />
+  <sodipodi:namedview
+     id="namedview178"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     showguides="true"
+     inkscape:zoom="0.90769231"
+     inkscape:cx="537.07627"
+     inkscape:cy="385.04237"
+     inkscape:window-width="2127"
+     inkscape:window-height="1393"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg176">
+    <sodipodi:guide
+       position="-61.60312,486.39277"
+       orientation="1,0"
+       id="guide567"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="516.36281,133.42855"
+       orientation="0,-1"
+       id="guide1756"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="533.62592,337.71027"
+       orientation="0,-1"
+       id="guide1816"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <title
+     id="title2">Types of spatial support for SOC stock sampling</title>
+  <desc
+     id="desc4">Illustrative diagram showing four spatial support types used in soil organic carbon sampling: circular plot, square/pixel, W-shaped transect, and point supports.</desc>
+  <!-- ── TITLE ── -->
+  <!-- ════════════════════════════════════════
+       (a) CIRCULAR PLOT — top left
+       ════════════════════════════════════════ -->
+  <!-- Field background -->
+  <rect
+     x="187.05582"
+     y="51.538498"
+     width="140"
+     height="140"
+     rx="6"
+     fill="#c0dd97"
+     fill-opacity="0.35"
+     stroke="#639922"
+     stroke-width="0.5"
+     id="rect8" />
+  <!-- Circle -->
+  <circle
+     cx="257.05582"
+     cy="121.5385"
+     r="44"
+     fill="#3b6d11"
+     fill-opacity="0.18"
+     stroke="#3b6d11"
+     stroke-width="1.2"
+     id="circle10" />
+  <!-- Sub-cores -->
+  <circle
+     cx="257.05582"
+     cy="101.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle12" />
+  <circle
+     cx="242.05582"
+     cy="119.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle14" />
+  <circle
+     cx="272.05582"
+     cy="119.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle16" />
+  <circle
+     cx="247.05582"
+     cy="136.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle18" />
+  <circle
+     cx="267.05582"
+     cy="136.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle20" />
+  <circle
+     cx="257.05582"
+     cy="121.5385"
+     r="4"
+     fill="#3b6d11"
+     fill-opacity="0.75"
+     id="circle22" />
+  <!-- Labels -->
+  <text
+     x="257.05582"
+     y="209.5385"
+     text-anchor="middle"
+     font-size="14px"
+     font-weight="500"
+     fill="#2c2c2c"
+     id="text24">(a) Circular plot</text>
+  <text
+     x="257.05582"
+     y="223.5385"
+     text-anchor="middle"
+     font-size="12px"
+     fill="#6b6560"
+     id="text26">Arable land · grassland</text>
+  <!-- ════════════════════════════════════════
+       (b) SQUARE / PIXEL — top right
+       ════════════════════════════════════════ -->
+  <!-- Field background -->
+  <rect
+     x="351.05582"
+     y="51.538498"
+     width="140"
+     height="140"
+     rx="6"
+     fill="#c0dd97"
+     fill-opacity="0.35"
+     stroke="#639922"
+     stroke-width="0.5"
+     id="rect28" />
+  <!-- Pixel grid (3x3) -->
+  <rect
+     x="374.05582"
+     y="74.538498"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect30" />
+  <rect
+     x="409.05582"
+     y="74.538498"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect32" />
+  <rect
+     x="444.05582"
+     y="74.538498"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect34" />
+  <rect
+     x="374.05582"
+     y="109.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.38"
+     stroke="#3b8bd4"
+     stroke-width="1.2"
+     id="rect36" />
+  <rect
+     x="409.05582"
+     y="109.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect38" />
+  <rect
+     x="444.05582"
+     y="109.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect40" />
+  <rect
+     x="374.05582"
+     y="144.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect42" />
+  <rect
+     x="409.05582"
+     y="144.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect44" />
+  <rect
+     x="444.05582"
+     y="144.5385"
+     width="32"
+     height="32"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.15"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect46" />
+  <!-- Sub-cores inside highlighted pixel -->
+  <circle
+     cx="382.05582"
+     cy="118.5385"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle48" />
+  <circle
+     cx="381.41525"
+     cy="132.47882"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle48-2" />
+  <circle
+     cx="400.41949"
+     cy="126.97034"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle48-9" />
+  <circle
+     cx="390.05582"
+     cy="125.5385"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle50" />
+  <circle
+     cx="398.05582"
+     cy="117.5385"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle52" />
+  <circle
+     cx="393.05582"
+     cy="132.5385"
+     r="3"
+     fill="#185fa5"
+     fill-opacity="0.8"
+     id="circle54" />
+  <!-- Labels -->
+  <text
+     x="421.05582"
+     y="209.5385"
+     text-anchor="middle"
+     font-size="14px"
+     font-weight="500"
+     fill="#2c2c2c"
+     id="text56">(b) Square / pixel</text>
+  <text
+     x="421.05582"
+     y="223.5385"
+     text-anchor="middle"
+     font-size="12px"
+     fill="#6b6560"
+     id="text58">SOC mapping · model-based</text>
+  <!-- ════════════════════════════════════════
+       (c) TRANSECT (W-shape) — bottom left
+       ════════════════════════════════════════ -->
+  <!-- Field background -->
+  <rect
+     x="187.05582"
+     y="261.53851"
+     width="140"
+     height="140"
+     rx="6"
+     fill="#c0dd97"
+     fill-opacity="0.35"
+     stroke="#639922"
+     stroke-width="0.5"
+     id="rect60" />
+  <!-- W path -->
+  <!-- Sampling points on W -->
+  <circle
+     cx="211.60303"
+     cy="302.77792"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle64" />
+  <circle
+     cx="226.33075"
+     cy="296.53195"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle68" />
+  <circle
+     cx="231.53484"
+     cy="309.66565"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle72" />
+  <circle
+     cx="245.44754"
+     cy="298.94995"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle74" />
+  <circle
+     cx="255.76663"
+     cy="347.89737"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle64-7" />
+  <circle
+     cx="270.49435"
+     cy="341.6514"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle68-5" />
+  <circle
+     cx="275.69843"
+     cy="354.7851"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle72-3" />
+  <circle
+     cx="289.61115"
+     cy="344.0694"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle74-5" />
+  <!-- Labels -->
+  <text
+     x="257.05582"
+     y="419.53851"
+     text-anchor="middle"
+     font-size="14px"
+     font-weight="500"
+     fill="#2c2c2c"
+     id="text76">(c) Transect</text>
+  <text
+     x="257.05582"
+     y="433.53851"
+     text-anchor="middle"
+     font-size="12px"
+     fill="#6b6560"
+     id="text78">Agroforestry</text>
+  <!-- ════════════════════════════════════════
+       (d) POINT SUPPORTS — bottom right
+       ════════════════════════════════════════ -->
+  <!-- Field background -->
+  <rect
+     x="351.05582"
+     y="261.53851"
+     width="140"
+     height="140"
+     rx="6"
+     fill="#c0dd97"
+     fill-opacity="0.35"
+     stroke="#639922"
+     stroke-width="0.5"
+     id="rect80" />
+  <circle
+     cx="368.19492"
+     cy="370.16949"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle88-1" />
+  <!-- Random point observations -->
+  <circle
+     cx="381.05582"
+     cy="291.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle82" />
+  <circle
+     cx="416.05582"
+     cy="306.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle84" />
+  <circle
+     cx="451.05582"
+     cy="281.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle86" />
+  <circle
+     cx="396.05582"
+     cy="336.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle88" />
+  <circle
+     cx="436.05582"
+     cy="351.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle90" />
+  <circle
+     cx="471.05582"
+     cy="321.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle92" />
+  <circle
+     cx="406.05582"
+     cy="371.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle94" />
+  <circle
+     cx="461.05582"
+     cy="376.53851"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle96" />
+  <!-- Variogram-style connector lines -->
+  <line
+     x1="211.88766"
+     y1="276.12274"
+     x2="211.59181"
+     y2="391.65155"
+     stroke="#533ab7"
+     stroke-width="0.101321"
+     stroke-opacity="0.4"
+     id="line98"
+     style="fill:#502d16;stroke:#885511;stroke-width:1.96579;stroke-dasharray:none;stroke-opacity:0.921569" />
+  <line
+     x1="255.79816"
+     y1="275.88345"
+     x2="255.5023"
+     y2="391.41226"
+     stroke="#533ab7"
+     stroke-width="0.101321"
+     stroke-opacity="0.4"
+     id="line98-3"
+     style="fill:#502d16;stroke:#885511;stroke-width:1.96579;stroke-dasharray:none;stroke-opacity:0.921569" />
+  <line
+     x1="299.76373"
+     y1="275.806"
+     x2="299.4679"
+     y2="391.33481"
+     stroke="#533ab7"
+     stroke-width="0.101321"
+     stroke-opacity="0.4"
+     id="line98-6"
+     style="fill:#502d16;stroke:#885511;stroke-width:1.96579;stroke-dasharray:none;stroke-opacity:0.921569" />
+  <!-- Labels -->
+  <text
+     x="421.05582"
+     y="419.53851"
+     text-anchor="middle"
+     font-size="14px"
+     font-weight="500"
+     fill="#2c2c2c"
+     id="text108">(d) Point supports</text>
+  <text
+     x="421.05582"
+     y="433.53851"
+     text-anchor="middle"
+     font-size="12px"
+     fill="#6b6560"
+     id="text110">Geostatistics · model calibration</text>
+  <!-- ════════════════════════════════════════
+       CALLOUT ANNOTATIONS — right column
+       ════════════════════════════════════════ -->
+  <!-- (a) callout -->
+  <line
+     x1="211.36465"
+     y1="122.94949"
+     x2="164.98711"
+     y2="159.16829"
+     stroke="#b4b2a9"
+     stroke-width="0.243269"
+     stroke-dasharray="3, 3"
+     id="line112"
+     style="stroke-width:0.5;stroke-dasharray:4, 0.5;stroke-dashoffset:0" />
+  <line
+     x1="186.73093"
+     y1="335.66119"
+     x2="140.35338"
+     y2="371.88"
+     stroke="#b4b2a9"
+     stroke-width="0.243269"
+     stroke-dasharray="3, 3"
+     id="line112-6"
+     style="stroke-width:0.5;stroke-dasharray:4, 0.5;stroke-dashoffset:0" />
+  <circle
+     cx="213.05582"
+     cy="121.5385"
+     r="2"
+     fill="#6b6560"
+     id="circle114" />
+  <text
+     x="22.987831"
+     y="148.11618"
+     font-size="12px"
+     fill="#6b6560"
+     id="text116"><tspan
+   style="font-style:italic"
+   id="tspan2831">n</tspan> sub-cores per plot</text>
+  <text
+     x="22.987831"
+     y="163.11618"
+     font-size="12px"
+     fill="#6b6560"
+     id="text118">bulked into one composite</text>
+  <text
+     x="22.987831"
+     y="178.11618"
+     font-size="12px"
+     fill="#6b6560"
+     id="text120">sample per field/stratum</text>
+  <!-- (b) callout -->
+  <line
+     x1="410.05493"
+     y1="125.54513"
+     x2="512.56482"
+     y2="158.72301"
+     stroke="#b4b2a9"
+     stroke-width="0.490979"
+     stroke-dasharray="3, 3"
+     id="line122"
+     style="stroke-width:0.5;stroke-dasharray:4, 0.5;stroke-dashoffset:0" />
+  <circle
+     cx="410.05582"
+     cy="125.5385"
+     r="2"
+     fill="#6b6560"
+     id="circle124" />
+  <text
+     x="515.05579"
+     y="146.5385"
+     font-size="12px"
+     fill="#6b6560"
+     id="text126">5–8 sub-cores per pixel</text>
+  <text
+     x="515.05579"
+     y="161.5385"
+     font-size="12px"
+     fill="#6b6560"
+     id="text128">aligned to remote-sensing</text>
+  <text
+     x="515.05579"
+     y="176.5385"
+     font-size="12px"
+     fill="#6b6560"
+     id="text130">grid resolution (e.g. 10 m)</text>
+  <!-- (c) callout -->
+  <circle
+     cx="187.43277"
+     cy="336.24762"
+     r="2"
+     fill="#6b6560"
+     id="circle134" />
+  <text
+     x="46.466583"
+     y="367.3587"
+     font-size="12px"
+     fill="#6b6560"
+     id="text136">Covers multiple</text>
+  <text
+     x="46.466583"
+     y="382.35867"
+     font-size="12px"
+     fill="#6b6560"
+     id="text138">management zones</text>
+  <!-- (d) callout -->
+  <line
+     x1="491.69019"
+     y1="343.13104"
+     x2="529.25586"
+     y2="362.30103"
+     stroke="#b4b2a9"
+     stroke-width="0.177101"
+     stroke-dasharray="3, 3"
+     id="line142"
+     style="stroke-width:0.5;stroke-dasharray:4, 0.5;stroke-dashoffset:0" />
+  <circle
+     cx="491.05582"
+     cy="343.53851"
+     r="2"
+     fill="#6b6560"
+     id="circle144" />
+  <text
+     x="531.05579"
+     y="352.53851"
+     font-size="12px"
+     fill="#6b6560"
+     id="text146">Each point georeferenced;</text>
+  <text
+     x="531.05579"
+     y="367.53851"
+     font-size="12px"
+     fill="#6b6560"
+     id="text148">used to fit variograms</text>
+  <text
+     x="531.05579"
+     y="382.53851"
+     font-size="12px"
+     fill="#6b6560"
+     id="text150">and spatial models</text>
+  <!-- ════════════════════════════════════════
+       LEGEND
+       ════════════════════════════════════════ -->
+  <rect
+     x="40"
+     y="455"
+     width="600"
+     height="50"
+     rx="6"
+     fill="none"
+     stroke="#d6d0c4"
+     stroke-width="0.5"
+     id="rect152" />
+  <!-- Circular -->
+  <circle
+     cx="68"
+     cy="480"
+     r="6"
+     fill="#3b6d11"
+     fill-opacity="0.7"
+     id="circle154" />
+  <text
+     x="80"
+     y="484"
+     font-size="12px"
+     fill="#6b6560"
+     id="text156">Circular plot</text>
+  <!-- Pixel -->
+  <rect
+     x="156"
+     y="474"
+     width="12"
+     height="12"
+     rx="2"
+     fill="#3b8bd4"
+     fill-opacity="0.5"
+     stroke="#3b8bd4"
+     stroke-width="0.8"
+     id="rect158" />
+  <text
+     x="173"
+     y="484"
+     font-size="12px"
+     fill="#6b6560"
+     id="text160">Pixel / square</text>
+  <!-- Transect -->
+  <circle
+     cx="268"
+     cy="480"
+     r="4"
+     fill="#854f0b"
+     fill-opacity="0.85"
+     id="circle162" />
+  <line
+     x1="275"
+     y1="480"
+     x2="294"
+     y2="480"
+     stroke="#854f0b"
+     stroke-width="2"
+     id="line164" />
+  <text
+     x="300"
+     y="484"
+     font-size="12px"
+     fill="#6b6560"
+     id="text166">Transect</text>
+  <!-- Point -->
+  <circle
+     cx="376"
+     cy="480"
+     r="5"
+     fill="#533ab7"
+     fill-opacity="0.8"
+     id="circle168" />
+  <text
+     x="388"
+     y="484"
+     font-size="12px"
+     fill="#6b6560"
+     id="text170">Point support</text>
+  <!-- Field -->
+  <rect
+     x="480"
+     y="472"
+     width="16"
+     height="16"
+     rx="3"
+     fill="#c0dd97"
+     fill-opacity="0.6"
+     stroke="#639922"
+     stroke-width="0.5"
+     id="rect172" />
+  <text
+     x="502"
+     y="484"
+     font-size="12px"
+     fill="#6b6560"
+     id="text174">Agricultural field</text>
+</svg>
