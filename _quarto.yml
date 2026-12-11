@@ -2,9 +2,11 @@ project:
   type: book
   resources:
     - decision_tree.html
+    - CNAME
 
 book:
-  title: "Smart soil sampling decision tool for carbon farming at project level"
+  title: "Smart Soil Sampling (SSS) Tool"
+  subtitle: "Decision support for soil sampling design in carbon farming at project level"
   
   author: 
     - "Karina MARQUES (EMS)"

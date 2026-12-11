@@ -83,7 +83,7 @@ When proposing changes, please indicate whether they concern a CRCF requirement,
 
 ## How to cite
 
-> Marques, K.P.P., van Egmond, F., Ferrarini, A., Crocci, M. (2026). *Smart soil sampling decision tool for carbon farming at project level*. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
+> Marques, K.P.P., van Egmond, F., Ferrarini, A., Croci, M. (2026). *Smart soil sampling decision tool for carbon farming at project level*. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
 
 ## Licence
 

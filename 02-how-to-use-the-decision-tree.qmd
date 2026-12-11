@@ -15,13 +15,13 @@ The questions are organised in seven phases, shown at the top of the tree (@tbl-
 
 | Phase | Mineral soils | Organic soils | Chapter |
 |-------------------|-------------------|-------------------|-------------------|
-| ① Scope and approach | Land use, practice, quantification approach, model initialisation and verification data | Eligibility, approach, proxy and proxy model | [1](01-introduction.qmd), [10](10-managed-peatlands.qmd) |
-| ② Stratification | Covariates and delineation of strata | Delineation of organic soils, peat depth survey, strata | [3](03-data-and-stratification.qmd), [10](10-managed-peatlands.qmd) |
-| ③ Sample size and design | Sample size, allocation among strata and parcel selection | Mapping approach (design-based or model-based) | [4](04-sample-size-and-allocation.qmd), [10](10-managed-peatlands.qmd) |
-| ④ Locations and support | Sampling designs within parcels and spatial support | Monitoring network and spatial support | [5](05-sampling-designs-within-parcels.qmd), [6](06-spatial-support.qmd), [10](10-managed-peatlands.qmd) |
-| ⑤ Field and laboratory | Timing, depth, bulk density, laboratory analysis, SOC stock | WTD characteristic and methane peak | [7](07-sample-collection-and-analysis.qmd), [10](10-managed-peatlands.qmd) |
-| ⑥ Estimation and uncertainty | Estimation, SOC stock change, baseline and UNC | Emissions per stratum and UNC | [8](08-estimation-change-and-uncertainty.qmd), [10](10-managed-peatlands.qmd) |
-| ⑦ Monitoring and verification | Remeasurement (Approach 2) or verification (Approach 1) | Monitoring plan | [9](09-remeasurement-and-verification.qmd), [10](10-managed-peatlands.qmd) |
+| ① Scope and approach | Land use, practice, quantification approach, model initialisation and verification data | Eligibility, approach, proxy and proxy model | [2](01-introduction.qmd), [11](10-managed-peatlands.qmd) |
+| ② Stratification | Covariates and delineation of strata | Delineation of organic soils, peat depth survey, strata | [4](03-data-and-stratification.qmd), [11](10-managed-peatlands.qmd) |
+| ③ Sample size and design | Sample size, allocation among strata and parcel selection | Mapping approach (design-based or model-based) | [5](04-sample-size-and-allocation.qmd), [11](10-managed-peatlands.qmd) |
+| ④ Locations and support | Sampling designs within parcels and spatial support | Monitoring network and spatial support | [6](05-sampling-designs-within-parcels.qmd), [7](06-spatial-support.qmd), [11](10-managed-peatlands.qmd) |
+| ⑤ Field and laboratory | Timing, depth, bulk density, laboratory analysis, SOC stock | WTD characteristic and methane peak | [8](07-sample-collection-and-analysis.qmd), [11](10-managed-peatlands.qmd) |
+| ⑥ Estimation and uncertainty | Estimation, SOC stock change, baseline and UNC | Emissions per stratum and UNC | [9](08-estimation-change-and-uncertainty.qmd), [11](10-managed-peatlands.qmd) |
+| ⑦ Monitoring and verification | Remeasurement (Approach 2) or verification (Approach 1) | Monitoring plan | [10](09-remeasurement-and-verification.qmd), [11](10-managed-peatlands.qmd) |
 
 : Phases of the decision tree and corresponding chapters of the Guidelines. {#tbl-tree-phases}
 

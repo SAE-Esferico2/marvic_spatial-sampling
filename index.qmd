@@ -12,4 +12,7 @@ In this context, the tool supports the design of robust, project-level sampling 
 
 **Citation:** Marques, K.P.P., van Egmond, F., Ferrarini, A., Croci, M. (2026). Smart soil sampling tool for carbon farming at project level. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
 
+**The following people contributed to the development and testing of the tool:**
+Paolo SERRA (CITIMAP), Pasquale GIULIANI (CITIMAP), Marta BERTOLA (UCSC), Adriaan VANDERHASSELT (ILVO), Paul QUATAERT (ILVO), Greet RUYSSCHAERT (ILVO), Liisa KULAMA (FMI), David WALL (TEAGASC), Poul Erik LÆRKE (AU), Gary LANIGAN (TEAGASC), Antoine SAVOIE (INRAE), Elena LARYSCH (ALU-FR), Katja KLUMPP (INRAE), Gianni BELLOCCHI (INRAE), Daniël VAN de CRAATS (WR)
+
 ![](images/EU-GA.png){width="150%"}
