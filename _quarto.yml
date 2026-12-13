@@ -13,6 +13,7 @@ book:
     - "Fenny van EGMOND (WR)"
     - "Andrea FERRARINI (UCSC)"
     - "Michele CROCI (UCSC)"
+    - "Greet RUYSSCHAERT (ILVO)"
   
   chapters: 
     - index.qmd
