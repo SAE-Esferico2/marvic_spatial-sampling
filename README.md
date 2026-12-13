@@ -4,8 +4,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18414147.svg)](https://doi.org/10.5281/zenodo.18414147)
 
-
----
+**Online tool:** <https://spatial-sampling.project-marvic.eu/>
 
 ## What the tool does
 
@@ -40,10 +39,9 @@ Throughout the Guidelines, **CRCF requirements** are distinguished from **findin
 | Mineral soils | Agroforestry (alley cropping, orchards) | Approaches 1 and 2 | SOC stock and stock change |
 | Organic soils | Managed peatlands | Approach 1 (models), Approach 3 (proxies) | Peat depth and water table depth (WTD) |
 
-
 ## How to use it
 
-1. Open the **[online tool](https://sae-esferico2.github.io/marvic_spatial-sampling/)**.
+1. Open the **[online tool](https://spatial-sampling.project-marvic.eu/)**.
 2. Read the Introduction for the quantification approaches and the role of soil sampling over time.
 3. Go to **How to use the decision tree?**, answer the questions for your activity and follow the recommended design.
 4. Use the links at each step to read the corresponding chapter of the Guidelines.
@@ -53,21 +51,21 @@ Throughout the Guidelines, **CRCF requirements** are distinguished from **findin
 ## Repository structure
 
 ```
-├── _quarto.yml                  # Quarto book configuration
-├── index.qmd                    # Preface
-├── 01-introduction.qmd          # Introduction: approaches and role of sampling
+├── _quarto.yml                              # Quarto book configuration
+├── index.qmd                                # Preface
+├── 01-introduction.qmd          
 ├── 02-how-to-use-the-decision-tree.qmd
-├── 03-data-and-stratification.qmd      ┐
-├── 04-sample-size-and-allocation.qmd   │
-├── 05-sampling-designs-within-parcels.qmd │ Part I: Mineral soils
-├── 06-spatial-support.qmd              │
-├── 07-sample-collection-and-analysis.qmd │
+├── 03-data-and-stratification.qmd           ┐
+├── 04-sample-size-and-allocation.qmd        │
+├── 05-sampling-designs-within-parcels.qmd   │ Part I: Mineral soils
+├── 06-spatial-support.qmd                   │
+├── 07-sample-collection-and-analysis.qmd    │
 ├── 08-estimation-change-and-uncertainty.qmd │
-├── 09-remeasurement-and-verification.qmd ┘
-├── 10-managed-peatlands.qmd     # Part II: Organic soils
+├── 09-remeasurement-and-verification.qmd    ┘
+├── 10-managed-peatlands.qmd                 # Part II: Organic soils
 ├── references.qmd
-├── decision_tree.html           # Interactive decision tree (stand-alone HTML/JS)
-├── images/                      # Figures
+├── decision_tree.html                       # Interactive decision tree
+├── images/                                  # Figures
 └── styles.css
 ```
 
@@ -83,14 +81,14 @@ When proposing changes, please indicate whether they concern a CRCF requirement,
 
 ## How to cite
 
-> Marques, K.P.P., van Egmond, F., Ferrarini, A., Croci, M. (2026). *Smart soil sampling decision tool for carbon farming at project level*. MARVIC Project. <https://doi.org/10.5281/zenodo.18414147>
+> Marques, K.P.P., van Egmond, F., Ferrarini, A., Croci, M., Ruysschaert, G. (2026). *Smart soil sampling decision tool for carbon farming at project level*. MARVIC Project. Zenodo. <https://doi.org/10.5281/zenodo.18414147>
 
 ## Licence
 
-This work is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence (see LICENSE). You are free to share and adapt it for any purpose, provided that you give appropriate credit by citing the tool (see How to cite), provide a link to the licence and indicate if changes were made.
+This work is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0) licence** (see [LICENSE](LICENSE)). You are free to share and adapt it for any purpose, provided that you give appropriate credit by citing the tool (see How to cite), provide a link to the licence and indicate if changes were made.
 
 ## Acknowledgement
 
-This tool was developed within the **MARVIC project** (*Developing and testing a framework for the design of harmonized, context-specific Monitoring, Reporting and Verification systems for soil Carbon and greenhouse gas balances by agricultural activities*), which has received funding from the European Union's Horizon Europe research and innovation programme under the Mission "A Soil Deal for Europe", grant agreement No 101112942.
+This tool was developed within the **MARVIC project** (*Developing and testing a framework for the design of harmonized, context-specific Monitoring, Reporting and Verification systems for soil Carbon and greenhouse gas balances by agricultural activities*), which has received funding from the European Union's Horizon Europe research and innovation programme under the Mission "A Soil Deal for Europe", **grant agreement No 101112942**.
 
 Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
